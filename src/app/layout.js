@@ -108,7 +108,6 @@ export default function RootLayout({ children }) {
     },
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+81-000-0000-0000',
       email: 'junichi.koyama@hakobu-net.jp',
       contactType: 'customer service',
       areaServed: 'JP',
@@ -146,14 +145,6 @@ export default function RootLayout({ children }) {
       '大分県日田市のIT企業。AR/VR開発、システム開発、Webアプリケーション、モバイルアプリなど、オーダーメイドで最適な技術をご提案します。',
     publisher: {
       '@id': 'https://www.hakobu-net.jp/#organization',
-    },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: 'https://www.hakobu-net.jp/newsevent?search={search_term_string}',
-      },
-      'query-input': 'required name=search_term_string',
     },
     inLanguage: 'ja-JP',
   };
