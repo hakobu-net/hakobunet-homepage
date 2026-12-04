@@ -4,13 +4,13 @@ import YouTubeEmbed from '../../../components/YouTubeEmbed';
 import Footer from '../../../components/Footer';
 import ReactMarkdown from 'react-markdown';
 import { notFound } from 'next/navigation';
-import { getPost } from '@/lib/posts';
+import { getPost, listPosts } from '@/lib/posts';
 
 export const revalidate = 300;
 
-// 空配列 = ビルド時には生成せず、初回アクセス時に生成して ISR キャッシュする
-export function generateStaticParams() {
-  return [];
+// 投稿は src/data/posts.json の静的データなので、ビルド時に全件生成する
+export async function generateStaticParams() {
+  return (await listPosts()).map((p) => ({ id: p.post_id }));
 }
 
 type PageProps = { params: Promise<{ id: string }> };
@@ -103,10 +103,10 @@ export default async function PostDetailPage({ params }: PageProps) {
     '@id': `https://www.hakobu-net.jp/posts/${id}#article`,
     headline: post.title,
     description: post.description,
-    image:
-      post.imageUrl && post.imageUrl !== 'N/A'
-        ? post.imageUrl
-        : 'https://www.hakobu-net.jp/og-image.jpg',
+    image: new URL(
+      post.imageUrl && post.imageUrl !== 'N/A' ? post.imageUrl : '/og-image.jpg',
+      'https://www.hakobu-net.jp',
+    ).href,
     datePublished: post.date,
     dateModified: post.date,
     author: {

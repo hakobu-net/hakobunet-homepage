@@ -1,6 +1,6 @@
 import { pageMetadata } from '@/lib/metadata';
 
-// page は 'use client' のため metadata はこの layout で定義する
+// metadata は既存どおりこの layout で定義する
 export const metadata = pageMetadata({
   path: '/newsevent',
   title: 'ニュース / イベント | 合同会社はこぶねっと | AR/VR開発・システム開発',

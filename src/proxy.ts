@@ -19,8 +19,12 @@ export function proxy(req: NextRequest) {
   const isAdminRoute = pathname.startsWith('/admin');
   const isApiRoute = pathname.startsWith('/api/');
 
-  // ローカル以外からのadminアクセスをブロック
-  if (isAdminRoute && !localAdminOnly) {
+  // 投稿・画像の書き込み API は管理画面専用。本番では存在しない扱いにする（GET は /newsevent が使うので許可）
+  const isWriteApi =
+    /^\/api\/(post|posts|upload)(\/|$)/.test(pathname) && !['GET', 'HEAD'].includes(req.method);
+
+  // ローカル以外からのadmin・書き込みAPIアクセスをブロック
+  if ((isAdminRoute || isWriteApi) && !localAdminOnly) {
     return new NextResponse(null, { status: 404 });
   }
 
