@@ -15,8 +15,10 @@ function isAuthenticated(req: NextRequest): boolean {
   if (sep < 0) return false;
   const inputUser = decoded.slice(0, sep);
   const inputPass = decoded.slice(sep + 1);
-  const user = process.env.BASIC_AUTH_USER || 'admin';
-  const pass = process.env.BASIC_AUTH_PASS || 'password';
+  // 未設定なら誰も入れない（推測しやすい初期値は持たない）
+  const user = process.env.BASIC_AUTH_USER;
+  const pass = process.env.BASIC_AUTH_PASS;
+  if (!user || !pass) return false;
 
   return inputUser === user && inputPass === pass;
 }

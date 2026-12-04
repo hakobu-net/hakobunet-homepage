@@ -41,6 +41,10 @@ test('ローカル: /admin は Basic 認証必須', (t) => {
   assert.equal(proxy(req('/admin', 'GET', { authorization: 'Basic !!!' })).status, 401);
   ok(proxy(req('/admin', 'GET', basic('u', 'p:q')))); // パスワードに ':' を含められる
   ok(proxy(req('/api/post', 'POST')));
+  // ID・パスワード未設定なら初期値（admin/password）では入れない
+  delete process.env.BASIC_AUTH_USER;
+  delete process.env.BASIC_AUTH_PASS;
+  assert.equal(proxy(req('/admin', 'GET', basic('admin', 'password'))).status, 401);
 });
 
 test('matcher は保護対象をすべて含む', () => {

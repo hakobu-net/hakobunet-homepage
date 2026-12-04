@@ -63,6 +63,7 @@ src/
 ### セキュリティ
 
 - `/admin` はローカル専用（`LOCAL_ADMIN_ONLY=true` のときのみ表示）。**本番（Vercel）では `LOCAL_ADMIN_ONLY` を設定しない**。
+- `/admin` の Basic 認証は `.env.local` の `BASIC_AUTH_USER` / `BASIC_AUTH_PASS` を使う。未設定だと誰も入れない（初期値なし）。
 - 秘密情報は `NEXT_PUBLIC_` を付けない（付けるとブラウザに露出する）。
 - `.env` / `.env.local` はコミットしない。必要な変数は `.env.example` に追記する。
 - ユーザー入力をメール本文などに埋め込むときはエスケープする（`src/app/api/contact/route.js` の `esc` を参照）。
