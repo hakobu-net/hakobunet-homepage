@@ -7,7 +7,7 @@ module.exports = {
   ],
   theme: {
     fontFamily: {
-      sans: ['Noto Sans JP', 'sans-serif'],
+      sans: ['var(--font-noto-sans-jp)', 'sans-serif'],
     },
     extend: {
       colors: {

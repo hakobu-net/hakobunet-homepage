@@ -1,19 +1,16 @@
 'use client';
-import React, { useState, useEffect, useCallback, Suspense } from 'react';
-import dynamic from 'next/dynamic';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import Link from 'next/link';
 // @ts-ignore - FadeInSection is a JSX component without TypeScript definitions
 import FadeInSection from './fade-in-section';
 import YouTubeEmbed from './YouTubeEmbed';
 import Footer from './Footer';
-import Loading from './Loading';
 import InstagramStories from './Instagram';
 import { webWorks } from '../data/webWorks';
 import Image from 'next/image';
 import RobotGame from './RobotGame';
 
-const NavigationMenu = dynamic(() => import('./navigation-menu'), {
-  loading: () => <div className="h-16 bg-white" aria-label="ナビゲーション読み込み中" />,
-});
+import NavigationMenu from './navigation-menu';
 
 interface Post {
   post_id: string;
@@ -32,11 +29,15 @@ interface HomeClientProps {
 
 export default function HomeClient({ posts }: HomeClientProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [scrollY, setScrollY] = useState(0);
-  const [isLoading, setIsLoading] = useState(false);
+  const heroRef = useRef<HTMLDivElement>(null);
 
+  // 視差効果は DOM を直接更新する（state にするとスクロールのたびにページ全体が再レンダリングされる）
   useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
+    const handleScroll = () => {
+      if (heroRef.current) {
+        heroRef.current.style.transform = `translateY(${window.scrollY * 0.2}px)`;
+      }
+    };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', handleScroll);
@@ -49,34 +50,27 @@ export default function HomeClient({ posts }: HomeClientProps) {
 
   return (
     <div className="min-h-screen bg-white">
-      {isLoading && <Loading />}
-      <Suspense fallback={<div className="h-16 bg-white" aria-label="ナビゲーション読み込み中" />}>
-        <NavigationMenu isOpen={isMenuOpen} onClose={closeMenu} />
-      </Suspense>
+      <NavigationMenu isOpen={isMenuOpen} onClose={closeMenu} />
       <main>
         <section
           className="min-h-[70dvh] flex items-center justify-center bg-primary relative pt-20 overflow-hidden"
           aria-label="メインビジュアル"
         >
-          <div
-            className="text-center text-white px-4 relative z-10"
-            style={{ transform: `translateY(${scrollY * 0.2}px)` }}
-          >
-            <FadeInSection delay={100} aria-label="メインタイトル">
-              <h1 className="text-4xl font-bold md:text-5xl mb-4">オーダーメイド×IT</h1>
-            </FadeInSection>
-            <FadeInSection delay={200} aria-label="サブタイトル">
-              <p className="text-2xl md:text-3xl mb-6">想いをカタチに、未来を運ぶ</p>
-            </FadeInSection>
-            <FadeInSection delay={300} aria-label="お問い合わせボタン">
-              <a
+          {/* ファーストビューは JS を待たずに表示する（LCP 対策）。演出は CSS アニメーションのみ */}
+          <div ref={heroRef} className="text-center text-white px-4 relative z-10">
+            <h1 className="text-4xl font-bold md:text-5xl mb-4">オーダーメイド×IT</h1>
+            <p className="text-2xl md:text-3xl mb-6 opacity-0 animate-fade-in [animation-delay:200ms]">
+              想いをカタチに、未来を運ぶ
+            </p>
+            <div className="opacity-0 animate-fade-in [animation-delay:300ms]">
+              <Link
                 href="/contact"
                 className="inline-block bg-white text-primary px-6 py-3 rounded-md text-base font-medium hover:bg-gray-50 transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-primary"
                 aria-label="お問い合わせページへ"
               >
                 お問い合わせ
-              </a>
-            </FadeInSection>
+              </Link>
+            </div>
           </div>
           <RobotGame />
         </section>
@@ -96,12 +90,12 @@ export default function HomeClient({ posts }: HomeClientProps) {
                 >
                   {post.imageUrl && post.imageUrl !== 'N/A' && (
                     <div className="relative h-48 overflow-hidden bg-gray-50 flex items-center justify-center">
-                      <img
+                      <Image
                         src={post.imageUrl}
                         alt={`${post.title} - 合同会社はこぶねっと ${post.category || 'ニュース'}`}
-                        className="max-h-full max-w-full object-contain transition-transform duration-300 hover:scale-105"
-                        loading="lazy"
-                        style={{ display: 'block' }}
+                        fill
+                        sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
+                        className="object-contain transition-transform duration-300 hover:scale-105"
                       />
                     </div>
                   )}
@@ -135,7 +129,7 @@ export default function HomeClient({ posts }: HomeClientProps) {
                       </div>
                     )}
                     <div className="mt-auto pt-2">
-                      <a
+                      <Link
                         href={post.redirectUrl || `/posts/${post.post_id}`}
                         className="inline-flex items-center gap-1 text-primary font-semibold hover:underline text-sm transition-colors"
                         aria-label={`${post.title} の詳細を見る`}
@@ -152,20 +146,20 @@ export default function HomeClient({ posts }: HomeClientProps) {
                         >
                           <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                         </svg>
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
             <div className="flex justify-center mt-10">
-              <a
+              <Link
                 href="/newsevent"
                 className="inline-block px-8 py-3 bg-primary text-white rounded-full shadow-md hover:bg-primary/90 transition-colors font-semibold text-base"
                 aria-label="ニュース一覧ページへ"
               >
                 一覧はこちら
-              </a>
+              </Link>
             </div>
           </div>
         </section>
@@ -177,11 +171,9 @@ export default function HomeClient({ posts }: HomeClientProps) {
             </FadeInSection>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <FadeInSection delay={100} aria-label="オーダーメイド開発">
-                <button
-                  onClick={() => {
-                    window.location.href = '/services#custom-development';
-                  }}
-                  className="w-full text-center p-8 bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 h-full border border-gray-100 hover:border-primary/20 hover:bg-primary/5 group focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                <Link
+                  href="/services#custom-development"
+                  className="block w-full text-center p-8 bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 h-full border border-gray-100 hover:border-primary/20 hover:bg-primary/5 group focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
                   aria-label="オーダーメイド開発の詳細を見る"
                 >
                   <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-full mb-6 group-hover:bg-primary/20 transition-colors duration-300">
@@ -201,14 +193,12 @@ export default function HomeClient({ posts }: HomeClientProps) {
                     <br className="hidden md:block" />
                     オーダーメイドのシステム開発
                   </p>
-                </button>
+                </Link>
               </FadeInSection>
               <FadeInSection delay={200} aria-label="AR/VR開発">
-                <button
-                  onClick={() => {
-                    window.location.href = '/services#ar-vr-development';
-                  }}
-                  className="w-full text-center p-8 bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 h-full border border-gray-100 hover:border-primary/20 hover:bg-primary/5 group focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                <Link
+                  href="/services#ar-vr-development"
+                  className="block w-full text-center p-8 bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 h-full border border-gray-100 hover:border-primary/20 hover:bg-primary/5 group focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
                   aria-label="AR/VR開発の詳細を見る"
                 >
                   <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-full mb-6 group-hover:bg-primary/20 transition-colors duration-300">
@@ -228,14 +218,12 @@ export default function HomeClient({ posts }: HomeClientProps) {
                     <br className="hidden md:block" />
                     AR/VRアプリケーション開発
                   </p>
-                </button>
+                </Link>
               </FadeInSection>
               <FadeInSection delay={300} aria-label="モバイルアプリ開発">
-                <button
-                  onClick={() => {
-                    window.location.href = '/services#mobile-development';
-                  }}
-                  className="w-full text-center p-8 bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 h-full border border-gray-100 hover:border-primary/20 hover:bg-primary/5 group focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                <Link
+                  href="/services#mobile-development"
+                  className="block w-full text-center p-8 bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 h-full border border-gray-100 hover:border-primary/20 hover:bg-primary/5 group focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
                   aria-label="モバイルアプリ開発の詳細を見る"
                 >
                   <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-full mb-6 group-hover:bg-primary/20 transition-colors duration-300">
@@ -255,14 +243,12 @@ export default function HomeClient({ posts }: HomeClientProps) {
                     <br className="hidden md:block" />
                     ネイティブ/ハイブリッドアプリ開発
                   </p>
-                </button>
+                </Link>
               </FadeInSection>
               <FadeInSection delay={400} aria-label="Webアプリケーション開発">
-                <button
-                  onClick={() => {
-                    window.location.href = '/services#web-development';
-                  }}
-                  className="w-full text-center p-8 bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 h-full border border-gray-100 hover:border-primary/20 hover:bg-primary/5 group focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                <Link
+                  href="/services#web-development"
+                  className="block w-full text-center p-8 bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 h-full border border-gray-100 hover:border-primary/20 hover:bg-primary/5 group focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
                   aria-label="Webアプリケーション開発の詳細を見る"
                 >
                   <div className="inline-flex items-center justify-center w-16 h-16 bg-primary/10 rounded-full mb-6 group-hover:bg-primary/20 transition-colors duration-300">
@@ -282,7 +268,7 @@ export default function HomeClient({ posts }: HomeClientProps) {
                     <br className="hidden md:block" />
                     フルスタックで対応
                   </p>
-                </button>
+                </Link>
               </FadeInSection>
             </div>
           </div>
@@ -375,9 +361,9 @@ export default function HomeClient({ posts }: HomeClientProps) {
               未来に向かって一歩踏み出すお手伝いをいたします。
             </p>
             <div className="text-center">
-              <a href="/about" className="text-base text-primary hover:underline">
+              <Link href="/about" className="text-base text-primary hover:underline">
                 詳しく見る
-              </a>
+              </Link>
             </div>
           </div>
         </section>
@@ -415,13 +401,13 @@ export default function HomeClient({ posts }: HomeClientProps) {
                 <br className="hidden md:block" />
                 お気軽にお問い合わせください。
               </p>
-              <a
+              <Link
                 href="/contact"
                 className="cta-button inline-block bg-white text-[#2285b1] px-6 py-2 rounded relative overflow-hidden"
               >
                 <span className="relative z-10">お問い合わせはこちら</span>
                 <div className="ripple absolute inset-0 bg-[#2285b1]/10"></div>
-              </a>
+              </Link>
             </FadeInSection>
           </div>
         </section>

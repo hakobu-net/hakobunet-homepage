@@ -31,18 +31,18 @@ function MainComponent() {
               はこぶねっと
             </Link>
             <div className="hidden md:flex items-center space-x-8">
-              <a
+              <Link
                 href="/services"
                 className="text-sm text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
               >
                 サービス
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/about"
                 className="text-sm text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
               >
                 会社概要
-              </a>
+              </Link>
             </div>
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -60,18 +60,18 @@ function MainComponent() {
         >
           <div className="container mx-auto px-6 py-4">
             <nav className="flex flex-col space-y-4">
-              <a
+              <Link
                 href="/services"
                 className="text-sm text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
               >
                 サービス
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/about"
                 className="text-sm text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors"
               >
                 会社概要
-              </a>
+              </Link>
             </nav>
           </div>
         </div>

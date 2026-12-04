@@ -6,6 +6,8 @@ const notoSansJP = Noto_Sans_JP({
   subsets: ['latin'],
   weight: ['400', '500', '700'],
   display: 'swap',
+  // Tailwind の font-sans から参照する（tailwind.config.js）
+  variable: '--font-noto-sans-jp',
 });
 
 export const viewport = {
@@ -157,7 +159,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="ja">
+    <html lang="ja" className={notoSansJP.variable}>
       <head>
         <link rel="icon" href="/favicon.ico" type="image/x-icon" />
         <link rel="icon" href="/favicon.ico" sizes="16x16" type="image/x-icon" />
@@ -177,7 +179,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body className={notoSansJP.className}>
+      <body className="font-sans">
         {children}
         <BackToTopButton />
       </body>

@@ -13,9 +13,6 @@ export const metadata: Metadata = {
   },
 };
 
-// 投稿は ISR で 5 分ごとに再生成（リクエスト毎の DynamoDB アクセスを避ける）
-export const revalidate = 300;
-
 export default async function HomePage() {
   const posts = (await listPostsForISR()).slice(0, 3);
 
