@@ -6,9 +6,6 @@ Allow: /
 
 # クロールしないパス
 Disallow: /api/
-Disallow: /admin/
-Disallow: /_next/
-Disallow: /static/
 
 # Sitemap の場所
 Sitemap: https://www.hakobu-net.jp/sitemap.xml
