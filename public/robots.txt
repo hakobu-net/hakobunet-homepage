@@ -1,0 +1,35 @@
+# robots.txt for hakobu-net.jp
+
+# すべての検索エンジンを許可
+User-agent: *
+Allow: /
+
+# クロールしないパス
+Disallow: /api/
+Disallow: /admin/
+Disallow: /_next/
+Disallow: /static/
+
+# Sitemap の場所
+Sitemap: https://www.hakobu-net.jp/sitemap.xml
+
+# AI検索エンジン特有の設定
+# ChatGPT (OpenAI)
+User-agent: GPTBot
+Allow: /
+
+# Google Gemini
+User-agent: Google-Extended
+Allow: /
+
+# Anthropic Claude
+User-agent: anthropic-ai
+Allow: /
+
+# Common AI crawlers
+User-agent: CCBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+

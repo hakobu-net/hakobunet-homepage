@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-5deg) translateX(-5px);
+  }
+  50% {
+    transform: rotate(5deg) translateX(5px);
+  }
+}
+
+/* フェードインアニメーション */
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sway {
+  animation: sway 2s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 1.2s ease-out forwards;
+}

@@ -1,0 +1,75 @@
+# AGENTS.md — はこぶねっと コーポレートサイト 開発ルール
+
+合同会社はこぶねっとの公式ホームページ（https://www.hakobu-net.jp）。
+目的は **会社・サービスの紹介と問い合わせ獲得**。SEO・表示速度・アクセシビリティを最優先し、機能は最小限に保つ。
+
+## 技術スタック
+
+- Next.js 16（App Router / Turbopack） + React 19 + TypeScript（`strict: false`、JS ファイル混在）
+- Tailwind CSS 3
+- データ: AWS DynamoDB（お知らせ投稿）/ S3（画像）/ SES v2（問い合わせメール）
+- デプロイ: **Vercel**（Node.js >= 20.9）
+
+## ディレクトリ
+
+```
+src/
+  app/          ルーティング（App Router）。各ページ・API ルート
+  components/   UI コンポーネント
+  lib/          サーバー専用ロジック（metadata.ts, posts.ts）
+  data/         静的データ
+  proxy.ts      Basic 認証・/admin のブロック（旧 middleware.ts）
+```
+
+## コマンド
+
+| 用途                      | コマンド           |
+| ------------------------- | ------------------ |
+| 開発                      | `npm run dev`      |
+| 本番ビルド                | `npm run build`    |
+| 型 / Lint / 整形 まとめて | `npm run validate` |
+
+変更後は最低限 `npm run validate && npm run build` を通すこと。
+
+## ルール
+
+### Next.js 16 の作法
+
+- `params` / `searchParams` / `cookies()` / `headers()` は **Promise**。必ず `await` する。
+- `middleware` は廃止名。リクエスト前処理は `src/proxy.ts`（`export function proxy`）に書く。
+- `next/head` は App Router では効かない。メタ情報は `metadata` / `generateMetadata` で定義する。
+- `'use client'` のページにメタ情報を付けたい場合は、同じディレクトリの `layout.tsx` で `pageMetadata()`（`src/lib/metadata.ts`）を使う。
+- `webpack` 設定は追加しない（Turbopack がデフォルト。追加するとビルドが失敗する）。
+- 内部リンクは `next/link` の `<Link>` を使う。
+
+### SEO（このサイトの最重要事項）
+
+- 新しいページには必ず `title` / `description` / `alternates.canonical` を設定する。
+- canonical はルート layout に置かない（全ページに継承され、すべてトップを指してしまう）。
+- 子ルートで `openGraph` を定義するとルートの `openGraph` は丸ごと上書きされる。`pageMetadata()` を使えば共通項目は補完される。
+- 公開ページを追加したら `src/app/sitemap.ts` にも追加する。
+- 構造化データ（JSON-LD）は既存の `@id`（`#organization`, `#website`）を参照して重複定義しない。
+
+### データ取得・パフォーマンス（Vercel 前提）
+
+- サーバーコンポーネントから自サイトの `/api/*` を `fetch` しない。`src/lib/posts.ts` を直接呼ぶ（関数呼び出しが二重になり、ビルド時に本番 URL を叩いてしまうため）。
+- 投稿を表示するページは ISR（`export const revalidate = 300` など）で静的配信する。`cache: 'no-store'` や `force-dynamic` は本当に必要な API ルートだけに限定する。
+- 投稿の更新は即時反映されない。再検証間隔（トップ・投稿詳細: 5 分、sitemap: 1 時間）経過後の最初のアクセスで裏で再生成され、その次のアクセスから新しい内容になる。再生成に失敗した場合は前回の内容が配信され続ける。
+- 画像は可能な限り `next/image` を使う。外部画像のホストは `next.config.js` の `remotePatterns` に追加する。
+- クライアントコンポーネントは必要最小限に。インタラクションが不要な部分はサーバーコンポーネントにする。
+
+### セキュリティ
+
+- `/admin` はローカル専用（`LOCAL_ADMIN_ONLY=true` のときのみ表示）。**本番（Vercel）では `LOCAL_ADMIN_ONLY` を設定しない**。
+- 秘密情報は `NEXT_PUBLIC_` を付けない（付けるとブラウザに露出する）。
+- `.env` / `.env.local` はコミットしない。必要な変数は `.env.example` に追記する。
+- ユーザー入力をメール本文などに埋め込むときはエスケープする（`src/app/api/contact/route.js` の `esc` を参照）。
+
+## 環境変数（Vercel の Project Settings で設定）
+
+`.env.example` を参照。AWS の認証情報は `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` に設定すれば SDK が自動で読む（コードに渡さない）。
+可能なら Vercel の OIDC 連携（https://vercel.com/docs/oidc/aws）で長期キーを使わない構成にする。
+
+## Git
+
+- 作業ブランチは `dev`。`main` へは PR 経由でマージする。
