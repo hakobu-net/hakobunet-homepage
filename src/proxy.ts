@@ -4,7 +4,17 @@ function isAuthenticated(req: NextRequest): boolean {
   const basicAuth = req.headers.get('authorization');
   if (!basicAuth?.startsWith('Basic ')) return false;
 
-  const [inputUser, inputPass] = atob(basicAuth.split(' ')[1]).split(':');
+  let decoded: string;
+  try {
+    decoded = atob(basicAuth.slice('Basic '.length));
+  } catch {
+    return false; // 不正な base64 は 500 ではなく 401 にする
+  }
+  // パスワードに ':' を含められるよう、最初の ':' だけで分割する
+  const sep = decoded.indexOf(':');
+  if (sep < 0) return false;
+  const inputUser = decoded.slice(0, sep);
+  const inputPass = decoded.slice(sep + 1);
   const user = process.env.BASIC_AUTH_USER || 'admin';
   const pass = process.env.BASIC_AUTH_PASS || 'password';
 

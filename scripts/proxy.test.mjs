@@ -24,15 +24,23 @@ test('本番: /admin と書き込み API は 404、GET は通す', () => {
   assert.equal(proxy(req('/api/post')).headers.get('x-middleware-next'), '1');
 });
 
-test('ローカル: /admin は Basic 認証必須', () => {
+test('ローカル: /admin は Basic 認証必須', (t) => {
+  const saved = { ...process.env };
+  t.after(() => {
+    for (const k of ['LOCAL_ADMIN_ONLY', 'BASIC_AUTH_USER', 'BASIC_AUTH_PASS']) {
+      if (saved[k] === undefined) delete process.env[k];
+      else process.env[k] = saved[k];
+    }
+  });
   process.env.LOCAL_ADMIN_ONLY = 'true';
   process.env.BASIC_AUTH_USER = 'u';
-  process.env.BASIC_AUTH_PASS = 'p';
+  process.env.BASIC_AUTH_PASS = 'p:q';
+  const ok = (r) => assert.equal(r.headers.get('x-middleware-next'), '1');
   assert.equal(proxy(req('/admin')).status, 401);
-  assert.equal(proxy(req('/admin', 'GET', basic('u', 'x'))).status, 401);
-  assert.equal(proxy(req('/admin', 'GET', basic('u', 'p'))).headers.get('x-middleware-next'), '1');
-  assert.equal(proxy(req('/api/post', 'POST')).headers.get('x-middleware-next'), '1');
-  delete process.env.LOCAL_ADMIN_ONLY;
+  assert.equal(proxy(req('/admin', 'GET', basic('u', 'p'))).status, 401);
+  assert.equal(proxy(req('/admin', 'GET', { authorization: 'Basic !!!' })).status, 401);
+  ok(proxy(req('/admin', 'GET', basic('u', 'p:q')))); // パスワードに ':' を含められる
+  ok(proxy(req('/api/post', 'POST')));
 });
 
 test('matcher は保護対象をすべて含む', () => {

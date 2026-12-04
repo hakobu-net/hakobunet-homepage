@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import HomeClient from '../components/HomeClient';
-import { listPostsForISR } from '@/lib/posts';
+import { listPosts } from '@/lib/posts';
 
 export const metadata: Metadata = {
   title: '合同会社はこぶねっと | オーダーメイド×ITサービス | 大分県日田市のIT企業',
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const posts = (await listPostsForISR()).slice(0, 3);
+  const posts = (await listPosts()).slice(0, 3);
 
   // 構造化データ: WebPage
   const webPageJsonLd = {

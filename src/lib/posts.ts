@@ -27,9 +27,6 @@ export async function listPosts(): Promise<PostSummary[]> {
   return posts;
 }
 
-// 呼び出し側の互換用（静的データなので失敗しない）
-export const listPostsForISR = listPosts;
-
 export type PostDetail = Omit<PostSummary, 'post_id' | 'redirectUrl' | 'createdAt'> & {
   id: string;
   redirectUrl: string;
