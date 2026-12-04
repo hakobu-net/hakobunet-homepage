@@ -13,12 +13,6 @@ const nextConfig = {
       },
       {
         protocol: 'https',
-        hostname: '**.amazonaws.com',
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
         hostname: 'instagram.com',
         port: '',
         pathname: '/**',

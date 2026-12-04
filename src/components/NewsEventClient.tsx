@@ -1,6 +1,7 @@
 'use client';
 import React, { useState, useCallback, Suspense } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import FadeInSection from './fade-in-section';
 import NavigationMenu from './navigation-menu';
 import Footer from './Footer';
@@ -61,7 +62,7 @@ export default function NewsEventClient({ posts }: { posts: Post[] }) {
 
   const finalFilteredPosts = searchTag
     ? filteredPosts.filter((post) =>
-        post.tags?.some((tag) => tag.toLowerCase().includes(searchTag.toLowerCase())),
+        post.tags?.some((tag) => tag.toLowerCase().includes(searchTag.toLowerCase()))
       )
     : filteredPosts;
 
@@ -82,7 +83,9 @@ export default function NewsEventClient({ posts }: { posts: Post[] }) {
       {/* 構造化データ */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionPageJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(collectionPageJsonLd),
+        }}
       />
       <script
         type="application/ld+json"
@@ -152,12 +155,12 @@ export default function NewsEventClient({ posts }: { posts: Post[] }) {
                 >
                   {post.imageUrl && post.imageUrl !== 'N/A' && (
                     <div className="relative h-48 overflow-hidden bg-gray-50 flex items-center justify-center">
-                      <img
+                      <Image
                         src={post.imageUrl}
                         alt={`${post.title} - 合同会社はこぶねっと ${post.category} | 大分県日田市のIT企業`}
-                        className="max-h-full max-w-full object-contain transition-transform duration-300 hover:scale-105"
-                        loading="lazy"
-                        style={{ display: 'block' }}
+                        fill
+                        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                        className="object-contain transition-transform duration-300 hover:scale-105"
                       />
                     </div>
                   )}

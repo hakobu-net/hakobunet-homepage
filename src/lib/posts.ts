@@ -1,10 +1,7 @@
 import 'server-only';
-import { DynamoDBClient } from '@aws-sdk/client-dynamodb';
 import postsData from '@/data/posts.json';
 
-// 書き込み API（管理画面・ローカル専用）用。サイトの表示は src/data/posts.json を参照する
-// 認証情報は AWS SDK が AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY から自動取得する
-export const dynamoDBClient = new DynamoDBClient({ region: process.env.REGION });
+// お知らせは src/data/posts.json の静的データ。更新は JSON と public/images/posts を編集してデプロイする
 
 export type PostSummary = {
   post_id: string;
@@ -26,9 +23,6 @@ const posts = postsData as PostSummary[];
 export async function listPosts(): Promise<PostSummary[]> {
   return posts;
 }
-
-// 呼び出し側の互換用（静的データなので失敗しない）
-export const listPostsForISR = listPosts;
 
 export type PostDetail = Omit<PostSummary, 'post_id' | 'redirectUrl' | 'createdAt'> & {
   id: string;

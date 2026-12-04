@@ -7,7 +7,7 @@
 
 - Next.js 16（App Router / Turbopack） + React 19 + TypeScript（`strict: false`、JS ファイル混在）
 - Tailwind CSS 3
-- データ: AWS DynamoDB（お知らせ投稿）/ S3（画像）/ SES v2（問い合わせメール）
+- データ: お知らせ投稿は `src/data/posts.json`（静的。画像は `public/images/posts`）。更新は JSON を編集してデプロイする。AWS は問い合わせメールの SES v2 のみ
 - デプロイ: **Vercel**（Node.js >= 20.9）
 
 ## ディレクトリ
@@ -18,7 +18,6 @@ src/
   components/   UI コンポーネント
   lib/          サーバー専用ロジック（metadata.ts, posts.ts）
   data/         静的データ
-  proxy.ts      Basic 認証・/admin のブロック（旧 middleware.ts）
 ```
 
 ## コマンド
@@ -53,14 +52,15 @@ src/
 ### データ取得・パフォーマンス（Vercel 前提）
 
 - サーバーコンポーネントから自サイトの `/api/*` を `fetch` しない。`src/lib/posts.ts` を直接呼ぶ（関数呼び出しが二重になり、ビルド時に本番 URL を叩いてしまうため）。
-- 投稿を表示するページは ISR（`export const revalidate = 300` など）で静的配信する。`cache: 'no-store'` や `force-dynamic` は本当に必要な API ルートだけに限定する。
-- 投稿の更新は即時反映されない。再検証間隔（トップ・投稿詳細: 5 分、sitemap: 1 時間）経過後の最初のアクセスで裏で再生成され、その次のアクセスから新しい内容になる。再生成に失敗した場合は前回の内容が配信され続ける。
+- 投稿は `src/data/posts.json` の静的データなので、表示ページはビルド時に完全静的生成する（`revalidate` 不要）。投稿の更新はデプロイで反映される。
+- `cache: 'no-store'` や `force-dynamic` は本当に必要な API ルートだけに限定し、可能なら `Cache-Control: s-maxage` で CDN キャッシュさせる（`/api/instagram` 参照）。
+- ファーストビュー（ヒーロー）の要素を JS 依存のフェードイン（`FadeInSection`）で隠さない。LCP が JS 読み込み待ちになる。
+- スクロール量などの高頻度イベントを state に入れない（ページ全体が再レンダリングされる）。ref で DOM を直接更新する。
 - 画像は可能な限り `next/image` を使う。外部画像のホストは `next.config.js` の `remotePatterns` に追加する。
 - クライアントコンポーネントは必要最小限に。インタラクションが不要な部分はサーバーコンポーネントにする。
 
 ### セキュリティ
 
-- `/admin` はローカル専用（`LOCAL_ADMIN_ONLY=true` のときのみ表示）。**本番（Vercel）では `LOCAL_ADMIN_ONLY` を設定しない**。
 - 秘密情報は `NEXT_PUBLIC_` を付けない（付けるとブラウザに露出する）。
 - `.env` / `.env.local` はコミットしない。必要な変数は `.env.example` に追記する。
 - ユーザー入力をメール本文などに埋め込むときはエスケープする（`src/app/api/contact/route.js` の `esc` を参照）。

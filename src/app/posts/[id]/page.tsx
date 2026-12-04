@@ -3,10 +3,10 @@ import NavigationMenuWrapper from '../../../components/NavigationMenuWrapper';
 import YouTubeEmbed from '../../../components/YouTubeEmbed';
 import Footer from '../../../components/Footer';
 import ReactMarkdown from 'react-markdown';
+import Image from 'next/image';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getPost, listPosts } from '@/lib/posts';
-
-export const revalidate = 300;
 
 // 投稿は src/data/posts.json の静的データなので、ビルド時に全件生成する
 export async function generateStaticParams() {
@@ -200,10 +200,14 @@ export default async function PostDetailPage({ params }: PageProps) {
         <article className="space-y-8">
           {post.imageUrl && post.imageUrl !== 'N/A' && (
             <div className="rounded-xl overflow-hidden flex justify-center items-center">
-              <img
+              <Image
                 src={post.imageUrl}
                 alt={`${post.title} - 合同会社はこぶねっと ${post.category || 'ニュース'} | AR/VR開発・システム開発`}
-                loading="lazy"
+                width={1200}
+                height={900}
+                sizes="(min-width: 896px) 896px, 100vw"
+                loading="eager"
+                fetchPriority="high"
                 className="w-full h-auto max-w-xs sm:max-w-full"
               />
             </div>
@@ -212,6 +216,21 @@ export default async function PostDetailPage({ params }: PageProps) {
             <div className="text-lg text-gray-600 dark:text-gray-300 mb-6 whitespace-pre-line leading-relaxed">
               <ReactMarkdown
                 components={{
+                  // 本文中のサイト内画像も最適化して配信（外部画像はそのまま）
+                  img: ({ node, src, alt }) =>
+                    typeof src === 'string' && src.startsWith('/') ? (
+                      <Image
+                        src={src}
+                        alt={alt ?? ''}
+                        width={1200}
+                        height={900}
+                        sizes="(min-width: 896px) 896px, 100vw"
+                        className="w-full h-auto"
+                      />
+                    ) : (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={src} alt={alt ?? ''} loading="lazy" />
+                    ),
                   // リンクのスタイルをカスタマイズ
                   a: ({ node, ...props }) => (
                     <a
@@ -341,7 +360,7 @@ export default async function PostDetailPage({ params }: PageProps) {
         </article>
 
         <div className="mt-32 flex justify-center z-50 animate-bounce">
-          <a
+          <Link
             href="/contact"
             className="inline-block px-8 py-3 bg-primary flex justify-content text-white rounded-full shadow-md hover:bg-primary/90 transition-colors font-semibold text-base"
           >
@@ -360,7 +379,7 @@ export default async function PostDetailPage({ params }: PageProps) {
               />
             </svg>
             開発のご相談はこちらから
-          </a>
+          </Link>
         </div>
       </main>
 

@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 
-export const dynamic = 'force-dynamic'; // はい、これはNext.jsのルートハンドラでバックエンドキャッシュを無効化する正しい設定です。
+// ビルド時に取得・固定されないよう動的にし、成功時のみ CDN で 10 分キャッシュする
+// （ストーリーは 24 時間で消えるので十分。訪問ごとに Graph API を叩かない）
+export const dynamic = 'force-dynamic';
 
 export async function GET() {
   const INSTAGRAM_USER_ID = process.env.INSTAGRAM_ID; // InstagramユーザーID
@@ -17,9 +19,7 @@ export async function GET() {
   try {
     const response = await fetch(
       `https://graph.facebook.com/v19.0/${INSTAGRAM_USER_ID}/stories?fields=${FIELDS}&access_token=${ACCESS_TOKEN}`,
-      {
-        cache: 'no-store', // キャッシュを無効化
-      }
+      { cache: 'no-store' }
     );
 
     if (!response.ok) {
@@ -41,7 +41,11 @@ export async function GET() {
       media_url: item.media_url || item.thumbnail_url || '',
       is_video: Boolean(item.media_type === 'VIDEO' && item.media_url),
     }));
-    return NextResponse.json(stories);
+    return NextResponse.json(stories, {
+      headers: {
+        'Cache-Control': 'public, s-maxage=600, stale-while-revalidate=3600',
+      },
+    });
   } catch (error) {
     console.error('Error:', error);
     return NextResponse.json(

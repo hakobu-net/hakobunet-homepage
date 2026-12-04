@@ -28,9 +28,7 @@ const InstagramStories = () => {
   useEffect(() => {
     const fetchStories = async () => {
       try {
-        const res = await fetch(`api/instagram`, {
-          cache: 'no-store', // キャッシュを無効化
-        });
+        const res = await fetch('/api/instagram');
         if (!res.ok) throw new Error('取得失敗');
         setStoryList(await res.json());
       } catch (e) {
@@ -63,6 +61,8 @@ const InstagramStories = () => {
             height="480"
             frameBorder="0"
             scrolling="no"
+            loading="lazy"
+            title="Instagram"
             className="border-2 border-gray-300 rounded-lg max-w-full"
             style={{ maxHeight: '80%' }}
           ></iframe>

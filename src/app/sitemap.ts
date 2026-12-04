@@ -1,7 +1,5 @@
 import { MetadataRoute } from 'next';
-import { listPostsForISR } from '@/lib/posts';
-
-export const revalidate = 3600;
+import { listPosts } from '@/lib/posts';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.hakobu-net.jp';
@@ -53,7 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   // 動的な投稿ページ
-  const dynamicPages: MetadataRoute.Sitemap = (await listPostsForISR()).map((post) => ({
+  const dynamicPages: MetadataRoute.Sitemap = (await listPosts()).map((post) => ({
     url: `${baseUrl}/posts/${post.post_id}`,
     lastModified: post.date ? new Date(post.date) : new Date(),
     changeFrequency: 'weekly' as const,
