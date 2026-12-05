@@ -145,6 +145,17 @@ export default function ServicePage() {
           </div>
         </section>
         <section className="sec">
+          <SectionTitle>つながるIT</SectionTitle>
+          <div className="box" style={{ padding: 'clamp(20px, 2.6vw, 28px)' }}>
+            <p style={{ margin: '0 0 10px' }}>
+              私たちが提供する「つながるIT」は、幅広い知識と技術を活かして、お客様の想いと未来をつなげる力になります。常に新しい技術を追求し、お客様のビジネスに必要な最適な技術を提供します。
+            </p>
+            <p className="dot" style={{ margin: 0, fontSize: 14, color: 'var(--sea2)' }}>
+              最新技術の活用 ／ ビジネス課題の解決 ／ 未来志向のソリューション
+            </p>
+          </div>
+        </section>
+        <section className="sec">
           <SectionTitle>ステージの進め方 ― ご依頼の流れ</SectionTitle>
           <ol className={`g4 ${styles.flow}`}>
             {flow.map(([t, d], i) => (
