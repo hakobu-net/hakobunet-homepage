@@ -7,11 +7,7 @@
   flex: none;
   width: clamp(60px, 7vw, 80px);
   height: clamp(60px, 7vw, 80px);
-  border: 4px solid var(--ink);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: clamp(17px, 2vw, 22px);
+  image-rendering: pixelated;
 }
 .item h3 {
   margin: 0 0 4px;

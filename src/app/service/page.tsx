@@ -35,8 +35,7 @@ const items = [
       '長期的な運用サポート',
     ],
     serviceType: 'ソフトウェア開発',
-    ic: '{ }',
-    bg: '#F2C14E',
+    ic: 'custom',
   },
   {
     id: 'ar-vr-development',
@@ -46,8 +45,7 @@ const items = [
     desc: 'Unity、WebARなどのプラットフォームを活用し、AR/VRアプリケーションの開発を行っています。Apple Vision Pro向けの開発、モバイル用ARアプリ、イベント向けARコンテンツなど、幅広い分野での開発実績があります。',
     points: ['Apple Vision Pro対応', 'モバイルARアプリ開発', 'イベント向けARコンテンツ'],
     serviceType: 'AR/VR開発',
-    ic: 'AR',
-    bg: '#7CC8EA',
+    ic: 'arvr',
   },
   {
     id: 'mobile-development',
@@ -57,8 +55,7 @@ const items = [
     desc: 'React Native / Expo、Swift、Kotlinを使用し、iOS/Androidアプリの開発を行っています。ネイティブアプリ、ハイブリッドアプリのどちらにも対応し、音楽配信アプリや決済アプリなど、多様な実績があります。',
     points: ['ネイティブ/ハイブリッドアプリ開発', '決済アプリ開発'],
     serviceType: 'モバイルアプリ開発',
-    ic: 'APP',
-    bg: '#F4E2BE',
+    ic: 'mobile',
   },
   {
     id: 'web-development',
@@ -68,8 +65,7 @@ const items = [
     desc: 'フロントエンドからバックエンドまでフルスタックで対応可能です。業務管理システム、予約システム、決済システムなど、幅広い分野でのシステム開発を手掛けています。',
     points: ['フルスタック開発', '業務効率化システム', '決済システム開発'],
     serviceType: 'Webアプリケーション開発',
-    ic: 'WEB',
-    bg: '#A3D9F0',
+    ic: 'web',
   },
 ];
 
@@ -132,9 +128,14 @@ export default function ServicePage() {
           <div className="g2">
             {items.map((s) => (
               <div key={s.id} id={s.id} className={`box ${styles.item}`}>
-                <div className={`${styles.ic} dot`} aria-hidden="true" style={{ background: s.bg }}>
-                  {s.ic}
-                </div>
+                <Image
+                  className={styles.ic}
+                  src={`/svg/service/${s.ic}.svg`}
+                  alt=""
+                  width={80}
+                  height={80}
+                  unoptimized
+                />
                 <div>
                   <h3 className="dot">{s.name}</h3>
                   <p>{s.short}</p>

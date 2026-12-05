@@ -11,24 +11,28 @@ import styles from './home.module.css';
 export const SERVICES = [
   {
     href: '/service#custom-development',
+    ic: '/svg/service/custom.svg',
     title: 'オーダーメイド開発',
     short: 'オーダーメイド',
     text: 'お客様のニーズや目標に合わせたシステム開発',
   },
   {
     href: '/service#ar-vr-development',
+    ic: '/svg/service/arvr.svg',
     title: 'AR/VR 開発',
     short: 'AR/VR',
     text: 'Unity、WebARを活用したアプリケーション開発',
   },
   {
     href: '/service#mobile-development',
+    ic: '/svg/service/mobile.svg',
     title: 'モバイルアプリ開発',
     short: 'モバイルアプリ',
     text: 'iOS/Android向けネイティブ・ハイブリッドアプリ',
   },
   {
     href: '/service#web-development',
+    ic: '/svg/service/web.svg',
     title: 'Webアプリ開発',
     short: 'Webアプリ',
     text: 'フロントエンドからバックエンドまでフルスタック',
@@ -116,7 +120,8 @@ export default async function Voyage() {
                 {SERVICES.map((s) => (
                   <li key={s.href}>
                     <Link href={s.href} className="box">
-                      ■ {s.short}
+                      <Image src={s.ic} alt="" width={32} height={32} unoptimized />
+                      {s.short}
                     </Link>
                   </li>
                 ))}
