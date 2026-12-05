@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
   path: '/service',
   title: 'サービス内容 | 合同会社はこぶねっと | AR/VR開発・システム開発',
   description:
-    '合同会社はこぶねっとのサービス内容をご紹介します。Unity・WebARを活用したAR/VR開発、オーダーメイド開発、Webアプリケーション開発、モバイルアプリケーション開発など、幅広いITサービスを提供。大分県日田市のIT企業です。',
+    '合同会社はこぶねっとのサービス内容。オーダーメイド開発、Unity・WebARを活用したAR/VR開発、Webアプリ・モバイルアプリ開発、日田市周辺の法人向けITサポート「はこぶねっとデスク」、LINEでチケット販売・決済ができる「はこぶねっとリンク」。大分県日田市のIT企業です。',
   keywords:
     'AR/VR開発, Unity, WebAR, Apple Vision Pro, システム開発, Webアプリ開発, モバイルアプリ開発, ITサービス, オーダーメイド開発, フルスタック開発, 大分県, 日田市, はこぶねっと',
   ogDescription:
@@ -83,18 +83,36 @@ const jsonLd = [
     '@type': 'ItemList',
     name: '合同会社はこぶねっとのサービス一覧',
     description:
-      'AR/VR開発、システム開発、Webアプリケーション開発、モバイルアプリケーション開発など、幅広いITサービスを提供しています。',
-    itemListElement: [items[0], items[1], items[3], items[2]].map((s, i) => ({
-      '@type': 'Service',
-      position: i + 1,
-      '@id': `${ORIGIN}/service#${s.id}`,
-      name: s.ldName,
-      description: s.desc,
-      provider: { '@id': `${ORIGIN}/#organization` },
-      areaServed: 'JP',
-      serviceType: s.serviceType,
-      offers: { '@type': 'Offer', availability: 'https://schema.org/InStock' },
-    })),
+      'オーダーメイド開発、AR/VR開発、Webアプリケーション開発、モバイルアプリケーション開発、法人向けITサポート、LINE連携のチケット販売・決済システムを提供しています。',
+    itemListElement: [
+      ...[items[0], items[1], items[3], items[2]].map((s) => ({
+        '@type': 'Service',
+        '@id': `${ORIGIN}/service#${s.id}`,
+        url: `${ORIGIN}/service#${s.id}`,
+        name: s.ldName,
+        description: s.desc,
+        provider: { '@id': `${ORIGIN}/#organization` },
+        areaServed: 'JP',
+        serviceType: s.serviceType,
+      })),
+      // 説明・対象エリアは各ページの構造化データ（同じ @id）が正。食い違わないようここには書かない
+      {
+        '@type': 'Service',
+        '@id': `${ORIGIN}/hakobunetdesk#service`,
+        url: `${ORIGIN}/hakobunetdesk`,
+        name: 'はこぶねっとデスク',
+        provider: { '@id': `${ORIGIN}/#organization` },
+        serviceType: '法人向けITサポート',
+      },
+      {
+        '@type': 'Service',
+        '@id': `${ORIGIN}/hakobunetlink#service`,
+        url: `${ORIGIN}/hakobunetlink`,
+        name: 'はこぶねっとリンク',
+        provider: { '@id': `${ORIGIN}/#organization` },
+        serviceType: 'LINE連携のチケット販売・決済システム',
+      },
+    ].map((item, i) => ({ '@type': 'ListItem', position: i + 1, item })),
   },
   {
     '@context': 'https://schema.org',
@@ -119,7 +137,8 @@ export default function ServicePage() {
       <SiteHeader />
       <SubHero
         stage="サービス"
-        title="アイテムを ゲット！"
+        title="サービス内容"
+        catchCopy="アイテムを ゲット！"
         lead="あなたの冒険に合わせて、必要な道具をそろえます。"
         crumbs={[{ href: '/', label: 'TOP' }, { label: 'サービス' }]}
       />

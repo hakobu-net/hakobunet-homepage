@@ -62,7 +62,8 @@ export default async function NewsPage() {
       <SiteHeader />
       <SubHero
         stage="ニュース"
-        title="こうかい にっし"
+        title="ニュース・お知らせ"
+        catchCopy="こうかい にっし"
         lead="はこぶねっとの最新のお知らせです。"
         crumbs={[{ href: '/', label: 'TOP' }, { label: 'ニュース' }]}
       />

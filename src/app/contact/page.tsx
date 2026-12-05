@@ -78,7 +78,8 @@ export default function ContactPage() {
       <SiteHeader />
       <SubHero
         stage="お問い合わせ"
-        title="いっしょに しゅっこう！"
+        title="お問い合わせ"
+        catchCopy="いっしょに しゅっこう！"
         lead="まだ言葉になっていない想いも、まずは聞かせてください。"
         crumbs={[{ href: '/', label: 'TOP' }, { label: 'お問い合わせ' }]}
       />
