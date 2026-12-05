@@ -59,7 +59,7 @@ export default async function HomeSections() {
           </section>
 
           <section className="sec" aria-labelledby="home-news">
-            <SectionTitle id="home-news">こうかい にっし</SectionTitle>
+            <SectionTitle id="home-news">ニュース</SectionTitle>
             <div className="g3">
               {posts.map((p) => {
                 const href = postHref(p);
