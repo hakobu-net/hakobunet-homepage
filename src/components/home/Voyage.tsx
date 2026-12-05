@@ -1,0 +1,221 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { listPosts } from '@/lib/posts';
+import { webWorks } from '@/data/webWorks';
+import Ship from '@/components/site/Ship';
+import VoyageController from './VoyageController';
+import { isExternal, postHref, ymd } from './postLink';
+import styles from './home.module.css';
+
+const SERVICES = [
+  {
+    href: '/service#custom-development',
+    title: 'オーダーメイド開発',
+    text: 'お客様のニーズや目標に合わせたシステム開発',
+  },
+  {
+    href: '/service#ar-vr-development',
+    title: 'AR/VR 開発',
+    text: 'Unity、WebARを活用したアプリケーション開発',
+  },
+  {
+    href: '/service#mobile-development',
+    title: 'モバイルアプリ開発',
+    text: 'iOS/Android向けネイティブ・ハイブリッドアプリ',
+  },
+  {
+    href: '/service#web-development',
+    title: 'Webアプリ開発',
+    text: 'フロントエンドからバックエンドまでフルスタック',
+  },
+];
+
+// JS 無効時は横移動できないので、全パネルを縦に積んで読めるようにする（装飾・HUD・操作ボタンは隠す）
+const s = styles;
+const NO_JS_CSS = `
+.${s.voy}{height:auto}
+.${s.stage}{position:static;height:auto;overflow:visible}
+.${s.track}{position:relative;width:auto;display:block}
+.${s.pn}{display:block;padding:36px clamp(16px,4vw,64px) 28px}
+.${s.hud},.${s.ctl},.${s.clouds},.${s.skyg},.${s.mtnw},.${s.sea},.${s.voy} .ship{display:none}
+`;
+
+export default async function Voyage() {
+  const latest = (await listPosts()).slice(0, 2);
+
+  return (
+    <VoyageController>
+      <div className={styles.stage}>
+        <div className={`${styles.hud} dot`} aria-live="polite">
+          <span>
+            STAGE 1-<span data-v="stg">1</span>　<span data-v="stgName">しゅっこう</span>
+          </span>
+          <span className={styles.hp}>
+            <svg
+              width="20"
+              height="18"
+              viewBox="0 0 10 9"
+              aria-hidden="true"
+              style={{ imageRendering: 'pixelated' }}
+            >
+              <path
+                d="M1 0h3v1h2V0h3v1h1v4H9v1H8v1H7v1H6v1H4V8H3V7H2V6H1V5H0V1h1z"
+                fill="#D9483B"
+              />
+            </svg>
+            想い × <span data-v="hearts">1</span>
+          </span>
+        </div>
+        <div className={styles.skyg} data-v="skyg" aria-hidden="true" />
+        <div className={styles.mtnw} aria-hidden="true">
+          <div className={styles.mtn} data-v="mtn" />
+        </div>
+        <div className={styles.clouds} data-v="clouds" aria-hidden="true">
+          <span className={styles.cl} style={{ left: '8%', top: '18%' }} />
+          <span
+            className={styles.cl}
+            style={{ left: '30%', top: '26%', transform: 'scale(.75)' }}
+          />
+          <span className={styles.cl} style={{ left: '52%', top: '15%' }} />
+          <span
+            className={styles.cl}
+            style={{ left: '76%', top: '23%', transform: 'scale(.75)' }}
+          />
+        </div>
+
+        <div className={styles.track} data-v="track">
+          <article className={styles.pn} data-name="しゅっこう">
+            <div className={`${styles.in} box ${styles.hero}`}>
+              <p className={`${styles.say} dot`}>はこぶロボ「いっしょに しゅっこうしよう！」</p>
+              <h1 className="dot">
+                想いをカタチに、
+                <br />
+                未来を運ぶ。
+              </h1>
+              <p className={styles.lead}>
+                どんなシステムがほしいか、まだ言葉にならなくても大丈夫。お話を聞くところから、オーダーメイドでカタチにします。
+              </p>
+              <a href="#svc" className="pbtn" data-v="start">
+                ▶ スタート
+              </a>
+            </div>
+          </article>
+
+          <article className={styles.pn} id="svc" data-name="サービス">
+            <div className={styles.in} style={{ maxWidth: 960 }}>
+              <h2 className={`${styles.h2} dot`}>
+                アイテムを ゲット！<span className={styles.tag}>サービス</span>
+              </h2>
+              <div className={styles.svc}>
+                {SERVICES.map((s) => (
+                  <Link key={s.href} href={s.href} className="box">
+                    <h3 className="dot">■ {s.title}</h3>
+                    <p>{s.text}</p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </article>
+
+          <article className={styles.pn} data-name="じっせき">
+            <div className={styles.in} style={{ maxWidth: 1040 }}>
+              <h2 className={`${styles.h2} dot`}>
+                クリアした ステージ<span className={styles.tag}>実績</span>
+              </h2>
+              <div className={styles.wk}>
+                {webWorks.map((w) => (
+                  <a
+                    key={w.url}
+                    href={w.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="box"
+                  >
+                    <div className={styles.wkimg}>
+                      <Image
+                        src={w.image}
+                        alt={`${w.name} ${w.category}`}
+                        fill
+                        sizes="(min-width:1024px) 340px, (min-width:768px) 45vw, 120px"
+                      />
+                    </div>
+                    <span>
+                      <b className="dot">{w.name}</b>
+                      <small>{w.category}</small>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </article>
+
+          <article className={styles.pn} data-name="せんちょう">
+            <div className={`${styles.in} box ${styles.cap}`}>
+              <p className="dot" style={{ margin: '0 0 10px', color: 'var(--sea2)', fontSize: 15 }}>
+                せんちょう「ようこそ、はこぶねっとへ。」
+              </p>
+              <h2 className={`${styles.h2} dot`} style={{ marginBottom: 12 }}>
+                お客様の想いと未来を、つなげる。
+              </h2>
+              <p style={{ margin: 0, fontSize: 15 }}>
+                ビジョンの実現に向けて、オーダーメイドで最適な技術をご提案します。
+              </p>
+              <div className={`${styles.news} dot`}>
+                {latest.map((p, i) => {
+                  const href = postHref(p);
+                  const label = `${i === 0 ? 'NEW! ' : ''}${ymd(p.date)} ${p.title}`;
+                  return isExternal(href) ? (
+                    <a key={p.post_id} href={href} target="_blank" rel="noopener noreferrer">
+                      {label}
+                    </a>
+                  ) : (
+                    <Link key={p.post_id} href={href}>
+                      {label}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          </article>
+
+          <article className={styles.pn} data-name="ゴール">
+            <div className={`${styles.in} ${styles.goal}`}>
+              <p className="dot" style={{ margin: '0 0 6px', fontSize: 22, color: 'var(--sea2)' }}>
+                STAGE CLEAR!
+              </p>
+              <h2 className={`${styles.h2} dot`} style={{ marginBottom: 24 }}>
+                つぎの冒険は、
+                <br />
+                あなたの想いから。
+              </h2>
+              <Link href="/contact" className="pbtn" style={{ fontSize: 22, padding: '12px 36px' }}>
+                ▶ お問い合わせ
+              </Link>
+            </div>
+          </article>
+        </div>
+
+        <div className={styles.sea} aria-hidden="true">
+          <div className={styles.seag} data-v="seag" />
+          <div className={styles.wv} data-v="wv" />
+          <div className={styles.wv2} data-v="wv2" />
+        </div>
+        <div data-v="ship">
+          <Ship />
+        </div>
+        <div className={styles.ctl}>
+          <button type="button" className="pbtn" data-v="prev" aria-label="前のステージへ">
+            ◀
+          </button>
+          <button type="button" className="pbtn" data-v="next" aria-label="次のステージへ">
+            ▶
+          </button>
+        </div>
+      </div>
+      {/* stage の後ろに置く（VoyageController は firstElementChild を stage として扱う） */}
+      <noscript>
+        <style dangerouslySetInnerHTML={{ __html: NO_JS_CSS }} />
+      </noscript>
+    </VoyageController>
+  );
+}

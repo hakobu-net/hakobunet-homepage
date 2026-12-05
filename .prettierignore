@@ -1,0 +1,5 @@
+MOCK/
+docs/design-reference/
+.next/
+node_modules/
+.superpowers/

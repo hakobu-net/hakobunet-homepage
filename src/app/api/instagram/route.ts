@@ -12,14 +12,14 @@ export async function GET() {
   if (!ACCESS_TOKEN) {
     return NextResponse.json(
       { error: 'Instagramアクセストークンが設定されていません' },
-      { status: 500 }
+      { status: 500 },
     );
   }
 
   try {
     const response = await fetch(
       `https://graph.facebook.com/v19.0/${INSTAGRAM_USER_ID}/stories?fields=${FIELDS}&access_token=${ACCESS_TOKEN}`,
-      { cache: 'no-store' }
+      { cache: 'no-store' },
     );
 
     if (!response.ok) {
@@ -50,7 +50,7 @@ export async function GET() {
     console.error('Error:', error);
     return NextResponse.json(
       { error: 'ストーリーの取得中にエラーが発生しました' },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
