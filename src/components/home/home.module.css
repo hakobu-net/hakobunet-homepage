@@ -413,9 +413,17 @@
 .pad {
   padding: clamp(16px, 3vw, 28px);
 }
+.gameSec {
+  display: block;
+}
+@media (max-width: 767px) {
+  .gameSec {
+    display: none;
+  }
+}
 .game {
   position: relative;
-  height: 240px;
+  height: 260px;
   overflow: hidden;
   background: linear-gradient(#7cc8ea 0 60%, #7fb59a 60%);
 }

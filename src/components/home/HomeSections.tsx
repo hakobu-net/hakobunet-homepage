@@ -78,7 +78,8 @@ export default async function HomeSections() {
           </div>
         </section>
 
-        <section className="sec" aria-labelledby="home-game">
+        {/* スマホ（767px以下）では表示しない。キーボード前提のミニゲームのため */}
+        <section className={`sec ${styles.gameSec}`} aria-labelledby="home-game">
           <SectionTitle id="home-game">おまけステージ</SectionTitle>
           <div className="box">
             <div className={styles.game}>
