@@ -1,32 +1,9 @@
 # robots.txt for hakobu-net.jp
 
-# すべての検索エンジンを許可
+# 検索エンジン・AI検索（Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot など）をすべて許可する。
+# 個別の User-agent グループを書くと、そのボットには下の Disallow が効かなくなるので書かない。
 User-agent: *
 Allow: /
-
-# クロールしないパス
 Disallow: /api/
 
-# Sitemap の場所
 Sitemap: https://www.hakobu-net.jp/sitemap.xml
-
-# AI検索エンジン特有の設定
-# ChatGPT (OpenAI)
-User-agent: GPTBot
-Allow: /
-
-# Google Gemini
-User-agent: Google-Extended
-Allow: /
-
-# Anthropic Claude
-User-agent: anthropic-ai
-Allow: /
-
-# Common AI crawlers
-User-agent: CCBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-

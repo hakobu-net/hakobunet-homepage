@@ -105,7 +105,8 @@ export default function CompanyPage() {
       <SiteHeader />
       <SubHero
         stage="会社紹介"
-        title="はこぶねっとの航海日誌"
+        title="会社紹介"
+        catchCopy="はこぶねっとの航海日誌"
         lead="日田の港から、お客様の想いを運んでいます。"
         crumbs={[{ href: '/', label: 'TOP' }, { label: '会社紹介' }]}
       />

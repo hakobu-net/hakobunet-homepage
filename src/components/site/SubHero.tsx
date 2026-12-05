@@ -7,12 +7,15 @@ type Crumb = { href?: string; label: string };
 export default function SubHero({
   stage,
   title,
+  catchCopy,
   lead,
   crumbs,
   small = false,
 }: {
   stage: string;
   title: string;
+  /** h1 の下に出すゲーム風の小見出し。h1 は検索・AI 向けに何のページか分かる言葉にする */
+  catchCopy?: string;
   lead?: string;
   crumbs: Crumb[];
   /** 長いタイトル（ニュース記事）用に見出しを小さくする */
@@ -45,6 +48,11 @@ export default function SubHero({
           <h1 className="dot">
             <Phrase>{title}</Phrase>
           </h1>
+          {catchCopy && (
+            <p className="cc dot">
+              <Phrase>{catchCopy}</Phrase>
+            </p>
+          )}
           {lead && (
             <p className="lead">
               <Phrase>{lead}</Phrase>

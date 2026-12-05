@@ -5,6 +5,7 @@ import SectionTitle from '@/components/site/SectionTitle';
 import CtaBand from '@/components/site/CtaBand';
 import styles from './hakobunetlink.module.css';
 import Phrase from '@/components/site/Phrase';
+import { SITE_URL } from '@/lib/metadata';
 
 // ponytail: 料金・サポート範囲は未確定。「要確認」の箇所は確定後に差し替える
 const TBD = <span className={styles.tbd}>要確認</span>;
@@ -71,6 +72,32 @@ const faq: [string, React.ReactNode][] = [
   ['サポートの範囲は？', <>導入時の設定と運用中のご相談に対応します。{TBD}</>],
 ];
 
+// 料金・サポート範囲は未確定のため構造化データには入れない（本文が正）
+const URL = `${SITE_URL}/hakobunetlink`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${URL}#service`,
+    url: URL,
+    name: 'はこぶねっとリンク',
+    serviceType: 'LINE連携のチケット販売・決済システム',
+    description:
+      'LINE公式アカウントで、チケット販売・事前決済・QR入場ができるしくみ。購入者はLINEの友だち追加だけで購入でき、カード決済はSquareが処理します。イベントチケット販売、QRチェックイン、飲食店のテイクアウト事前注文に対応し、初期設定ははこぶねっとが行います。',
+    provider: { '@id': `${SITE_URL}/#organization` },
+    areaServed: 'JP',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ホーム', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'サービス', item: `${SITE_URL}/service` },
+      { '@type': 'ListItem', position: 3, name: 'はこぶねっとリンク', item: URL },
+    ],
+  },
+];
+
 const Cards = ({ items }: { items: [string, React.ReactNode][] | string[][] }) => (
   <div className={items.length === 4 ? 'g4' : items.length === 3 ? 'g3' : 'g2'}>
     {items.map(([t, d]) => (
@@ -89,6 +116,13 @@ const Cards = ({ items }: { items: [string, React.ReactNode][] | string[][] }) =
 export default function HakobunetLinkPage() {
   return (
     <div className="sub-page">
+      {jsonLd.map((d) => (
+        <script
+          key={d['@type']}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }}
+        />
+      ))}
       <SiteHeader />
       <SubHero
         stage="サービス"

@@ -44,7 +44,11 @@ export default async function HomeSections() {
             <div className={`box ${styles.pad} ${styles.about}`}>
               <p className="dot">「想いをカタチに、未来を運ぶ」</p>
               <p>
-                合同会社はこぶねっとは、大分県日田市のIT企業です。お客様一人ひとりの課題や夢に寄り添い、AR/VR開発・システム開発・Webアプリ・モバイルアプリをオーダーメイドでご提案します。
+                合同会社はこぶねっとは、大分県日田市のIT企業です。お客様一人ひとりの課題や夢に寄り添い、AR/VR開発・システム開発・Webアプリ・モバイルアプリをオーダーメイドでご提案します。日田市周辺の会社向けには「IT担当」を代わりに引き受ける
+                <Link href="/hakobunetdesk">はこぶねっとデスク</Link>
+                、イベントやお店向けにはLINEでチケット販売・事前決済ができる
+                <Link href="/hakobunetlink">はこぶねっとリンク</Link>
+                も提供しています。
               </p>
             </div>
             <div className={styles.more}>

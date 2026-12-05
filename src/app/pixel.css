@@ -305,6 +305,11 @@ textarea:focus-visible {
   font-size: clamp(20px, 2.6vw, 30px);
   line-height: 1.45;
 }
+.ttl .cc {
+  margin: 6px 0 0;
+  font-size: clamp(16px, 2vw, 20px);
+  color: var(--sea2);
+}
 .ttl .lead {
   margin: 8px 0 0;
   font-size: clamp(14px, 1.6vw, 15px);

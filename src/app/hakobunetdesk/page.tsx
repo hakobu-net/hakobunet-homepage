@@ -5,6 +5,7 @@ import SubHero from '@/components/site/SubHero';
 import SectionTitle from '@/components/site/SectionTitle';
 import CtaBand from '@/components/site/CtaBand';
 import Phrase from '@/components/site/Phrase';
+import { SITE_URL } from '@/lib/metadata';
 import base from '../hakobunetlink/hakobunetlink.module.css';
 import styles from './desk.module.css';
 
@@ -155,6 +156,35 @@ const faq = [
   ['パソコンの修理はできますか？', '修理はお受けしていません。専門業者をご案内します。'],
 ];
 
+// 料金はたたき台のため構造化データには入れない（本文が正）
+const URL = `${SITE_URL}/hakobunetdesk`;
+// 本文「会社から車でおおむね50km圏」の例示どおり（由布市は湯布院のみ）
+const AREA = ['日田市', '玖珠町', '九重町', '由布市湯布院', 'うきは市', '朝倉市', '久留米市'];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${URL}#service`,
+    url: URL,
+    name: 'はこぶねっとデスク',
+    serviceType: '法人向けITサポート',
+    description:
+      '日田市周辺の法人・個人事業主向けITサポート。パソコンの入れ替え・設定、Microsoft 365／Google Workspaceの導入、バックアップの設定、紙やExcelの業務の効率化、AIの導入まで、会社の「IT担当」を代わりに引き受けます。リモート対応と訪問対応、月額の「ITの顧問」プランがあります。',
+    provider: { '@id': `${SITE_URL}/#organization` },
+    areaServed: AREA.map((name) => ({ '@type': 'Place', name })),
+    audience: { '@type': 'BusinessAudience', name: '法人・個人事業主' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'ホーム', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'サービス', item: `${SITE_URL}/service` },
+      { '@type': 'ListItem', position: 3, name: 'はこぶねっとデスク', item: URL },
+    ],
+  },
+];
+
 const Box = ({ children }: { children: React.ReactNode }) => (
   <div className={`box ${base.card}`}>{children}</div>
 );
@@ -162,6 +192,13 @@ const Box = ({ children }: { children: React.ReactNode }) => (
 export default function HakobunetDeskPage() {
   return (
     <div className="sub-page">
+      {jsonLd.map((d) => (
+        <script
+          key={d['@type']}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }}
+        />
+      ))}
       <SiteHeader />
       <SubHero
         stage="サービス"
@@ -243,9 +280,7 @@ export default function HakobunetDeskPage() {
 
           <section className="sec">
             <SectionTitle>月額の「ITの顧問」</SectionTitle>
-            <p>
-              税理士さんのように、ITも「困ったら聞ける先生」を。15分単位で気軽にご相談いただけます。
-            </p>
+            <p>ITのことで困ったときに、すぐ聞ける相談先を。15分単位で気軽にご相談いただけます。</p>
             <div className="g2">
               <Box>
                 <PriceTable head={['プラン', '月額（税抜）']} rows={advisor} />
