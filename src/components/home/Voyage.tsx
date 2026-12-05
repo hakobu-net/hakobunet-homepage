@@ -59,21 +59,6 @@ export default async function Voyage() {
           <span>
             STAGE 1-<span data-v="stg">1</span>　<span data-v="stgName">しゅっこう</span>
           </span>
-          <span className={styles.hp}>
-            <svg
-              width="20"
-              height="18"
-              viewBox="0 0 10 9"
-              aria-hidden="true"
-              style={{ imageRendering: 'pixelated' }}
-            >
-              <path
-                d="M1 0h3v1h2V0h3v1h1v4H9v1H8v1H7v1H6v1H4V8H3V7H2V6H1V5H0V1h1z"
-                fill="#D9483B"
-              />
-            </svg>
-            想い × <span data-v="hearts">1</span>
-          </span>
         </div>
         <div className={styles.skyg} data-v="skyg" aria-hidden="true" />
         <div className={styles.mtnw} aria-hidden="true">

@@ -26,7 +26,6 @@ export default function VoyageController({ children }: { children: ReactNode }) 
     const ship = q('ship');
     const stg = q('stg');
     const stgName = q('stgName');
-    const hearts = q('hearts');
     const panels = Array.from(voy.querySelectorAll<HTMLElement>('[data-name]'));
     const n = panels.length;
     const mq = window.matchMedia(VERTICAL);
@@ -73,7 +72,6 @@ export default function VoyageController({ children }: { children: ReactNode }) 
         last = idx;
         stg.textContent = String(idx + 1);
         stgName.textContent = panels[idx].dataset.name ?? '';
-        hearts.textContent = String(idx + 1);
       }
       if (p !== lastP && !still) {
         voy.dataset.walking = '';

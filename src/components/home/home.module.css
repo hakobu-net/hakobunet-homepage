@@ -47,11 +47,6 @@
   padding: 14px clamp(16px, 3vw, 40px);
   font-size: clamp(15px, 1.6vw, 18px);
 }
-.hp {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
 .clouds {
   position: absolute;
   inset: 0;
