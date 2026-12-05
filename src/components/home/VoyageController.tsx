@@ -1,0 +1,162 @@
+'use client';
+
+import { useEffect, useRef, type ReactNode } from 'react';
+import styles from './home.module.css';
+
+const VERTICAL = '(max-width:767px) and (orientation:portrait),(max-height:500px)';
+const clamp = (v: number) => Math.max(0, Math.min(1, v));
+
+// スクロール量に応じて航海（パネル・背景・方舟）を動かす。高頻度イベントなので state を使わず DOM を直接更新する
+export default function VoyageController({ children }: { children: ReactNode }) {
+  const rootRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const voy = rootRef.current;
+    if (!voy) return;
+    const q = <T extends HTMLElement>(k: string) => voy.querySelector<T>(`[data-v="${k}"]`)!;
+    const track = q('track');
+    const clouds = q('clouds');
+    const wv = q('wv');
+    const wv2 = q('wv2');
+    const skyg = q('skyg');
+    const seag = q('seag');
+    const mtn = q('mtn');
+    const ship = q('ship');
+    const stg = q('stg');
+    const stgName = q('stgName');
+    const hearts = q('hearts');
+    const panels = Array.from(voy.querySelectorAll<HTMLElement>('[data-name]'));
+    const n = panels.length;
+    const mq = window.matchMedia(VERTICAL);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let stopT: ReturnType<typeof setTimeout> | undefined;
+    let last = -1;
+    let lastP = -1;
+    let raf = 0;
+
+    const progress = () => {
+      const r = voy.getBoundingClientRect();
+      const vh = window.innerHeight;
+      return clamp(-r.top / Math.max(1, r.height - (mq.matches ? vh * 0.6 : vh)));
+    };
+    const currentIndex = (p: number) => {
+      if (!mq.matches) return Math.round(p * (n - 1));
+      let idx = 0;
+      panels.forEach((pn, i) => {
+        if (pn.getBoundingClientRect().top < window.innerHeight * 0.45) idx = i;
+      });
+      return idx;
+    };
+    const render = () => {
+      const p = progress();
+      const vertical = mq.matches;
+      track.style.transform = vertical ? '' : `translate3d(${-p * 80}%,0,0)`;
+      clouds.style.transform = `translate3d(${-p * 30}%,0,0)`;
+      wv.style.transform = `translate3d(${-p * 1800}px,0,0)`;
+      wv2.style.transform = `translate3d(${-p * 2600}px,0,0)`;
+      const g = clamp((p - 0.15) / 0.35);
+      skyg.style.opacity = String(g);
+      seag.style.opacity = String(g);
+      mtn.style.transform = `translate3d(${-p * 12}%,${(1 - clamp((p - 0.45) / 0.3)) * 100}%,0)`;
+      if (vertical) {
+        const shipW = 240 * 0.42;
+        ship.style.setProperty('--shipX', `${8 + p * (window.innerWidth - shipW - 16)}px`);
+      }
+      const idx = currentIndex(p);
+      if (idx !== last) {
+        last = idx;
+        stg.textContent = String(idx + 1);
+        stgName.textContent = panels[idx].dataset.name ?? '';
+        hearts.textContent = String(idx + 1);
+      }
+      if (p !== lastP) {
+        voy.dataset.walking = '';
+        clearTimeout(stopT);
+        stopT = setTimeout(() => delete voy.dataset.walking, 250);
+      }
+      lastP = p;
+    };
+    const goTo = (i: number) => {
+      const idx = Math.max(0, Math.min(n - 1, i));
+      const top = mq.matches
+        ? window.scrollY + panels[idx].getBoundingClientRect().top - 56
+        : voy.offsetTop + (idx / (n - 1)) * (voy.offsetHeight - window.innerHeight);
+      window.scrollTo({ top, behavior: reduce.matches ? 'auto' : 'smooth' });
+    };
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        render();
+      });
+    };
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (mq.matches || t?.closest('input,textarea,select,[contenteditable],[role="slider"]'))
+        return;
+      const r = voy.getBoundingClientRect();
+      if (r.top > 0 || r.bottom < window.innerHeight) return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goTo(last + 1);
+      }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goTo(last - 1);
+      }
+    };
+    const onStart = (e: Event) => {
+      e.preventDefault();
+      goTo(1);
+    };
+    // 画面外のパネルにフォーカスが移ったらそのパネルまで進める（stage の横ずれも戻す）
+    const stage = voy.firstElementChild as HTMLElement;
+    const onFocusIn = (e: FocusEvent) => {
+      stage.scrollLeft = 0;
+      if (mq.matches) return;
+      const i = panels.findIndex((pn) => pn.contains(e.target as Node));
+      if (i >= 0 && i !== last) goTo(i);
+    };
+    const onStageScroll = () => {
+      if (stage.scrollLeft) stage.scrollLeft = 0;
+    };
+    voy.addEventListener('focusin', onFocusIn);
+    stage.addEventListener('scroll', onStageScroll);
+    const onPrev = () => goTo(last - 1);
+    const onNext = () => goTo(last + 1);
+
+    const prev = q('prev');
+    const next = q('next');
+    const start = q('start');
+    prev.addEventListener('click', onPrev);
+    next.addEventListener('click', onNext);
+    start.addEventListener('click', onStart);
+    document.addEventListener('keydown', onKey);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    mq.addEventListener('change', onScroll);
+    render();
+
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(stopT);
+      voy.removeEventListener('focusin', onFocusIn);
+      stage.removeEventListener('scroll', onStageScroll);
+      prev.removeEventListener('click', onPrev);
+      next.removeEventListener('click', onNext);
+      start.removeEventListener('click', onStart);
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      mq.removeEventListener('change', onScroll);
+    };
+  }, []);
+
+  return (
+    <section ref={rootRef} className={styles.voy} aria-label="はこぶロボの航海">
+      {children}
+    </section>
+  );
+}

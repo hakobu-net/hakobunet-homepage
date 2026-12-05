@@ -1,0 +1,421 @@
+.home {
+  --seaH: clamp(96px, 18svh, 190px);
+  --reserve: 120px;
+  --vs: 0.85;
+  background: var(--sky);
+  color: var(--ink);
+  font:
+    16px/1.75 var(--font-noto-sans-jp),
+    sans-serif;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+.home * {
+  min-width: 0;
+}
+.home a {
+  color: var(--ink);
+}
+.home :global(.ft) {
+  position: relative;
+  z-index: 22;
+}
+
+/* 横モード（タブレット・PC）：縦スクロールで横に進む */
+.voy {
+  position: relative;
+  height: 500vh;
+  height: 500svh;
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px clamp(16px, 3vw, 40px);
+  font-size: clamp(15px, 1.6vw, 18px);
+}
+.hp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.clouds {
+  position: absolute;
+  inset: 0;
+  width: 300%;
+  will-change: transform;
+}
+.skyg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#5db5de 0 25%, #7cc8ea 25% 45%, #a3d9f0 45% 60%, #cbebf7 60%);
+  opacity: 0;
+  transition: opacity 0.6s steps(6);
+}
+.mtnw {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--seaH);
+  height: clamp(80px, 16svh, 150px);
+  overflow: hidden;
+}
+.mtn {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 300%;
+  height: 100%;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30' shape-rendering='crispEdges'><path d='M0 30V18h6v-4h6v-4h6v4h6v4h8v-6h6v-6h6v-4h6v4h6v6h6v4h8v-4h6v-4h6v4h6v6h8v-6h6v4h6v18z' fill='%237FB59A'/><path d='M0 30V24h10v-4h8v4h14v-4h10v-2h10v4h12v-4h10v4h14v-2h10v2h12v-4h10v6z' fill='%234E8C6E'/></svg>")
+    0 100% / auto 100% repeat-x;
+  image-rendering: pixelated;
+  transform: translate3d(0, 100%, 0);
+}
+.seag {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#3a9bc6 0 30%, #2285b1 30% 65%, #1a6e94 65%);
+  opacity: 0;
+  transition: opacity 0.6s steps(6);
+}
+.cl {
+  position: absolute;
+  width: 96px;
+  height: 24px;
+  background: #fff;
+  box-shadow:
+    24px -16px 0 #fff,
+    48px 0 0 #fff;
+}
+.track {
+  position: absolute;
+  inset: 0;
+  width: 500%;
+  display: flex;
+  z-index: 2;
+  will-change: transform;
+}
+.pn {
+  flex: 0 0 20%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px clamp(20px, 4vw, 64px) calc(var(--seaH) + var(--reserve));
+}
+.in {
+  width: 100%;
+  margin: 0 auto;
+}
+.sea {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--seaH);
+  background: var(--sea);
+  border-top: 8px solid var(--sea2);
+  z-index: 1;
+}
+.wv {
+  position: absolute;
+  left: 0;
+  top: -24px;
+  width: 6000px;
+  height: 16px;
+  background: repeating-linear-gradient(90deg, var(--sea) 0 32px, transparent 32px 64px);
+}
+.wv2 {
+  position: absolute;
+  left: 0;
+  top: 36%;
+  width: 6000px;
+  height: 8px;
+  opacity: 0.4;
+  background: repeating-linear-gradient(90deg, #fff 0 24px, transparent 24px 96px);
+}
+/* 方舟は Task 1 の Ship（グローバル .ship）を航海用に上書き */
+.voy :global(.ship) {
+  --s: var(--vs);
+  left: 4%;
+  bottom: calc(var(--seaH) - 88px * var(--vs));
+  z-index: 3;
+}
+.voy :global(.robot) {
+  animation-play-state: paused;
+}
+.voy[data-walking] :global(.robot) {
+  animation-play-state: running;
+}
+.ctl {
+  position: absolute;
+  right: clamp(16px, 3vw, 32px);
+  bottom: 20px;
+  z-index: 6;
+  display: flex;
+  gap: 12px;
+}
+.ctl :global(.pbtn) {
+  width: 56px;
+  padding: 0;
+}
+
+/* パネル */
+.hero {
+  max-width: 720px;
+  padding: clamp(22px, 4vw, 36px) clamp(20px, 4vw, 40px);
+}
+.say {
+  margin: 0 0 10px;
+  font-size: clamp(14px, 1.8vw, 16px);
+  color: var(--sea2);
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(30px, 5.4vw, 56px);
+  line-height: 1.3;
+}
+.hero p.lead {
+  margin: 16px 0 24px;
+  font-size: clamp(15px, 1.8vw, 16px);
+}
+.h2 {
+  margin: 0 0 18px;
+  font-size: clamp(24px, 3.6vw, 36px);
+  line-height: 1.35;
+}
+.svc {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 960px;
+}
+.svc a {
+  display: block;
+  padding: 16px 20px;
+  text-decoration: none;
+}
+.svc h3 {
+  margin: 0;
+  font-size: clamp(17px, 2.2vw, 20px);
+}
+.svc p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.wk {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1040px;
+}
+.wk a {
+  display: block;
+  text-decoration: none;
+  padding: 10px;
+}
+.wkimg {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+.wkimg img {
+  object-fit: cover;
+}
+.wk b {
+  display: block;
+  margin: 10px 4px 0;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.wk small {
+  display: block;
+  margin: 0 4px 4px;
+  font-size: 12px;
+}
+.cap {
+  max-width: 760px;
+  padding: clamp(22px, 4vw, 32px) clamp(20px, 4vw, 40px);
+}
+.news {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 4px dotted var(--ink);
+  font-size: 14px;
+  line-height: 1.9;
+}
+.news a {
+  display: block;
+}
+.goal {
+  max-width: 720px;
+  text-align: center;
+}
+.goal .h2 {
+  font-size: clamp(28px, 4.6vw, 48px);
+}
+.tag {
+  display: inline-block;
+  margin-left: 14px;
+  padding: 2px 10px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.55em;
+  vertical-align: middle;
+}
+
+/* 縦モード（スマホ縦、横向きスマホ）：縦に積み、下の海を方舟が進む */
+@media (max-width: 767px) and (orientation: portrait), (max-height: 500px) {
+  .home {
+    --vs: 0.42;
+    --seaH: 64px;
+    padding-bottom: 72px;
+  }
+  .voy {
+    height: auto;
+  }
+  .stage {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+  .hud {
+    position: sticky;
+    top: 0;
+    background: var(--sky);
+    border-bottom: 4px solid var(--ink);
+    padding: 10px 16px;
+    font-size: 15px;
+  }
+  .clouds,
+  .ctl {
+    display: none;
+  }
+  .skyg {
+    position: fixed;
+    z-index: 0;
+  }
+  .mtnw {
+    position: fixed;
+    height: 56px;
+    z-index: 1;
+  }
+  .track {
+    position: relative;
+    z-index: 2;
+    width: auto;
+    display: block;
+    transform: none !important;
+  }
+  .pn {
+    display: block;
+    padding: 36px 16px 28px;
+  }
+  .sea {
+    position: fixed;
+    height: var(--seaH);
+    z-index: 20;
+  }
+  .voy :global(.ship) {
+    position: fixed;
+    left: var(--shipX, 8px);
+    bottom: calc(var(--seaH) - 40px);
+    z-index: 21;
+  }
+  .svc,
+  .wk {
+    grid-template-columns: 1fr;
+  }
+  .tag {
+    display: table;
+    margin: 8px 0 0;
+  }
+  .wk a {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 12px;
+    align-items: center;
+  }
+  .wk b,
+  .wk small {
+    margin: 0;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  .wk {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wk a:last-child {
+    display: none;
+  }
+}
+
+/* ボタン類の操作で航海下の固定要素が下層セクションに被らないようにする */
+.after {
+  position: relative;
+  z-index: 22;
+}
+.newsimg {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #eaf5fb;
+  border-bottom: 4px solid var(--ink);
+}
+.newsimg img {
+  object-fit: cover;
+}
+.card {
+  display: block;
+  text-decoration: none;
+}
+.card .body {
+  padding: 14px 16px 16px;
+}
+.card .meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.card h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.more {
+  margin-top: 24px;
+  text-align: center;
+}
+.pad {
+  padding: clamp(16px, 3vw, 28px);
+}
+.game {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  background: linear-gradient(#7cc8ea 0 60%, #7fb59a 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home,
+  .home *,
+  .home *::before,
+  .home *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
