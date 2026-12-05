@@ -172,7 +172,8 @@ textarea:focus-visible {
 /* hero */
 .hero {
   position: relative;
-  height: clamp(250px, 40vw, 340px);
+  /* 長いタイトル（ニュース記事など）でも見切れないよう、高さは最低値にして中身に合わせて伸ばす */
+  min-height: clamp(250px, 40vw, 340px);
   overflow: hidden;
   background: linear-gradient(#5db5de 0 25%, #7cc8ea 25% 45%, #a3d9f0 45% 60%, #cbebf7 60%);
 }
@@ -257,10 +258,9 @@ textarea:focus-visible {
   }
 }
 .hero .ttl {
-  position: absolute;
-  left: clamp(200px, 24vw, 300px);
-  right: var(--pad);
-  top: clamp(20px, 4vw, 48px);
+  position: relative;
+  margin: 0 var(--pad) 0 clamp(200px, 24vw, 300px);
+  padding: clamp(20px, 4vw, 48px) 0 24px;
 }
 .crumb {
   margin: 0 0 8px;
@@ -295,10 +295,8 @@ textarea:focus-visible {
     padding: 18px 16px 150px;
   }
   .hero .ttl {
-    position: relative;
-    left: auto;
-    right: auto;
-    top: auto;
+    margin: 0;
+    padding: 0;
   }
   .ttl .box {
     display: block;
