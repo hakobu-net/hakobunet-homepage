@@ -400,10 +400,50 @@ textarea:focus-visible {
   justify-content: space-between;
   font-size: 14px;
 }
+/* 新コンポーネントのみ対象（旧ページの animate-fade-in 等を壊さない） */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  .hd,
+  .hd *,
+  .hd *::before,
+  .hd *::after,
+  .hd::before,
+  .hd::after,
+  .hero,
+  .hero *,
+  .hero *::before,
+  .hero *::after,
+  .hero::before,
+  .hero::after,
+  .ship,
+  .ship *,
+  .ship *::before,
+  .ship *::after,
+  .ship::before,
+  .ship::after,
+  .sub-page,
+  .sub-page *,
+  .sub-page *::before,
+  .sub-page *::after,
+  .sub-page::before,
+  .sub-page::after,
+  .cta-band,
+  .cta-band *,
+  .cta-band *::before,
+  .cta-band *::after,
+  .cta-band::before,
+  .cta-band::after,
+  .ft,
+  .ft *,
+  .ft *::before,
+  .ft *::after,
+  .ft::before,
+  .ft::after,
+  .pbtn,
+  .pbtn *,
+  .pbtn *::before,
+  .pbtn *::after,
+  .pbtn::before,
+  .pbtn::after {
     animation: none !important;
     transition: none !important;
   }

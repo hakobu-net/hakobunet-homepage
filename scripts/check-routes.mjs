@@ -8,19 +8,32 @@ const REDIRECTS = [];
 
 const errors = [];
 
+const get = async (url, opts) => {
+  try {
+    return await fetch(url, opts);
+  } catch (e) {
+    errors.push(`${url}: fetch 失敗 (${e.cause?.code ?? e.message})`);
+    return null;
+  }
+};
+
 for (const { path, h1 } of PAGES) {
-  const res = await fetch(BASE + path);
+  const res = await get(BASE + path);
+  if (!res) continue;
   const html = await res.text();
   const canonical = ORIGIN + (path === '/' ? '' : path);
   if (res.status !== 200) errors.push(`${path}: status ${res.status}`);
-  if (!new RegExp(`<h1[^>]*>[\\s\\S]*?${h1}`).test(html))
-    errors.push(`${path}: <h1 に "${h1}" がない`);
+  // <h1> 要素内のみ。内側のタグを除いたテキストで比較
+  const m = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+  const text = m ? m[1].replace(/<[^>]*>/g, '') : '';
+  if (!text.includes(h1)) errors.push(`${path}: <h1> に "${h1}" がない (実際: "${text}")`);
   if (!html.includes(`rel="canonical" href="${canonical}"`))
     errors.push(`${path}: canonical が ${canonical} でない`);
 }
 
 for (const { from, to } of REDIRECTS) {
-  const res = await fetch(BASE + from, { redirect: 'manual' });
+  const res = await get(BASE + from, { redirect: 'manual' });
+  if (!res) continue;
   const loc = res.headers.get('location') ?? '';
   if (res.status !== 308) errors.push(`${from}: status ${res.status} (308 期待)`);
   if (!loc.endsWith(to)) errors.push(`${from}: location "${loc}" が ${to} で終わらない`);
