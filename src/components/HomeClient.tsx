@@ -83,7 +83,7 @@ export default function HomeClient({ posts }: HomeClientProps) {
               </h2>
             </FadeInSection>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {posts.map((post) => (
+              {posts.map((post, i) => (
                 <div
                   key={post.post_id}
                   className="flex flex-col border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 bg-white"
@@ -95,6 +95,9 @@ export default function HomeClient({ posts }: HomeClientProps) {
                         alt={`${post.title} - 合同会社はこぶねっと ${post.category || 'ニュース'}`}
                         fill
                         sizes="(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
+                        // 先頭カードの画像はモバイルの LCP 要素なので遅延読み込みしない
+                        loading={i === 0 ? 'eager' : 'lazy'}
+                        fetchPriority={i === 0 ? 'high' : 'auto'}
                         className="object-contain transition-transform duration-300 hover:scale-105"
                       />
                     </div>
@@ -104,7 +107,7 @@ export default function HomeClient({ posts }: HomeClientProps) {
                       <span className="inline-block px-2 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-full">
                         {post.category || '未分類'}
                       </span>
-                      <time className="text-xs text-gray-400">
+                      <time className="text-xs text-gray-500">
                         {new Date(post.date).toLocaleDateString('ja-JP')}
                       </time>
                     </div>
@@ -132,11 +135,11 @@ export default function HomeClient({ posts }: HomeClientProps) {
                       <Link
                         href={post.redirectUrl || `/posts/${post.post_id}`}
                         className="inline-flex items-center gap-1 text-primary font-semibold hover:underline text-sm transition-colors"
-                        aria-label={`${post.title} の詳細を見る`}
                         target={post.redirectUrl ? '_blank' : '_self'}
                         rel={post.redirectUrl ? 'noopener noreferrer' : ''}
                       >
                         続きを読む
+                        <span className="sr-only">: {post.title}</span>
                         <svg
                           className="w-4 h-4 ml-0.5"
                           fill="none"
@@ -362,7 +365,7 @@ export default function HomeClient({ posts }: HomeClientProps) {
             </p>
             <div className="text-center">
               <Link href="/about" className="text-base text-primary hover:underline">
-                詳しく見る
+                会社概要を詳しく見る
               </Link>
             </div>
           </div>
@@ -389,7 +392,7 @@ export default function HomeClient({ posts }: HomeClientProps) {
           </div>
         </section>
 
-        <section id="contact" className="py-16 px-4 bg-[#2285b1] relative overflow-hidden">
+        <section id="contact" className="py-16 px-4 bg-[#1f7ba4] relative overflow-hidden">
           <div className="geometric-bg absolute inset-0"></div>
           <div className="container mx-auto max-w-2xl text-center relative z-10">
             <FadeInSection>
@@ -403,10 +406,10 @@ export default function HomeClient({ posts }: HomeClientProps) {
               </p>
               <Link
                 href="/contact"
-                className="cta-button inline-block bg-white text-[#2285b1] px-6 py-2 rounded relative overflow-hidden"
+                className="cta-button inline-block bg-white text-[#1f7ba4] px-6 py-2 rounded relative overflow-hidden"
               >
                 <span className="relative z-10">お問い合わせはこちら</span>
-                <div className="ripple absolute inset-0 bg-[#2285b1]/10"></div>
+                <div className="ripple absolute inset-0 bg-[#1f7ba4]/10"></div>
               </Link>
             </FadeInSection>
           </div>

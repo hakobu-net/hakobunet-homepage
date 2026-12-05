@@ -234,7 +234,7 @@ export default async function PostDetailPage({ params }: PageProps) {
                   // リンクのスタイルをカスタマイズ
                   a: ({ node, ...props }) => (
                     <a
-                      className="text-blue-500 hover:underline break-all"
+                      className="text-blue-600 hover:underline break-all"
                       target="_blank"
                       rel="noopener noreferrer"
                       {...props}
@@ -310,7 +310,7 @@ export default async function PostDetailPage({ params }: PageProps) {
                   ),
                   h6: ({ node, ...props }) => (
                     <h6
-                      className="text-base font-medium text-gray-400 dark:text-gray-500 mb-2 mt-3 px-2"
+                      className="text-base font-medium text-gray-500 dark:text-gray-500 mb-2 mt-3 px-2"
                       {...props}
                     />
                   ),

@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import NavigationMenu from '../../components/navigation-menu';
 import Footer from '../../components/Footer';
+import Image from 'next/image';
 
 function MainComponent() {
   // AboutPage 構造化データ
@@ -87,20 +88,20 @@ function MainComponent() {
       />
       <NavigationMenu />
       <main className="pt-20">
-        <section id="about" className="py-24 px-6 border-t-4 border-[#2285b1]">
+        <section id="about" className="py-24 px-6 border-t-4 border-[#1f7ba4]">
           <div className="container mx-auto max-w-4xl">
-            <h2 className="font-hannari text-3xl mb-6 text-center text-[#2285b1] py-3">
+            <h2 className="font-hannari text-3xl mb-6 text-center text-[#1f7ba4] py-3">
               社名の由来
             </h2>
             <div className="text-center mb-10">
-              <p className="font-hannari text-[#2285b1]/80 text-xl relative inline-block mx-auto pb-3 after:content-[''] after:absolute after:bottom-0 after:left-1/4 after:right-1/4 after:h-[1px] after:bg-[#2285b1]/30 after:w-1/2">
+              <p className="font-hannari text-[#1f7ba4] text-xl relative inline-block mx-auto pb-3 after:content-[''] after:absolute after:bottom-0 after:left-1/4 after:right-1/4 after:h-[1px] after:bg-[#1f7ba4]/30 after:w-1/2">
                 「はこぶねっと」に込めた4つの想い
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="p-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-24 h-24 bg-[#2285b1]/10 rounded-full -mr-12 -mt-12"></div>
-                <i className="fas fa-box text-[#2285b1] text-3xl mb-4"></i>
+                <div className="absolute top-0 right-0 w-24 h-24 bg-[#1f7ba4]/10 rounded-full -mr-12 -mt-12"></div>
+                <i className="fas fa-box text-[#1f7ba4] text-3xl mb-4"></i>
                 <h3 className="font-hannari text-xl text-gray-900 dark:text-white mb-4">
                   1. &quot;箱&quot;に込めた原点
                 </h3>
@@ -112,8 +113,8 @@ function MainComponent() {
               </div>
 
               <div className="p-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-24 h-24 bg-[#2285b1]/10 rounded-full -mr-12 -mt-12"></div>
-                <i className="fas fa-truck text-[#2285b1] text-3xl mb-4"></i>
+                <div className="absolute top-0 right-0 w-24 h-24 bg-[#1f7ba4]/10 rounded-full -mr-12 -mt-12"></div>
+                <i className="fas fa-truck text-[#1f7ba4] text-3xl mb-4"></i>
                 <h3 className="font-hannari text-xl text-gray-900 dark:text-white mb-4">
                   2. &quot;運ぶ&quot;という価値
                 </h3>
@@ -124,8 +125,8 @@ function MainComponent() {
               </div>
 
               <div className="p-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-24 h-24 bg-[#2285b1]/10 rounded-full -mr-12 -mt-12"></div>
-                <i className="fas fa-ship text-[#2285b1] text-3xl mb-4"></i>
+                <div className="absolute top-0 right-0 w-24 h-24 bg-[#1f7ba4]/10 rounded-full -mr-12 -mt-12"></div>
+                <i className="fas fa-ship text-[#1f7ba4] text-3xl mb-4"></i>
                 <h3 className="font-hannari text-xl text-gray-900 dark:text-white mb-4">
                   3. ノアの方舟のように
                 </h3>
@@ -136,8 +137,8 @@ function MainComponent() {
               </div>
 
               <div className="p-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-24 h-24 bg-[#2285b1]/10 rounded-full -mr-12 -mt-12"></div>
-                <i className="fas fa-network-wired text-[#2285b1] text-3xl mb-4"></i>
+                <div className="absolute top-0 right-0 w-24 h-24 bg-[#1f7ba4]/10 rounded-full -mr-12 -mt-12"></div>
+                <i className="fas fa-network-wired text-[#1f7ba4] text-3xl mb-4"></i>
                 <h3 className="font-hannari text-xl text-gray-900 dark:text-white mb-4">
                   4. &quot;はこぶ&quot;＋&quot;ネットワーク&quot;
                 </h3>
@@ -152,7 +153,7 @@ function MainComponent() {
               <p className="font-hannari text-gray-600 dark:text-gray-400 mb-6">
                 温かく、そして前に進めるチームでありたいと願っています。
               </p>
-              <p className="text-[#2285b1] font-bold text-center text-2xl mt-2">
+              <p className="text-[#1f7ba4] font-bold text-center text-2xl mt-2">
                 「想いをカタチに、未来を運ぶ」
               </p>
             </div>
@@ -161,32 +162,32 @@ function MainComponent() {
 
         <section
           id="features"
-          className="py-24 px-6 bg-gray-50 dark:bg-gray-800/50 border-t-4 border-[#2285b1]"
+          className="py-24 px-6 bg-gray-50 dark:bg-gray-800/50 border-t-4 border-[#1f7ba4]"
         >
           <div className="container mx-auto max-w-4xl">
-            <h2 className="font-hannari text-3xl mb-12 text-center text-[#2285b1] py-3">
+            <h2 className="font-hannari text-3xl mb-12 text-center text-[#1f7ba4] py-3">
               私たちの特徴
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="p-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-24 h-24 bg-[#2285b1]/10 rounded-full -mr-12 -mt-12"></div>
-                <i className="fas fa-lightbulb text-[#2285b1] text-3xl mb-4"></i>
+                <div className="absolute top-0 right-0 w-24 h-24 bg-[#1f7ba4]/10 rounded-full -mr-12 -mt-12"></div>
+                <i className="fas fa-lightbulb text-[#1f7ba4] text-3xl mb-4"></i>
                 <h3 className="font-hannari text-xl text-gray-900 dark:text-white mb-4">創造性</h3>
                 <p className="font-hannari text-gray-600 dark:text-gray-400">
                   独創的なアイデアで課題を解決します
                 </p>
               </div>
               <div className="p-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-24 h-24 bg-[#2285b1]/10 rounded-full -mr-12 -mt-12"></div>
-                <i className="fas fa-code text-[#2285b1] text-3xl mb-4"></i>
+                <div className="absolute top-0 right-0 w-24 h-24 bg-[#1f7ba4]/10 rounded-full -mr-12 -mt-12"></div>
+                <i className="fas fa-code text-[#1f7ba4] text-3xl mb-4"></i>
                 <h3 className="font-hannari text-xl text-gray-900 dark:text-white mb-4">技術力</h3>
                 <p className="font-hannari text-gray-600 dark:text-gray-400">
                   最新技術で効率的な開発を実現
                 </p>
               </div>
               <div className="p-6 bg-white dark:bg-gray-800 rounded-lg shadow-sm relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-24 h-24 bg-[#2285b1]/10 rounded-full -mr-12 -mt-12"></div>
-                <i className="fas fa-heart text-[#2285b1] text-3xl mb-4"></i>
+                <div className="absolute top-0 right-0 w-24 h-24 bg-[#1f7ba4]/10 rounded-full -mr-12 -mt-12"></div>
+                <i className="fas fa-heart text-[#1f7ba4] text-3xl mb-4"></i>
                 <h3 className="font-hannari text-xl text-gray-900 dark:text-white mb-4">
                   信頼関係
                 </h3>
@@ -200,18 +201,21 @@ function MainComponent() {
 
         <section
           id="ceo-message"
-          className="py-16 px-6 bg-white dark:bg-gray-900 border-t-4 border-[#2285b1]"
+          className="py-16 px-6 bg-white dark:bg-gray-900 border-t-4 border-[#1f7ba4]"
         >
           <div className="container mx-auto max-w-3xl">
-            <h2 className="font-hannari text-3xl mb-8 text-center text-[#2285b1]">
+            <h2 className="font-hannari text-3xl mb-8 text-center text-[#1f7ba4]">
               代表メッセージ
             </h2>
             <div className="flex flex-col md:flex-row items-stretch gap-6 md:gap-12 items-center justify-center max-w-6xl mx-auto w-full">
               <div className="flex-shrink-0 mb-6 md:mb-0 text-center">
-                <img
+                <Image
                   src="/png/junichi_koyama.png"
+                  width={224}
+                  height={224}
+                  sizes="(min-width: 768px) 224px, 160px"
                   alt="合同会社はこぶねっと 代表取締役CEO 小山純市 - AR/VR開発・システム開発を手がける大分県日田市のIT企業経営者"
-                  className="w-40 h-40 md:w-56 md:h-56 object-cover rounded-full border-4 border-[#2285b1] shadow-md bg-gray-100 dark:bg-gray-800 mx-auto"
+                  className="w-40 h-40 md:w-56 md:h-56 object-cover rounded-full border-4 border-[#1f7ba4] shadow-md bg-gray-100 dark:bg-gray-800 mx-auto"
                 />
               </div>
               <div className="flex-1 flex flex-col justify-between min-h-[10rem]">
@@ -226,7 +230,7 @@ function MainComponent() {
                 </p>
 
                 <div className="text-right mt-6">
-                  <span className="block font-hannari text-[#2285b1] dark:text-[#2285b1]/90 text-sm font-medium tracking-wider">
+                  <span className="block font-hannari text-[#1f7ba4] dark:text-[#1f7ba4] text-sm font-medium tracking-wider">
                     CEO & CTO
                   </span>
                   <span className="block font-hannari text-gray-800 dark:text-gray-100 text-lg mt-1">
@@ -238,16 +242,16 @@ function MainComponent() {
           </div>
         </section>
 
-        <section className="py-24 px-6 bg-gray-50 dark:bg-gray-800/50 border-t-4 border-[#2285b1]">
+        <section className="py-24 px-6 bg-gray-50 dark:bg-gray-800/50 border-t-4 border-[#1f7ba4]">
           <div className="container mx-auto max-w-4xl">
-            <h2 className="font-hannari text-3xl mb-12 text-center text-[#2285b1] py-3">
+            <h2 className="font-hannari text-3xl mb-12 text-center text-[#1f7ba4] py-3">
               会社情報
             </h2>
 
             <div className="p-8 bg-white dark:bg-gray-800 rounded-lg shadow-sm relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-[#2285b1]/10 rounded-full -mr-12 -mt-12"></div>
+              <div className="absolute top-0 right-0 w-24 h-24 bg-[#1f7ba4]/10 rounded-full -mr-12 -mt-12"></div>
               <div className="space-y-4">
-                <div className="grid grid-cols-12 gap-4 items-center py-3 border-b border-[#2285b1]/10">
+                <div className="grid grid-cols-12 gap-4 items-center py-3 border-b border-[#1f7ba4]/10">
                   <span className="col-span-3 font-hannari text-gray-900 dark:text-white">
                     会社名
                   </span>
@@ -255,7 +259,7 @@ function MainComponent() {
                     合同会社はこぶねっと
                   </span>
                 </div>
-                <div className="grid grid-cols-12 gap-4 items-center py-3 border-b border-[#2285b1]/10">
+                <div className="grid grid-cols-12 gap-4 items-center py-3 border-b border-[#1f7ba4]/10">
                   <span className="col-span-3 font-hannari text-gray-900 dark:text-white">
                     所在地
                   </span>
@@ -265,7 +269,7 @@ function MainComponent() {
                     大分県日田市中城町6番30号
                   </span>
                 </div>
-                <div className="grid grid-cols-12 gap-4 items-center py-3 border-b border-[#2285b1]/10">
+                <div className="grid grid-cols-12 gap-4 items-center py-3 border-b border-[#1f7ba4]/10">
                   <span className="col-span-3 font-hannari text-gray-900 dark:text-white">
                     設立年月日
                   </span>
@@ -273,7 +277,7 @@ function MainComponent() {
                     2024年11月29日
                   </span>
                 </div>
-                <div className="grid grid-cols-12 gap-4 items-center py-3 border-b border-[#2285b1]/10">
+                <div className="grid grid-cols-12 gap-4 items-center py-3 border-b border-[#1f7ba4]/10">
                   <span className="col-span-3 font-hannari text-gray-900 dark:text-white">
                     資本金
                   </span>
@@ -281,7 +285,7 @@ function MainComponent() {
                     100万円
                   </span>
                 </div>
-                <div className="grid grid-cols-12 gap-4 items-center py-3 border-b border-[#2285b1]/10">
+                <div className="grid grid-cols-12 gap-4 items-center py-3 border-b border-[#1f7ba4]/10">
                   <span className="col-span-3 font-hannari text-gray-900 dark:text-white">
                     代表
                   </span>
@@ -289,7 +293,7 @@ function MainComponent() {
                     小山純市
                   </span>
                 </div>
-                <div className="grid grid-cols-12 gap-4 items-center py-3 border-b border-[#2285b1]/10">
+                <div className="grid grid-cols-12 gap-4 items-center py-3 border-b border-[#1f7ba4]/10">
                   <span className="col-span-3 font-hannari text-gray-900 dark:text-white">
                     事業内容
                   </span>
@@ -303,7 +307,7 @@ function MainComponent() {
                   </span>
                   <a
                     href="mailto:junichi.koyama@hakobu-net.jp"
-                    className="col-span-9 font-hannari text-[#2285b1] dark:text-[#2285b1]/90 hover:underline transition-colors break-all"
+                    className="col-span-9 font-hannari text-[#1f7ba4] dark:text-[#1f7ba4] hover:underline transition-colors break-all"
                   >
                     junichi.koyama@hakobu-net.jp
                   </a>
@@ -319,6 +323,7 @@ function MainComponent() {
                     className="absolute inset-0 w-full h-full"
                     style={{ border: 0 }}
                     allowFullScreen=""
+                    title="合同会社はこぶねっと 所在地の地図"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                   ></iframe>

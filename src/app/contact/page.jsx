@@ -213,7 +213,7 @@ function MainComponent() {
                   <summary className="cursor-pointer p-6 font-medium text-lg flex items-center justify-between">
                     <span>{faq.question}</span>
                     <span className="transition-transform duration-300 group-open:rotate-180">
-                      <i className="fas fa-chevron-down text-[#2285b1]"></i>
+                      <i className="fas fa-chevron-down text-[#1f7ba4]"></i>
                     </span>
                   </summary>
                   <div className="px-6 pb-6 text-gray-600 leading-relaxed">{faq.answer}</div>
@@ -250,7 +250,7 @@ function MainComponent() {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="山田 太郎"
-                      className="form-input w-full px-3 sm:px-4 py-3 sm:py-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-[#2285b1] focus:border-[#2285b1] dark:bg-gray-800 dark:text-white text-base text-[16px] sm:text-base"
+                      className="form-input w-full px-3 sm:px-4 py-3 sm:py-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-[#1f7ba4] focus:border-[#1f7ba4] dark:bg-gray-800 dark:text-white text-base text-[16px] sm:text-base"
                       required
                     />
                   </div>
@@ -268,7 +268,7 @@ function MainComponent() {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="example@email.com"
-                      className="form-input w-full px-3 sm:px-4 py-3 sm:py-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-[#2285b1] focus:border-[#2285b1] dark:bg-gray-800 dark:text-white text-base text-[16px] sm:text-base"
+                      className="form-input w-full px-3 sm:px-4 py-3 sm:py-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-[#1f7ba4] focus:border-[#1f7ba4] dark:bg-gray-800 dark:text-white text-base text-[16px] sm:text-base"
                       required
                     />
                   </div>
@@ -286,7 +286,7 @@ function MainComponent() {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="090-1234-5678"
-                      className="form-input w-full px-3 sm:px-4 py-3 sm:py-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-[#2285b1] focus:border-[#2285b1] dark:bg-gray-800 dark:text-white text-base text-[16px] sm:text-base"
+                      className="form-input w-full px-3 sm:px-4 py-3 sm:py-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-[#1f7ba4] focus:border-[#1f7ba4] dark:bg-gray-800 dark:text-white text-base text-[16px] sm:text-base"
                     />
                   </div>
                   <div className="form-field bg-white dark:bg-gray-800 p-4 sm:p-6">
@@ -301,7 +301,7 @@ function MainComponent() {
                       name="inquiry_type"
                       value={formData.inquiry_type}
                       onChange={handleChange}
-                      className="form-input w-full px-3 sm:px-4 py-3 sm:py-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-[#2285b1] focus:border-[#2285b1] dark:bg-gray-800 dark:text-white text-base text-[16px] sm:text-base"
+                      className="form-input w-full px-3 sm:px-4 py-3 sm:py-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-[#1f7ba4] focus:border-[#1f7ba4] dark:bg-gray-800 dark:text-white text-base text-[16px] sm:text-base"
                       required
                     >
                       <option value="">選択してください</option>
@@ -325,14 +325,14 @@ function MainComponent() {
                       onChange={handleChange}
                       rows="6"
                       placeholder="具体的な内容をご記入ください"
-                      className="form-input w-full px-3 sm:px-4 py-3 sm:py-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-[#2285b1] focus:border-[#2285b1] dark:bg-gray-800 dark:text-white text-base text-[16px] sm:text-base"
+                      className="form-input w-full px-3 sm:px-4 py-3 sm:py-3 border-2 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-[#1f7ba4] focus:border-[#1f7ba4] dark:bg-gray-800 dark:text-white text-base text-[16px] sm:text-base"
                       required
                     ></textarea>
                   </div>
                   <div className="text-center">
                     <button
                       type="submit"
-                      className="form-field submit-button w-full max-w-md bg-[#2285b1] text-white py-4 rounded-lg hover:bg-[#1a6d8f] transition-all text-lg text-[18px] sm:text-lg"
+                      className="form-field submit-button w-full max-w-md bg-[#1f7ba4] text-white py-4 rounded-lg hover:bg-[#1a6d8f] transition-all text-lg text-[18px] sm:text-lg"
                     >
                       送信
                     </button>
@@ -387,7 +387,7 @@ function MainComponent() {
                     </button>
                     <button
                       type="submit"
-                      className="w-1/2 bg-[#2285b1] text-white py-3 rounded-lg hover:bg-[#1a6d8f] transition-colors relative"
+                      className="w-1/2 bg-[#1f7ba4] text-white py-3 rounded-lg hover:bg-[#1a6d8f] transition-colors relative"
                       disabled={isLoading}
                     >
                       {isLoading ? (
@@ -461,12 +461,12 @@ function MainComponent() {
 
       <style jsx global>{`
         .nav-link {
-          @apply relative text-gray-700 hover:text-[#2285b1] transition-colors;
+          @apply relative text-gray-700 hover:text-[#1f7ba4] transition-colors;
         }
 
         .form-group input:focus,
         .form-group textarea:focus {
-          @apply outline-none ring-2 ring-[#2285b1] border-transparent;
+          @apply outline-none ring-2 ring-[#1f7ba4] border-transparent;
         }
 
         @keyframes fadeIn {
@@ -523,7 +523,7 @@ function MainComponent() {
           transition: all 0.5s ease;
           background: linear-gradient(
             90deg,
-            #2285b1 ${(props) => props.completionPercentage}%,
+            #1f7ba4 ${(props) => props.completionPercentage}%,
             #ccc ${(props) => props.completionPercentage}%
           );
         }

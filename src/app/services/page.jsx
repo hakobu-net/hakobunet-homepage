@@ -156,9 +156,9 @@ function MainComponent() {
             <div className="space-y-24">
               <div
                 id="custom-development"
-                className="service-item hover:bg-[#2285b1]/5 transition-colors"
+                className="service-item hover:bg-[#1f7ba4]/5 transition-colors"
               >
-                <h2 className="font-crimson-text text-xl text-white  bg-[#2285b1] p-4 rounded-t-lg">
+                <h2 className="font-crimson-text text-xl text-white  bg-[#1f7ba4] p-4 rounded-t-lg">
                   オーダーメイド開発
                 </h2>
                 <div className="bg-gray-50 dark:bg-gray-800/50 p-8 rounded-b-lg">
@@ -167,28 +167,28 @@ function MainComponent() {
                   </p>
                   <ul className="space-y-3 text-gray-600 dark:text-gray-400">
                     <li>
-                      <i className="fas fa-check text-[#2285b1] mr-2"></i>
+                      <i className="fas fa-check text-[#1f7ba4] mr-2"></i>
                       お客様のニーズに合わせたカスタマイズ
                     </li>
                     <li>
-                      <i className="fas fa-check text-[#2285b1] mr-2"></i>
+                      <i className="fas fa-check text-[#1f7ba4] mr-2"></i>
                       完成後のサポート体制
                     </li>
                     <li>
-                      <i className="fas fa-check text-[#2285b1] mr-2"></i>
+                      <i className="fas fa-check text-[#1f7ba4] mr-2"></i>
                       長期的な運用サポート
                     </li>
                   </ul>
-                  {/* <button className="mt-6 bg-[#2285b1] text-white px-6 py-2 rounded-lg hover:bg-[#2285b1]/80 transition-colors">
+                  {/* <button className="mt-6 bg-[#1f7ba4] text-white px-6 py-2 rounded-lg hover:bg-[#1f7ba4]/80 transition-colors">
                     詳細を見る
                   </button> */}
                 </div>
               </div>
               <div
                 id="ar-vr-development"
-                className="service-item hover:bg-[#2285b1]/5 transition-colors"
+                className="service-item hover:bg-[#1f7ba4]/5 transition-colors"
               >
-                <h2 className="font-crimson-text text-xl text-white bg-[#2285b1] p-4 rounded-t-lg">
+                <h2 className="font-crimson-text text-xl text-white bg-[#1f7ba4] p-4 rounded-t-lg">
                   AR/VR開発
                 </h2>
                 <div className="bg-gray-50 dark:bg-gray-800/50 p-8 rounded-b-lg">
@@ -199,19 +199,19 @@ function MainComponent() {
                   </p>
                   <ul className="space-y-3 text-gray-600 dark:text-gray-400">
                     <li>
-                      <i className="fas fa-check text-[#2285b1] mr-2"></i>
+                      <i className="fas fa-check text-[#1f7ba4] mr-2"></i>
                       Apple Vision Pro対応
                     </li>
                     <li>
-                      <i className="fas fa-check text-[#2285b1] mr-2"></i>
+                      <i className="fas fa-check text-[#1f7ba4] mr-2"></i>
                       モバイルARアプリ開発
                     </li>
                     <li>
-                      <i className="fas fa-check text-[#2285b1] mr-2"></i>
+                      <i className="fas fa-check text-[#1f7ba4] mr-2"></i>
                       イベント向けARコンテンツ
                     </li>
                   </ul>
-                  {/* <button className="mt-6 bg-[#2285b1] text-white px-6 py-2 rounded-lg hover:bg-[#2285b1]/80 transition-colors">
+                  {/* <button className="mt-6 bg-[#1f7ba4] text-white px-6 py-2 rounded-lg hover:bg-[#1f7ba4]/80 transition-colors">
                     詳細を見る
                   </button> */}
                 </div>
@@ -219,9 +219,9 @@ function MainComponent() {
 
               <div
                 id="web-development"
-                className="service-item hover:bg-[#2285b1]/5 transition-colors"
+                className="service-item hover:bg-[#1f7ba4]/5 transition-colors"
               >
-                <h2 className="font-crimson-text text-xl text-white bg-[#2285b1] p-4 rounded-t-lg">
+                <h2 className="font-crimson-text text-xl text-white bg-[#1f7ba4] p-4 rounded-t-lg">
                   Webアプリケーション開発
                 </h2>
                 <div className="bg-gray-50 dark:bg-gray-800/50 p-8 rounded-b-lg">
@@ -230,19 +230,19 @@ function MainComponent() {
                   </p>
                   <ul className="space-y-3 text-gray-600 dark:text-gray-400">
                     <li>
-                      <i className="fas fa-check text-[#2285b1] mr-2"></i>
+                      <i className="fas fa-check text-[#1f7ba4] mr-2"></i>
                       フルスタック開発
                     </li>
                     <li>
-                      <i className="fas fa-check text-[#2285b1] mr-2"></i>
+                      <i className="fas fa-check text-[#1f7ba4] mr-2"></i>
                       業務効率化システム
                     </li>
                     <li>
-                      <i className="fas fa-check text-[#2285b1] mr-2"></i>
+                      <i className="fas fa-check text-[#1f7ba4] mr-2"></i>
                       決済システム開発
                     </li>
                   </ul>
-                  {/* <button className="mt-6 bg-[#2285b1] text-white px-6 py-2 rounded-lg hover:bg-[#2285b1]/80 transition-colors">
+                  {/* <button className="mt-6 bg-[#1f7ba4] text-white px-6 py-2 rounded-lg hover:bg-[#1f7ba4]/80 transition-colors">
                     詳細を見る
                   </button> */}
                 </div>
@@ -250,9 +250,9 @@ function MainComponent() {
 
               <div
                 id="mobile-development"
-                className="service-item hover:bg-[#2285b1]/5 transition-colors"
+                className="service-item hover:bg-[#1f7ba4]/5 transition-colors"
               >
-                <h2 className="font-crimson-text text-xl text-white bg-[#2285b1] p-4 rounded-t-lg">
+                <h2 className="font-crimson-text text-xl text-white bg-[#1f7ba4] p-4 rounded-t-lg">
                   モバイルアプリケーション開発
                 </h2>
                 <div className="bg-gray-50 dark:bg-gray-800/50 p-8 rounded-b-lg">
@@ -262,22 +262,22 @@ function MainComponent() {
                   </p>
                   <ul className="space-y-3 text-gray-600 dark:text-gray-400">
                     <li>
-                      <i className="fas fa-check text-[#2285b1] mr-2"></i>
+                      <i className="fas fa-check text-[#1f7ba4] mr-2"></i>
                       ネイティブ/ハイブリッドアプリ開発
                     </li>
                     <li>
-                      <i className="fas fa-check text-[#2285b1] mr-2"></i>
+                      <i className="fas fa-check text-[#1f7ba4] mr-2"></i>
                       決済アプリ開発
                     </li>
                   </ul>
-                  {/* <button className="mt-6 bg-[#2285b1] text-white px-6 py-2 rounded-lg hover:bg-[#2285b1]/80 transition-colors">
+                  {/* <button className="mt-6 bg-[#1f7ba4] text-white px-6 py-2 rounded-lg hover:bg-[#1f7ba4]/80 transition-colors">
                     詳細を見る
                   </button> */}
                 </div>
               </div>
 
-              <div className="service-item hover:bg-[#2285b1]/5 transition-colors">
-                <h2 className="font-crimson-text text-xl text-white bg-[#2285b1] p-4 rounded-t-lg">
+              <div className="service-item hover:bg-[#1f7ba4]/5 transition-colors">
+                <h2 className="font-crimson-text text-xl text-white bg-[#1f7ba4] p-4 rounded-t-lg">
                   つながるIT
                 </h2>
                 <div className="bg-gray-50 dark:bg-gray-800/50 p-8 rounded-b-lg">
@@ -286,19 +286,19 @@ function MainComponent() {
                   </p>
                   <ul className="space-y-3 text-gray-600 dark:text-gray-400">
                     <li>
-                      <i className="fas fa-check text-[#2285b1] mr-2"></i>
+                      <i className="fas fa-check text-[#1f7ba4] mr-2"></i>
                       最新技術の活用
                     </li>
                     <li>
-                      <i className="fas fa-check text-[#2285b1] mr-2"></i>
+                      <i className="fas fa-check text-[#1f7ba4] mr-2"></i>
                       ビジネス課題の解決
                     </li>
                     <li>
-                      <i className="fas fa-check text-[#2285b1] mr-2"></i>
+                      <i className="fas fa-check text-[#1f7ba4] mr-2"></i>
                       未来志向のソリューション
                     </li>
                   </ul>
-                  {/* <button className="mt-6 bg-[#2285b1] text-white px-6 py-2 rounded-lg hover:bg-[#2285b1]/80 transition-colors">
+                  {/* <button className="mt-6 bg-[#1f7ba4] text-white px-6 py-2 rounded-lg hover:bg-[#1f7ba4]/80 transition-colors">
                     詳細を見る
                   </button> */}
                 </div>
