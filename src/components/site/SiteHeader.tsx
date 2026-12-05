@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 
 const ITEMS = [
   { href: '/news', label: 'ニュース', match: /^\/news/ },
-  { href: '/service', label: 'サービス', match: /^\/(service|hakobunetlink)/ },
+  { href: '/service', label: 'サービス', match: /^\/(service|hakobunetlink|hakobunetdesk)/ },
   { href: '/company', label: '会社紹介', match: /^\/(company|experience)/ },
 ];
 const CONTACT = {

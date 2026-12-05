@@ -1,0 +1,58 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.table th,
+.table td {
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--ink);
+  text-align: left;
+  vertical-align: top;
+}
+.table td:last-child {
+  font-weight: bold;
+  white-space: nowrap;
+  text-align: right;
+}
+.table small {
+  font-weight: normal;
+}
+.list {
+  margin: 0;
+  padding-left: 1.2em;
+  line-height: 1.9;
+}
+.terms {
+  margin: 0;
+}
+.terms div {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 2px solid var(--ink);
+}
+.terms div:last-child {
+  border-bottom: 0;
+}
+.terms dt {
+  font-weight: bold;
+}
+.terms dd {
+  margin: 0;
+}
+/* 2 列のままだと iPad 縦やスマホで右の列が狭く、文節の途中で折れるので縦に積む */
+@media (max-width: 1023px) {
+  .terms div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+/* スマホでは左右の余白を詰めて、左の列（内容）の幅を確保する */
+@media (max-width: 767px) {
+  .table th,
+  .table td {
+    padding: 8px 4px;
+  }
+}

@@ -214,6 +214,17 @@ export default function ServicePage() {
             </div>
           </section>
           <section className="sec">
+            <SectionTitle>はこぶねっとデスク</SectionTitle>
+            <div className="box" style={{ padding: 'clamp(20px, 2.6vw, 28px)' }}>
+              <p style={{ margin: '0 0 14px' }}>
+                会社の「IT担当」を代わりに。パソコンの困りごとから業務の効率化・AI導入まで
+              </p>
+              <Link href="/hakobunetdesk" className="pbtn">
+                ▶ くわしく見る
+              </Link>
+            </div>
+          </section>
+          <section className="sec">
             <SectionTitle>はこぶねっとリンク</SectionTitle>
             <div className="box" style={{ padding: 'clamp(20px, 2.6vw, 28px)' }}>
               <p style={{ margin: '0 0 14px' }}>
