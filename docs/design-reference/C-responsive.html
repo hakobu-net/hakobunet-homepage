@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>案C ドットの冒険 レスポンシブ版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE: 遊び心のあるゲーム画面、でも読みやすい会社サイト
+   IDEA: 横スクロールのドット絵ゲーム。方舟とロボが各ステージを進む
+   PICTURE: 空・雲・ドットの海・方舟とロボ
+   COLOUR and TYPE: 空色 #BFE5F5、海 #2285B1、墨 #10324A、黄 #F2C14E / DotGothic16 + Noto Sans JP
+   LAYOUT: 横長・タブレット＝縦スクロールで横に進む / スマホ＝縦に積み、下の海を方舟が進む */
+:root{--sky:#BFE5F5;--sea:#2285B1;--sea2:#1A6E94;--ink:#10324A;--gold:#F2C14E;--red:#D9483B;--seaH:clamp(96px,18svh,190px);--reserve:120px;--s:.85}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--sky);color:var(--ink);font:16px/1.75 'Noto Sans JP',sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:var(--ink)}
+.dot{font-family:'DotGothic16',monospace;font-weight:400}
+.box{background:#fff;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--gold);color:var(--ink);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:8px 22px;text-decoration:none;font:18px/1.2 'DotGothic16',monospace;cursor:pointer}
+.pbtn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.pbtn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{position:relative;z-index:30;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:12px clamp(16px,3vw,40px) 0;background:#fff;border-bottom:4px solid var(--ink)}
+.hd>a{margin-bottom:12px}
+.hd img{height:clamp(34px,4vw,42px);width:auto;display:block}
+.nav{display:flex;align-items:flex-end;gap:8px;font-size:clamp(15px,1.6vw,17px)}
+.nav a{text-decoration:none;color:var(--ink);background:#EAF5FB;border:4px solid var(--ink);border-bottom:none;padding:8px clamp(12px,2vw,22px) 6px;white-space:nowrap}
+.nav a.cta{background:var(--gold);margin-left:8px}
+.nav a[aria-current=page]{position:relative;bottom:-4px;background:#fff;padding-bottom:10px}
+.nav a.cta[aria-current=page]{background:var(--gold)}
+.menu{display:none;width:48px;height:48px;border:4px solid var(--ink);background:#fff;cursor:pointer;padding:0}
+.menu span{display:block;width:22px;height:4px;background:var(--ink);margin:4px auto}
+.mnav{display:none}
+@media (max-width:767px){
+  .hd{align-items:center;padding-bottom:12px}.hd>a{margin-bottom:0}
+  .nav{display:none}.menu{display:block}
+  .mnav.open{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:4px solid var(--ink);padding:8px 16px 16px;z-index:40}
+  .mnav a{padding:14px 4px;border-bottom:2px dotted var(--ink);text-decoration:none;font-size:18px}
+  .mnav .pbtn{margin-top:14px;border-bottom:4px solid var(--ink)}
+}
+</style>
+<header class="hd">
+  <a href="C-responsive.html" aria-label="はこぶねっと トップへ"><img src="img/logo.png" alt="はこぶねっと"></a>
+  <nav class="nav dot" aria-label="メインメニュー">
+    <a href="news.html">ニュース</a><a href="service.html">サービス</a><a href="company.html">会社紹介</a><a href="contact.html" class="cta">お問い合わせ</a>
+  </nav>
+  <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav class="mnav dot" id="mnav" aria-label="スマホ用メニュー">
+    <a href="news.html">ニュース</a><a href="service.html">サービス</a><a href="company.html">会社紹介</a><a href="contact.html" class="pbtn">お問い合わせ</a>
+  </nav>
+</header>
+
+<style>
+/* 横モード（タブレット・PC）：縦スクロールで横に進む */
+.voy{position:relative;height:500vh;height:500svh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hud{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(16px,3vw,40px);font-size:clamp(15px,1.6vw,18px)}
+.hud .hp{display:flex;align-items:center;gap:8px}
+.clouds{position:absolute;inset:0;width:300%;will-change:transform}
+.skyg{position:absolute;inset:0;background:linear-gradient(#5DB5DE 0 25%,#7CC8EA 25% 45%,#A3D9F0 45% 60%,#CBEBF7 60%);opacity:0;transition:opacity .6s steps(6)}
+.mtnw{position:absolute;left:0;right:0;bottom:var(--seaH);height:clamp(80px,16svh,150px);overflow:hidden}
+.mtn{position:absolute;left:0;bottom:0;width:300%;height:100%;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30' shape-rendering='crispEdges'><path d='M0 30V18h6v-4h6v-4h6v4h6v4h8v-6h6v-6h6v-4h6v4h6v6h6v4h8v-4h6v-4h6v4h6v6h8v-6h6v4h6v18z' fill='%237FB59A'/><path d='M0 30V24h10v-4h8v4h14v-4h10v-2h10v4h12v-4h10v4h14v-2h10v2h12v-4h10v6z' fill='%234E8C6E'/></svg>") 0 100%/auto 100% repeat-x;image-rendering:pixelated;transform:translate3d(0,100%,0)}
+.seag{position:absolute;inset:0;background:linear-gradient(#3A9BC6 0 30%,#2285B1 30% 65%,#1A6E94 65%);opacity:0;transition:opacity .6s steps(6)}
+.sail{position:absolute;inset:0;image-rendering:pixelated;shape-rendering:crispEdges}
+.cl{position:absolute;width:96px;height:24px;background:#fff;box-shadow:24px -16px 0 #fff,48px 0 0 #fff}
+.track{position:absolute;inset:0;width:500%;display:flex;z-index:2;will-change:transform}
+.pn{flex:0 0 20%;display:flex;flex-direction:column;justify-content:center;padding:64px clamp(20px,4vw,64px) calc(var(--seaH) + var(--reserve))}
+.in{width:100%;margin:0 auto}
+.sea{position:absolute;left:0;right:0;bottom:0;height:var(--seaH);background:var(--sea);border-top:8px solid var(--sea2);z-index:1}
+.wv{position:absolute;left:0;top:-24px;width:6000px;height:16px;background:repeating-linear-gradient(90deg,var(--sea) 0 32px,transparent 32px 64px)}
+.wv2{position:absolute;left:0;top:36%;width:6000px;height:8px;opacity:.4;background:repeating-linear-gradient(90deg,#fff 0 24px,transparent 24px 96px)}
+.ship{position:absolute;left:4%;bottom:calc(var(--seaH) - 88px * var(--s));width:240px;height:200px;z-index:3;transform:scale(var(--s));transform-origin:left bottom}
+.bob{position:absolute;inset:0;animation:bob 1.6s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+.robot{position:absolute;left:88px;bottom:44px;width:96px;height:140px;background:url(img/robot_strip.png) 0 0/960px 140px no-repeat;image-rendering:pixelated;transform:scale(.8);transform-origin:bottom center;animation:walk .9s steps(10) infinite;animation-play-state:paused}
+.walking .robot{animation-play-state:running}
+@keyframes walk{to{background-position:-960px 0}}
+.hull{position:absolute;left:0;bottom:0;image-rendering:pixelated}
+.ctl{position:absolute;right:clamp(16px,3vw,32px);bottom:20px;z-index:6;display:flex;gap:12px}
+.ctl .pbtn{width:56px;padding:0}
+
+/* 縦モード（スマホ縦、横向きスマホ）：縦に積み、下の海を方舟が進む */
+@media (max-width:767px) and (orientation:portrait),(max-height:500px){
+  :root{--s:.42;--seaH:64px}
+  body{padding-bottom:72px}
+  .voy{height:auto}
+  .stage{position:static;height:auto;overflow:visible}
+  .hud{position:sticky;top:0;background:var(--sky);border-bottom:4px solid var(--ink);padding:10px 16px;font-size:15px}
+  .clouds,.ctl{display:none}
+  .skyg{position:fixed;z-index:0}
+  .mtnw{position:fixed;height:56px;z-index:1}
+  .track{position:relative;z-index:2;width:auto;display:block;transform:none!important}
+  .pn{display:block;padding:36px 16px 28px}
+  .sea{position:fixed;height:var(--seaH);z-index:20}
+  .ship{position:fixed;left:var(--shipX,8px);bottom:calc(var(--seaH) - 40px);z-index:21}
+}
+</style>
+<section class="voy" id="voy" aria-label="はこぶロボの航海">
+  <div class="stage" id="stage">
+    <div class="hud dot" aria-live="polite">
+      <span>STAGE 1-<span id="stg">1</span>　<span id="stgName">しゅっこう</span></span>
+      <span class="hp"><svg width="20" height="18" viewBox="0 0 10 9" aria-hidden="true" style="image-rendering:pixelated"><path d="M1 0h3v1h2V0h3v1h1v4H9v1H8v1H7v1H6v1H4V8H3V7H2V6H1V5H0V1h1z" fill="#D9483B"></path></svg>想い × <span id="hearts">1</span></span>
+    </div>
+    <div class="skyg" id="skyg" aria-hidden="true"></div>
+    <div class="mtnw" aria-hidden="true"><div class="mtn" id="mtn"></div></div>
+    <div class="clouds" id="clouds" aria-hidden="true">
+      <span class="cl" style="left:8%;top:18%"></span><span class="cl" style="left:30%;top:26%;transform:scale(.75)"></span><span class="cl" style="left:52%;top:15%"></span><span class="cl" style="left:76%;top:23%;transform:scale(.75)"></span>
+    </div>
+
+<style>
+.hero{max-width:720px;padding:clamp(22px,4vw,36px) clamp(20px,4vw,40px)}
+.hero .say{margin:0 0 10px;font-size:clamp(14px,1.8vw,16px);color:var(--sea2)}
+.hero h1{margin:0;font-size:clamp(30px,5.4vw,56px);line-height:1.3}
+.hero p{margin:16px 0 24px;font-size:clamp(15px,1.8vw,16px)}
+.h2{margin:0 0 18px;font-size:clamp(24px,3.6vw,36px);line-height:1.35}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:960px}
+.svc .box{padding:16px 20px}
+.svc h3{margin:0;font-size:clamp(17px,2.2vw,20px)}
+.svc p{margin:6px 0 0;font-size:14px;line-height:1.7}
+.wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1040px}
+.wk a{display:block;text-decoration:none;padding:10px}
+.wk img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.wk b{display:block;margin:10px 4px 0;font-weight:400;font-size:16px;line-height:1.4}
+.wk small{display:block;margin:0 4px 4px;font-size:12px}
+.cap{max-width:760px;padding:clamp(22px,4vw,32px) clamp(20px,4vw,40px)}
+.cap .news{margin:16px 0 0;padding-top:12px;border-top:4px dotted var(--ink);font-size:14px;line-height:1.9}
+.goal{max-width:720px;text-align:center}
+.tag{display:inline-block;margin-left:14px;padding:2px 10px;background:var(--ink);color:#fff;font-size:.55em;vertical-align:middle}
+.goal .h2{font-size:clamp(28px,4.6vw,48px)}
+@media (max-width:767px) and (orientation:portrait),(max-height:500px){
+  .svc{grid-template-columns:1fr}.wk{grid-template-columns:1fr}
+  .tag{display:table;margin:8px 0 0}
+  .wk a{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center}
+  .wk b{margin:0}.wk small{margin:0}
+}
+@media (min-width:768px) and (max-width:1023px) and (orientation:portrait){
+  .wk{grid-template-columns:repeat(2,minmax(0,1fr))}.wk a:last-child{display:none}
+}
+</style>
+    <div class="track" id="track">
+      <article class="pn" data-name="しゅっこう">
+        <div class="in box hero">
+          <p class="say dot">はこぶロボ「いっしょに しゅっこうしよう！」</p>
+          <h1 class="dot">想いをカタチに、<br>未来を運ぶ。</h1>
+          <p>どんなシステムがほしいか、まだ言葉にならなくても大丈夫。お話を聞くところから、オーダーメイドでカタチにします。</p>
+          <a href="#svc" class="pbtn" id="startBtn">▶ スタート</a>
+        </div>
+      </article>
+      <article class="pn" id="svc" data-name="サービス">
+        <div class="in" style="max-width:960px">
+          <h2 class="h2 dot">アイテムを ゲット！<span class="tag">サービス</span></h2>
+          <div class="svc">
+            <div class="box"><h3 class="dot">■ オーダーメイド開発</h3><p>お客様のニーズや目標に合わせたシステム開発</p></div>
+            <div class="box"><h3 class="dot">■ AR/VR 開発</h3><p>Unity、WebARを活用したアプリケーション開発</p></div>
+            <div class="box"><h3 class="dot">■ モバイルアプリ開発</h3><p>iOS/Android向けネイティブ・ハイブリッドアプリ</p></div>
+            <div class="box"><h3 class="dot">■ Webアプリ開発</h3><p>フロントエンドからバックエンドまでフルスタック</p></div>
+          </div>
+        </div>
+      </article>
+      <article class="pn" data-name="じっせき">
+        <div class="in" style="max-width:1040px">
+          <h2 class="h2 dot">クリアした ステージ<span class="tag">実績</span></h2>
+          <div class="wk">
+            <a href="#" class="box"><img src="img/amagase.jpg" alt="天ヶ瀬温泉旅館組合様 観光案内サイト"><span><b class="dot">天ヶ瀬温泉旅館組合様</b><small>観光案内サイト</small></span></a>
+            <a href="#" class="box"><img src="img/takatuka.jpg" alt="高塚愛宕地蔵尊様 公式サイト"><span><b class="dot">高塚愛宕地蔵尊様</b><small>公式サイト</small></span></a>
+            <a href="#" class="box"><img src="img/lienpono.jpg" alt="Lien / pono様 公式サイト"><span><b class="dot">Lien / pono様</b><small>公式サイト</small></span></a>
+          </div>
+        </div>
+      </article>
+      <article class="pn" data-name="せんちょう">
+        <div class="in box cap">
+          <p class="dot" style="margin:0 0 10px;color:var(--sea2);font-size:15px">せんちょう「ようこそ、はこぶねっとへ。」</p>
+          <h2 class="h2 dot" style="margin-bottom:12px">お客様の想いと未来を、つなげる。</h2>
+          <p style="margin:0;font-size:15px">ビジョンの実現に向けて、オーダーメイドで最適な技術をご提案します。</p>
+          <p class="news dot">NEW! 2026/5/15 代表が「イデアITカレッジ阿蘇」講師に就任<br>2026/4/8 経営情報誌『Anchor』にインタビュー掲載</p>
+        </div>
+      </article>
+      <article class="pn" data-name="ゴール">
+        <div class="in goal">
+          <p class="dot" style="margin:0 0 6px;font-size:22px;color:var(--sea2)">STAGE CLEAR!</p>
+          <h2 class="h2 dot" style="margin-bottom:24px">つぎの冒険は、<br>あなたの想いから。</h2>
+          <a href="contact.html" class="pbtn" style="font-size:22px;padding:12px 36px">▶ お問い合わせ</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="sea" aria-hidden="true"><div class="seag" id="seag"></div><div class="wv" id="wv"></div><div class="wv2" id="wv2"></div></div>
+    <div class="ship" id="ship" aria-hidden="true">
+      <div class="bob">
+        <svg class="sail" width="240" height="200" viewBox="0 0 60 50"><rect x="21" y="2" width="1" height="35" fill="#10324A"></rect><path d="M22 2h5v1h-1v1h1v1h-5z" fill="#D9483B"></path><path d="M21 5v29H4v-2h2v-3h2v-3h2v-4h2v-4h2v-4h2v-4h2v-3h2v-2z" fill="#10324A"></path><path d="M20 8v25H6v-1h1v-2h2v-3h2v-4h2v-4h2v-4h2v-4h2v-2z" fill="#fff"></path></svg>
+        <div class="robot"></div>
+        <svg class="hull" width="240" height="52" viewBox="0 0 60 13"><path d="M0 0h60v3h-2v3h-2v3h-2v4H8V9H6V6H4V3H0z" fill="#10324A"></path><path d="M2 1h56v1H2z" fill="#F2C14E"></path></svg>
+      </div>
+    </div>
+    <div class="ctl">
+      <button type="button" class="pbtn" id="prevBtn" aria-label="前のステージへ">◀</button>
+      <button type="button" class="pbtn" id="nextBtn" aria-label="次のステージへ">▶</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.ft{background:var(--ink);color:#fff;padding:24px clamp(16px,3vw,40px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:14px;position:relative;z-index:22}
+</style>
+<footer class="ft dot">
+  <span>合同会社はこぶねっと　大分県日田市中城町6番30号</span>
+  <span>© 2026 Hakobunet LLC.</span>
+</footer>
+
+<script>
+{
+  const voy = document.getElementById('voy');
+  const track = document.getElementById('track');
+  const clouds = document.getElementById('clouds');
+  const wv = document.getElementById('wv');
+  const wv2 = document.getElementById('wv2');
+  const skyg = document.getElementById('skyg');
+  const seag = document.getElementById('seag');
+  const mtn = document.getElementById('mtn');
+  const ship = document.getElementById('ship');
+  const panels = Array.from(document.querySelectorAll('.pn'));
+  const stg = document.getElementById('stg');
+  const stgName = document.getElementById('stgName');
+  const hearts = document.getElementById('hearts');
+  const mq = window.matchMedia('(max-width:767px) and (orientation:portrait),(max-height:500px)');
+  const n = panels.length;
+  let stopT = 0, last = -1;
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+
+  const progress = () => {
+    const r = voy.getBoundingClientRect();
+    const vh = window.innerHeight;
+    if (mq.matches) return clamp(-r.top / Math.max(1, r.height - vh * 0.6));
+    return clamp(-r.top / Math.max(1, r.height - vh));
+  };
+  const currentIndex = (p) => {
+    if (!mq.matches) return Math.round(p * (n - 1));
+    let idx = 0;
+    panels.forEach((pn, i) => { if (pn.getBoundingClientRect().top < window.innerHeight * 0.45) idx = i; });
+    return idx;
+  };
+  const render = () => {
+    const p = progress();
+    const vertical = mq.matches;
+    track.style.transform = vertical ? '' : 'translate3d(' + (-p * 80) + '%,0,0)';
+    clouds.style.transform = 'translate3d(' + (-p * 30) + '%,0,0)';
+    wv.style.transform = 'translate3d(' + (-p * 1800) + 'px,0,0)';
+    wv2.style.transform = 'translate3d(' + (-p * 2600) + 'px,0,0)';
+    const g = clamp((p - 0.15) / 0.35);
+    skyg.style.opacity = g; seag.style.opacity = g;
+    mtn.style.transform = 'translate3d(' + (-p * 12) + '%,' + ((1 - clamp((p - 0.45) / 0.3)) * 100) + '%,0)';
+    if (vertical) {
+      const shipW = 240 * 0.42;
+      ship.style.setProperty('--shipX', (8 + p * (window.innerWidth - shipW - 16)) + 'px');
+    }
+    const idx = currentIndex(p);
+    if (idx !== last) {
+      last = idx;
+      stg.textContent = idx + 1;
+      stgName.textContent = panels[idx].dataset.name;
+      hearts.textContent = idx + 1;
+    }
+    if (p !== render.lastP) {
+      document.body.classList.add('walking');
+      clearTimeout(stopT);
+      stopT = setTimeout(() => document.body.classList.remove('walking'), 250);
+    }
+    render.lastP = p;
+  };
+  const goTo = (idx) => {
+    idx = Math.max(0, Math.min(n - 1, idx));
+    let top;
+    if (mq.matches) top = window.scrollY + panels[idx].getBoundingClientRect().top - 56;
+    else top = voy.offsetTop + (idx / (n - 1)) * (voy.offsetHeight - window.innerHeight);
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  };
+  document.getElementById('prevBtn').addEventListener('click', () => goTo(last - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => goTo(last + 1));
+  document.getElementById('startBtn').addEventListener('click', (e) => { e.preventDefault(); goTo(1); });
+  document.addEventListener('keydown', (e) => {
+    if (mq.matches || e.target.closest('input,textarea')) return;
+    const r = voy.getBoundingClientRect();
+    if (r.top > 0 || r.bottom < window.innerHeight) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); goTo(last + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(last - 1); }
+  });
+  const menuBtn = document.getElementById('menuBtn');
+  const mnav = document.getElementById('mnav');
+  menuBtn.addEventListener('click', () => {
+    const open = mnav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+  });
+  let ticking = false;
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; render(); }); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  if (mq.addEventListener) mq.addEventListener('change', onScroll);
+  render();
+}
+</script>
+</body>
+</html>
