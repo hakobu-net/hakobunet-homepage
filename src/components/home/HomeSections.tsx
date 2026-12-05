@@ -7,6 +7,7 @@ import YouTubeEmbed from '@/components/YouTubeEmbed';
 import Instagram from '@/components/Instagram';
 import RobotGame from '@/components/RobotGame';
 import { isExternal, postHref, ymd } from './postLink';
+import { SERVICES } from './Voyage';
 import styles from './home.module.css';
 
 export default async function HomeSections() {
@@ -15,6 +16,39 @@ export default async function HomeSections() {
   return (
     <div className={`sub-page ${styles.after}`}>
       <div className="sub-main">
+        {/* ヘッダーと航海パネルはスクロールで見えなくなるため、サービス・会社紹介への入口をここにも置く */}
+        <section className="sec" aria-labelledby="home-svc">
+          <SectionTitle id="home-svc">サービス</SectionTitle>
+          <div className={`g2 ${styles.svcList}`}>
+            {SERVICES.map((sv) => (
+              <Link key={sv.href} href={sv.href} className="box">
+                <h3 className="dot">■ {sv.title}</h3>
+                <p>{sv.text}</p>
+              </Link>
+            ))}
+          </div>
+          <div className={styles.more}>
+            <Link href="/service" className="pbtn">
+              ▶ サービス詳細へ
+            </Link>
+          </div>
+        </section>
+
+        <section className="sec" aria-labelledby="home-company">
+          <SectionTitle id="home-company">会社紹介</SectionTitle>
+          <div className={`box ${styles.pad} ${styles.about}`}>
+            <p className="dot">「想いをカタチに、未来を運ぶ」</p>
+            <p>
+              合同会社はこぶねっとは、大分県日田市のIT企業です。お客様一人ひとりの課題や夢に寄り添い、AR/VR開発・システム開発・Webアプリ・モバイルアプリをオーダーメイドでご提案します。
+            </p>
+          </div>
+          <div className={styles.more}>
+            <Link href="/company" className="pbtn">
+              ▶ 会社紹介へ
+            </Link>
+          </div>
+        </section>
+
         <section className="sec" aria-labelledby="home-news">
           <SectionTitle id="home-news">こうかい にっし</SectionTitle>
           <div className="g3">

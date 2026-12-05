@@ -202,16 +202,19 @@
   gap: 16px;
   max-width: 960px;
 }
-.svc a {
+.svc a,
+.svcList a {
   display: block;
   padding: 16px 20px;
   text-decoration: none;
 }
-.svc h3 {
+.svc h3,
+.svcList h3 {
   margin: 0;
   font-size: clamp(17px, 2.2vw, 20px);
 }
-.svc p {
+.svc p,
+.svcList p {
   margin: 6px 0 0;
   font-size: 14px;
   line-height: 1.7;
@@ -412,6 +415,15 @@
 }
 .pad {
   padding: clamp(16px, 3vw, 28px);
+}
+.about p {
+  margin: 0;
+  line-height: 1.9;
+}
+.about p:first-child {
+  margin-bottom: 10px;
+  font-size: clamp(19px, 2.4vw, 22px);
+  line-height: 1.5;
 }
 .gameSec {
   display: block;

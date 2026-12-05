@@ -7,7 +7,8 @@ import VoyageController from './VoyageController';
 import { isExternal, postHref, ymd } from './postLink';
 import styles from './home.module.css';
 
-const SERVICES = [
+// TOP 下部の常設「サービス」セクション（HomeSections）でも使う
+export const SERVICES = [
   {
     href: '/service#custom-development',
     title: 'オーダーメイド開発',
