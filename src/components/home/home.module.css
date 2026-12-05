@@ -277,10 +277,10 @@
   vertical-align: middle;
 }
 
-/* 縦モード（スマホ縦、横向きスマホ）：縦に積み、下の海を方舟が進む。
+/* 縦モード（スマホ縦、横向きスマホ・高さ 640px 以下）：縦に積み、下の海を方舟が進む。
    reduced-motion は横移動を止めるため全幅でこの縦積みにする（VoyageController の VERTICAL と同じ条件） */
 @media (max-width: 767px) and (orientation: portrait),
-  (max-height: 500px),
+  (max-height: 640px),
   (prefers-reduced-motion: reduce) {
   .home {
     --vs: 0.42;

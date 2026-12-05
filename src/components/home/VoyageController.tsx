@@ -5,7 +5,7 @@ import styles from './home.module.css';
 
 // reduced-motion も縦積み扱い（home.module.css の縦モード @media と同じ条件）
 const VERTICAL =
-  '(max-width:767px) and (orientation:portrait),(max-height:500px),(prefers-reduced-motion: reduce)';
+  '(max-width:767px) and (orientation:portrait),(max-height:640px),(prefers-reduced-motion: reduce)';
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 
 // スクロール量に応じて航海（パネル・背景・方舟）を動かす。高頻度イベントなので state を使わず DOM を直接更新する
