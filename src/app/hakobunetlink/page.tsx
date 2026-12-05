@@ -4,6 +4,7 @@ import SubHero from '@/components/site/SubHero';
 import SectionTitle from '@/components/site/SectionTitle';
 import CtaBand from '@/components/site/CtaBand';
 import styles from './hakobunetlink.module.css';
+import Phrase from '@/components/site/Phrase';
 
 // ponytail: 料金・サポート範囲は未確定。「要確認」の箇所は確定後に差し替える
 const TBD = <span className={styles.tbd}>要確認</span>;
@@ -74,8 +75,12 @@ const Cards = ({ items }: { items: [string, React.ReactNode][] | string[][] }) =
   <div className={items.length === 4 ? 'g4' : items.length === 3 ? 'g3' : 'g2'}>
     {items.map(([t, d]) => (
       <div key={t as string} className={`box ${styles.card}`}>
-        <h3 className="dot">{t}</h3>
-        <p>{d}</p>
+        <h3 className="dot">
+          <Phrase>{t}</Phrase>
+        </h3>
+        <p>
+          <Phrase>{d}</Phrase>
+        </p>
       </div>
     ))}
   </div>
@@ -96,85 +101,87 @@ export default function HakobunetLinkPage() {
         ]}
       />
       <main className="sub-main">
-        <section className="sec">
-          <SectionTitle>しくみ</SectionTitle>
-          <ol className={styles.how}>
-            {how.map(([t, d]) => (
-              <li key={t} className="box">
-                <h3 className="dot">{t}</h3>
-                <p>{d}</p>
-              </li>
-            ))}
-          </ol>
-          <p className={styles.note}>
-            はこぶねっとはシステムの提供と設定を、Squareは決済を担当します。
-          </p>
-        </section>
+        <Phrase>
+          <section className="sec">
+            <SectionTitle>しくみ</SectionTitle>
+            <ol className={styles.how}>
+              {how.map(([t, d]) => (
+                <li key={t} className="box">
+                  <h3 className="dot">{t}</h3>
+                  <p>{d}</p>
+                </li>
+              ))}
+            </ol>
+            <p className={styles.note}>
+              はこぶねっとはシステムの提供と設定を、Squareは決済を担当します。
+            </p>
+          </section>
 
-        <section className="sec">
-          <SectionTitle>できること</SectionTitle>
-          <Cards items={features} />
-        </section>
+          <section className="sec">
+            <SectionTitle>できること</SectionTitle>
+            <Cards items={features} />
+          </section>
 
-        <section className="sec">
-          <SectionTitle>導入メリット</SectionTitle>
-          <Cards items={merits} />
-        </section>
+          <section className="sec">
+            <SectionTitle>導入メリット</SectionTitle>
+            <Cards items={merits} />
+          </section>
 
-        <section className="sec">
-          <SectionTitle>ご利用の流れ</SectionTitle>
-          <ol className={`g4 ${styles.steps}`}>
-            {steps.map(([t, d], i) => (
-              <li key={t} className={`box ${styles.card}`}>
-                <p className={`dot ${styles.n}`}>STEP {i + 1}</p>
-                <h3 className="dot">{t}</h3>
-                <p>{d}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
+          <section className="sec">
+            <SectionTitle>ご利用の流れ</SectionTitle>
+            <ol className={`g4 ${styles.steps}`}>
+              {steps.map(([t, d], i) => (
+                <li key={t} className={`box ${styles.card}`}>
+                  <p className={`dot ${styles.n}`}>STEP {i + 1}</p>
+                  <h3 className="dot">{t}</h3>
+                  <p>{d}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
 
-        <section className="sec">
-          <SectionTitle>費用 ― どこに何を払うか</SectionTitle>
-          <div className="g3">
-            <div className={`box ${styles.card} ${styles.fee}`}>
-              <p className={`dot ${styles.n}`}>はこぶねっと</p>
-              <h3 className="dot">システム利用料</h3>
-              <p className={`dot ${styles.price}`}>30,000円〜</p>
-              <p>販売するチケット・商品の内容や規模に合わせてお見積りします。</p>
+          <section className="sec">
+            <SectionTitle>費用 ― どこに何を払うか</SectionTitle>
+            <div className="g3">
+              <div className={`box ${styles.card} ${styles.fee}`}>
+                <p className={`dot ${styles.n}`}>はこぶねっと</p>
+                <h3 className="dot">システム利用料</h3>
+                <p className={`dot ${styles.price}`}>30,000円〜</p>
+                <p>販売するチケット・商品の内容や規模に合わせてお見積りします。</p>
+              </div>
+              <div className={`box ${styles.card} ${styles.fee}`}>
+                <p className={`dot ${styles.n}`}>Square</p>
+                <h3 className="dot">決済手数料</h3>
+                <p>
+                  カード決済ごとに、Squareの決済手数料が売上から差し引かれます。入金のタイミングもSquareの規定によります。
+                </p>
+                <a href={SQUARE_PRICING} target="_blank" rel="noopener noreferrer">
+                  Squareの料金ページ ↗
+                </a>
+              </div>
+              <div className={`box ${styles.card} ${styles.fee}`}>
+                <p className={`dot ${styles.n}`}>LINE</p>
+                <h3 className="dot">公式アカウント</h3>
+                <p>
+                  LINE公式アカウントの料金プランによります。無料プランもありますが、送れるメッセージ数に上限があります。
+                </p>
+                <a href={LINE_PRICING} target="_blank" rel="noopener noreferrer">
+                  LINE公式アカウントの料金ページ ↗
+                </a>
+              </div>
             </div>
-            <div className={`box ${styles.card} ${styles.fee}`}>
-              <p className={`dot ${styles.n}`}>Square</p>
-              <h3 className="dot">決済手数料</h3>
-              <p>
-                カード決済ごとに、Squareの決済手数料が売上から差し引かれます。入金のタイミングもSquareの規定によります。
-              </p>
-              <a href={SQUARE_PRICING} target="_blank" rel="noopener noreferrer">
-                Squareの料金ページ ↗
-              </a>
-            </div>
-            <div className={`box ${styles.card} ${styles.fee}`}>
-              <p className={`dot ${styles.n}`}>LINE</p>
-              <h3 className="dot">公式アカウント</h3>
-              <p>
-                LINE公式アカウントの料金プランによります。無料プランもありますが、送れるメッセージ数に上限があります。
-              </p>
-              <a href={LINE_PRICING} target="_blank" rel="noopener noreferrer">
-                LINE公式アカウントの料金ページ ↗
-              </a>
-            </div>
-          </div>
-        </section>
+          </section>
 
-        <section className="sec">
-          <SectionTitle>実際の活用例</SectionTitle>
-          <Cards items={cases} />
-        </section>
+          <section className="sec">
+            <SectionTitle>実際の活用例</SectionTitle>
+            <Cards items={cases} />
+          </section>
 
-        <section className="sec">
-          <SectionTitle>よくある質問</SectionTitle>
-          <Cards items={faq} />
-        </section>
+          <section className="sec">
+            <SectionTitle>よくある質問</SectionTitle>
+            <Cards items={faq} />
+          </section>
+        </Phrase>
       </main>
       <CtaBand />
       <SiteFooter />

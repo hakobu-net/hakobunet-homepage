@@ -7,6 +7,7 @@ import SiteHeader from '@/components/site/SiteHeader';
 import SubHero from '@/components/site/SubHero';
 import { SITE_URL, pageMetadata } from '@/lib/metadata';
 import s from './company.module.css';
+import Phrase from '@/components/site/Phrase';
 
 export const metadata = pageMetadata({
   path: '/company',
@@ -109,124 +110,130 @@ export default function CompanyPage() {
         crumbs={[{ href: '/', label: 'TOP' }, { label: '会社紹介' }]}
       />
       <main className="sub-main">
-        <section className="sec side">
-          <div>
-            <SectionTitle>せんちょうから ひとこと</SectionTitle>
-            <div className="box" style={{ padding: 'clamp(20px,3vw,32px) clamp(20px,3vw,36px)' }}>
-              <p
-                className="dot"
-                style={{ margin: '0 0 12px', fontSize: 'clamp(19px,2.4vw,22px)', lineHeight: 1.5 }}
-              >
-                「想いをカタチに、未来を運ぶ」
-              </p>
-              <p style={{ margin: '0 0 12px', fontSize: 15, lineHeight: 2 }}>
-                合同会社はこぶねっとは、「想いをカタチに、未来を運ぶ」を理念に掲げ、お客様一人ひとりの課題や夢に寄り添い、最適なITソリューションを提供しています。
-                <br />
-                技術の進化が著しい現代においても、私たちは人と人とのつながりや信頼を大切にし、共に成長できるパートナーであり続けたいと考えています。
-              </p>
-              <p style={{ margin: 0, fontSize: 15, lineHeight: 2 }}>
-                これからも地域社会やお客様の発展に貢献できるよう、挑戦と創造を続けてまいります。
-              </p>
-              <p className="dot" style={{ margin: '18px 0 0', fontSize: 15, textAlign: 'right' }}>
-                代表　小山純市
-              </p>
-              <p style={{ margin: '18px 0 0' }}>
-                <Link href="/experience" className="pbtn" style={{ fontSize: 16 }}>
-                  ▶ 代表の経歴を見る
-                </Link>
-              </p>
+        <Phrase>
+          <section className="sec side">
+            <div>
+              <SectionTitle>せんちょうから ひとこと</SectionTitle>
+              <div className="box" style={{ padding: 'clamp(20px,3vw,32px) clamp(20px,3vw,36px)' }}>
+                <p
+                  className="dot"
+                  style={{
+                    margin: '0 0 12px',
+                    fontSize: 'clamp(19px,2.4vw,22px)',
+                    lineHeight: 1.5,
+                  }}
+                >
+                  「想いをカタチに、未来を運ぶ」
+                </p>
+                <p style={{ margin: '0 0 12px', fontSize: 15, lineHeight: 2 }}>
+                  合同会社はこぶねっとは、「想いをカタチに、未来を運ぶ」を理念に掲げ、お客様一人ひとりの課題や夢に寄り添い、最適なITソリューションを提供しています。
+                  <br />
+                  技術の進化が著しい現代においても、私たちは人と人とのつながりや信頼を大切にし、共に成長できるパートナーであり続けたいと考えています。
+                </p>
+                <p style={{ margin: 0, fontSize: 15, lineHeight: 2 }}>
+                  これからも地域社会やお客様の発展に貢献できるよう、挑戦と創造を続けてまいります。
+                </p>
+                <p className="dot" style={{ margin: '18px 0 0', fontSize: 15, textAlign: 'right' }}>
+                  代表　小山純市
+                </p>
+                <p style={{ margin: '18px 0 0' }}>
+                  <Link href="/experience" className="pbtn" style={{ fontSize: 16 }}>
+                    ▶ 代表の経歴を見る
+                  </Link>
+                </p>
+              </div>
             </div>
-          </div>
-          <div className={`box ${s.photo}`}>
-            <Image
-              src="/png/junichi_koyama.png"
-              alt="代表 小山純市"
-              width={224}
-              height={224}
-              sizes="(min-width: 1024px) 316px, 296px"
-            />
-          </div>
-        </section>
-
-        <section className="sec">
-          <SectionTitle>社名の由来 ― 4つの想い</SectionTitle>
-          <div className="g2">
-            {ORIGINS.map(([t, d]) => (
-              <div key={t} className="box" style={{ padding: '20px 24px' }}>
-                <h3 className="dot" style={{ margin: '0 0 8px', fontSize: 20, fontWeight: 400 }}>
-                  {t}
-                </h3>
-                <p style={{ margin: 0, fontSize: 15, lineHeight: 1.9 }}>{d}</p>
-              </div>
-            ))}
-          </div>
-          <p style={{ margin: '24px 0 0', textAlign: 'center' }}>
-            温かく、そして前に進めるチームでありたいと願っています。
-          </p>
-        </section>
-
-        <section className="sec">
-          <SectionTitle>私たちの特徴</SectionTitle>
-          <div className="g3">
-            {FEATURES.map(([t, d]) => (
-              <div key={t} className="box" style={{ padding: '20px 24px' }}>
-                <h3 className="dot" style={{ margin: '0 0 8px', fontSize: 20, fontWeight: 400 }}>
-                  {t}
-                </h3>
-                <p style={{ margin: 0, fontSize: 15, lineHeight: 1.9 }}>{d}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="sec">
-          <SectionTitle>ステータス ― 会社概要</SectionTitle>
-          <div className="box" style={{ padding: '4px clamp(18px,3vw,36px)' }}>
-            <dl className={s.prof}>
-              <dt className="dot">会社名</dt>
-              <dd>合同会社はこぶねっと（Hakobunet LLC.）</dd>
-              <dt className="dot">所在地</dt>
-              <dd>〒877-0011 {ADDRESS}</dd>
-              <dt className="dot">メールアドレス</dt>
-              <dd>
-                <a href="mailto:junichi.koyama@hakobu-net.jp" style={{ wordBreak: 'break-all' }}>
-                  junichi.koyama@hakobu-net.jp
-                </a>
-              </dd>
-              <dt className="dot">代表</dt>
-              <dd>小山純市（CEO &amp; CTO）</dd>
-              <dt className="dot">設立</dt>
-              <dd>2024年11月29日</dd>
-              <dt className="dot">資本金</dt>
-              <dd>100万円</dd>
-              <dt className="dot">事業内容</dt>
-              <dd>オーダーメイド開発 ／ AR/VR 開発 ／ モバイルアプリ開発 ／ Webアプリ開発</dd>
-            </dl>
-          </div>
-        </section>
-
-        <section className="sec">
-          <SectionTitle>みなと ― アクセス</SectionTitle>
-          <div className="side">
-            <div className={`box ${s.map}`}>
-              <iframe
-                title="はこぶねっとの地図"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                src={MAP_SRC}
+            <div className={`box ${s.photo}`}>
+              <Image
+                src="/png/junichi_koyama.png"
+                alt="代表 小山純市"
+                width={224}
+                height={224}
+                sizes="(min-width: 1024px) 316px, 296px"
               />
             </div>
-            <div className="box" style={{ padding: '22px 26px', fontSize: 15, lineHeight: 1.9 }}>
-              <p className="dot" style={{ margin: '0 0 6px', fontSize: 18 }}>
-                合同会社はこぶねっと
-              </p>
-              <p style={{ margin: '0 0 18px' }}>{ADDRESS}</p>
-              <Link href="/contact" className="pbtn" style={{ fontSize: 16 }}>
-                ▶ お問い合わせ
-              </Link>
+          </section>
+
+          <section className="sec">
+            <SectionTitle>社名の由来 ― 4つの想い</SectionTitle>
+            <div className="g2">
+              {ORIGINS.map(([t, d]) => (
+                <div key={t} className="box" style={{ padding: '20px 24px' }}>
+                  <h3 className="dot" style={{ margin: '0 0 8px', fontSize: 20, fontWeight: 400 }}>
+                    {t}
+                  </h3>
+                  <p style={{ margin: 0, fontSize: 15, lineHeight: 1.9 }}>{d}</p>
+                </div>
+              ))}
             </div>
-          </div>
-        </section>
+            <p style={{ margin: '24px 0 0', textAlign: 'center' }}>
+              温かく、そして前に進めるチームでありたいと願っています。
+            </p>
+          </section>
+
+          <section className="sec">
+            <SectionTitle>私たちの特徴</SectionTitle>
+            <div className="g3">
+              {FEATURES.map(([t, d]) => (
+                <div key={t} className="box" style={{ padding: '20px 24px' }}>
+                  <h3 className="dot" style={{ margin: '0 0 8px', fontSize: 20, fontWeight: 400 }}>
+                    {t}
+                  </h3>
+                  <p style={{ margin: 0, fontSize: 15, lineHeight: 1.9 }}>{d}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="sec">
+            <SectionTitle>ステータス ― 会社概要</SectionTitle>
+            <div className="box" style={{ padding: '4px clamp(18px,3vw,36px)' }}>
+              <dl className={s.prof}>
+                <dt className="dot">会社名</dt>
+                <dd>合同会社はこぶねっと（Hakobunet LLC.）</dd>
+                <dt className="dot">所在地</dt>
+                <dd>〒877-0011 {ADDRESS}</dd>
+                <dt className="dot">メールアドレス</dt>
+                <dd>
+                  <a href="mailto:junichi.koyama@hakobu-net.jp" style={{ wordBreak: 'break-all' }}>
+                    junichi.koyama@hakobu-net.jp
+                  </a>
+                </dd>
+                <dt className="dot">代表</dt>
+                <dd>小山純市（CEO &amp; CTO）</dd>
+                <dt className="dot">設立</dt>
+                <dd>2024年11月29日</dd>
+                <dt className="dot">資本金</dt>
+                <dd>100万円</dd>
+                <dt className="dot">事業内容</dt>
+                <dd>オーダーメイド開発 ／ AR/VR 開発 ／ モバイルアプリ開発 ／ Webアプリ開発</dd>
+              </dl>
+            </div>
+          </section>
+
+          <section className="sec">
+            <SectionTitle>みなと ― アクセス</SectionTitle>
+            <div className="side">
+              <div className={`box ${s.map}`}>
+                <iframe
+                  title="はこぶねっとの地図"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  src={MAP_SRC}
+                />
+              </div>
+              <div className="box" style={{ padding: '22px 26px', fontSize: 15, lineHeight: 1.9 }}>
+                <p className="dot" style={{ margin: '0 0 6px', fontSize: 18 }}>
+                  合同会社はこぶねっと
+                </p>
+                <p style={{ margin: '0 0 18px' }}>{ADDRESS}</p>
+                <Link href="/contact" className="pbtn" style={{ fontSize: 16 }}>
+                  ▶ お問い合わせ
+                </Link>
+              </div>
+            </div>
+          </section>
+        </Phrase>
       </main>
       <CtaBand />
       <SiteFooter />

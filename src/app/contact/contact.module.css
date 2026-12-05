@@ -28,6 +28,7 @@
   }
   .steps li:not(.ar) {
     padding: 8px 4px;
+    font-size: 13px;
     text-align: center;
   }
 }

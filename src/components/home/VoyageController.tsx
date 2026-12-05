@@ -98,8 +98,11 @@ export default function VoyageController({ children }: { children: ReactNode }) 
       seag.style.opacity = String(g);
       mtn.style.transform = `translate3d(${-v * 12}%,${(1 - clamp((v - 0.45) / 0.3)) * 100}%,0)`;
       if (vertical) {
-        const shipW = 240 * 0.42;
-        ship.style.setProperty('--shipX', `${8 + v * (window.innerWidth - shipW - 16)}px`);
+        // 船は航海の終わりで右へ抜けていく。航海の下端が画面下に来た時点（次のセクションが海に重なり始める）で
+        // ちょうど画面外に出るようにする（重なると船が沈没していくように見えるため）
+        const r = voy.getBoundingClientRect();
+        const e = still ? 0 : clamp(-r.top / Math.max(1, r.height - window.innerHeight));
+        ship.style.setProperty('--shipX', `${8 + e * (window.innerWidth - 8)}px`);
       }
       const idx = currentIndex(p);
       if (idx !== last) {

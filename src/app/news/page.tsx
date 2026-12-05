@@ -5,6 +5,7 @@ import CtaBand from '@/components/site/CtaBand';
 import { pageMetadata, SITE_URL } from '@/lib/metadata';
 import { CATEGORY_LABEL, listPosts } from '@/lib/posts';
 import NewsList from './NewsList';
+import { phrases } from '@/components/site/Phrase';
 
 const TITLE = 'ニュース | 合同会社はこぶねっと';
 const DESCRIPTION =
@@ -22,6 +23,7 @@ export default async function NewsPage() {
   const posts = (await listPosts()).map((p) => ({
     post_id: p.post_id,
     title: p.title,
+    titleParts: phrases(p.title),
     date: p.date,
     category: CATEGORY_LABEL[p.category] ?? p.category,
     redirectUrl: p.redirectUrl,
