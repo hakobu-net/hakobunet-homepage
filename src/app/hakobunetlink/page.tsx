@@ -3,7 +3,7 @@ import SiteFooter from '@/components/site/SiteFooter';
 import SubHero from '@/components/site/SubHero';
 import SectionTitle from '@/components/site/SectionTitle';
 import CtaBand from '@/components/site/CtaBand';
-import styles from '../service/service.module.css';
+import styles from './hakobunetlink.module.css';
 
 const sections = [
   {
@@ -63,7 +63,7 @@ export default function HakobunetLinkPage() {
       <SubHero
         stage="サービス"
         title="はこぶねっとリンク"
-        lead="公式LINE × オンライン決済 × QRチケット発行"
+        lead="LINE友だち追加で完了！スマホだけで簡単チケット販売＆決済"
         crumbs={[
           { href: '/', label: 'TOP' },
           { href: '/service', label: 'サービス' },

@@ -26,6 +26,7 @@ const items = [
   {
     id: 'custom-development',
     name: 'オーダーメイド開発',
+    ldName: 'オーダーメイド開発',
     short: 'お客様のニーズや目標に合わせたシステム開発',
     desc: 'お客様のニーズや目標に合わせたオーダーメイドのシステム開発を行います。お客様の想いをしっかりと理解し、ビジョンをカタチにすることが私たちの使命です。',
     points: [
@@ -40,6 +41,7 @@ const items = [
   {
     id: 'ar-vr-development',
     name: 'AR/VR 開発',
+    ldName: 'AR/VR開発',
     short: 'Unity、WebARを活用したアプリケーション開発',
     desc: 'Unity、WebARなどのプラットフォームを活用し、AR/VRアプリケーションの開発を行っています。Apple Vision Pro向けの開発、モバイル用ARアプリ、イベント向けARコンテンツなど、幅広い分野での開発実績があります。',
     points: ['Apple Vision Pro対応', 'モバイルARアプリ開発', 'イベント向けARコンテンツ'],
@@ -50,6 +52,7 @@ const items = [
   {
     id: 'mobile-development',
     name: 'モバイルアプリ開発',
+    ldName: 'モバイルアプリケーション開発',
     short: 'iOS/Android向けネイティブ・ハイブリッドアプリ',
     desc: 'JavaScript、Java、Swiftなどの言語を使用し、iOS/Androidアプリの開発を行っています。ネイティブアプリ、ハイブリッドアプリのどちらにも対応し、音楽配信アプリや決済アプリなど、多様な実績があります。',
     points: ['ネイティブ/ハイブリッドアプリ開発', '決済アプリ開発'],
@@ -60,6 +63,7 @@ const items = [
   {
     id: 'web-development',
     name: 'Webアプリ開発',
+    ldName: 'Webアプリケーション開発',
     short: 'フロントエンドからバックエンドまでフルスタック',
     desc: 'フロントエンドからバックエンドまでフルスタックで対応可能です。業務管理システム、予約システム、決済システムなど、幅広い分野でのシステム開発を手掛けています。',
     points: ['フルスタック開発', '業務効率化システム', '決済システム開発'],
@@ -83,11 +87,11 @@ const jsonLd = [
     name: '合同会社はこぶねっとのサービス一覧',
     description:
       'AR/VR開発、システム開発、Webアプリケーション開発、モバイルアプリケーション開発など、幅広いITサービスを提供しています。',
-    itemListElement: items.map((s, i) => ({
+    itemListElement: [items[0], items[1], items[3], items[2]].map((s, i) => ({
       '@type': 'Service',
       position: i + 1,
       '@id': `${ORIGIN}/service#${s.id}`,
-      name: s.name,
+      name: s.ldName,
       description: s.desc,
       provider: { '@id': `${ORIGIN}/#organization` },
       areaServed: 'JP',

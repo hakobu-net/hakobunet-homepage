@@ -51,20 +51,6 @@
   font-size: 14px;
   line-height: 1.8;
 }
-/* hakobunetlink の項目カード */
-.card {
-  padding: 20px 22px;
-}
-.card h3 {
-  margin: 0 0 6px;
-  font-size: 21px;
-  line-height: 1.4;
-}
-.card p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.8;
-}
 .wk {
   padding: 10px;
 }
