@@ -114,7 +114,7 @@ export default function ExperiencePage() {
         </section>
 
         <section className="sec">
-          <SectionTitle>技術スキル</SectionTitle>
+          <SectionTitle>技術スキル ― はこぶねっとの対応技術</SectionTitle>
           <div className="g2">
             {TECH.map(([category, items]) => (
               <div key={category} className="box" style={PAD}>
@@ -143,7 +143,7 @@ export default function ExperiencePage() {
         </section>
 
         <section className="sec">
-          <SectionTitle>プロジェクト実績</SectionTitle>
+          <SectionTitle>プロジェクト実績 ― はこぶねっとの開発実績</SectionTitle>
           <div className="g3">
             {PROJECTS.map((t) => (
               <div key={t} className="box" style={PAD}>
