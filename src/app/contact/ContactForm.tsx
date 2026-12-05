@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import styles from './contact.module.css';
+import Wbr from '@/components/site/Wbr';
 
 const KINDS = [
   { value: 'consult', label: '開発のご相談' },
@@ -119,7 +120,7 @@ export default function ContactForm() {
         {step === 0 && (
           <>
             <p className="dot" style={{ margin: 0, fontSize: 16, color: 'var(--sea2)' }}>
-              はこぶロボ「まだ まとまってなくても だいじょうぶ！」
+              <Wbr parts={['はこぶロボ', '「まだ ', 'まとまってなくても ', 'だいじょうぶ！」']} />
             </p>
             <fieldset>
               <legend className={`dot ${styles.lb}`}>

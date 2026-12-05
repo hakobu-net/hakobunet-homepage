@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Ship from './Ship';
+import Phrase from '@/components/site/Phrase';
 
 type Crumb = { href?: string; label: string };
 
@@ -41,8 +42,14 @@ export default function SubHero({
         </p>
         <div className="box">
           <p className="st dot">STAGE {stage}</p>
-          <h1 className="dot">{title}</h1>
-          {lead && <p className="lead">{lead}</p>}
+          <h1 className="dot">
+            <Phrase>{title}</Phrase>
+          </h1>
+          {lead && (
+            <p className="lead">
+              <Phrase>{lead}</Phrase>
+            </p>
+          )}
         </div>
       </div>
     </section>

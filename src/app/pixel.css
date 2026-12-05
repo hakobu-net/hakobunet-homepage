@@ -28,6 +28,23 @@
   font-family: var(--font-dot), monospace;
   font-weight: 400;
 }
+/* 改行の調整：.kp は Phrase / Wbr の文節区切り用（文節の中では改行しない）。
+   見出しは行の長さをそろえ、本文は最終行に 1〜2 文字だけ残るのを避ける */
+.kp {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
 .box {
   background: #fff;
   border: 4px solid var(--ink);

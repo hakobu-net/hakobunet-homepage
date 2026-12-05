@@ -4,9 +4,12 @@ import Link from 'next/link';
 import { useState } from 'react';
 import type { PostSummary } from '@/lib/posts';
 import s from './news.module.css';
+import Wbr from '@/components/site/Wbr';
 
 // category は表示名に変換済みで渡される
-type Item = Pick<PostSummary, 'post_id' | 'title' | 'date' | 'category' | 'redirectUrl'>;
+type Item = Pick<PostSummary, 'post_id' | 'title' | 'date' | 'category' | 'redirectUrl'> & {
+  titleParts: string[];
+};
 
 const PER_PAGE = 10;
 const TAG_BG = ['#F2C14E', '#7CC8EA', '#A3D9F0'];
@@ -56,7 +59,9 @@ export default function NewsList({ posts }: { posts: Item[] }) {
                   {p.category}
                 </span>
               </span>
-              <span className={s.t}>{p.title}</span>
+              <span className={s.t}>
+                <Wbr parts={p.titleParts} />
+              </span>
               <span className={`${s.ar} dot`} aria-hidden="true">
                 ▶
               </span>

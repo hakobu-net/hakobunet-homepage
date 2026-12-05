@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Phrase from '@/components/site/Phrase';
 
 export default function CtaBand() {
   return (
@@ -14,7 +15,7 @@ export default function CtaBand() {
           lineHeight: 1.4,
         }}
       >
-        つぎの冒険は、あなたの想いから。
+        <Phrase>つぎの冒険は、あなたの想いから。</Phrase>
       </p>
       <Link href="/contact" className="pbtn" style={{ fontSize: 20, padding: '12px 36px' }}>
         ▶ お問い合わせ

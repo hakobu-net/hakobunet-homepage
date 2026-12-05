@@ -8,6 +8,7 @@ import CtaBand from '@/components/site/CtaBand';
 import { webWorks } from '@/data/webWorks';
 import { pageMetadata } from '@/lib/metadata';
 import styles from './service.module.css';
+import Phrase from '@/components/site/Phrase';
 
 export const metadata = pageMetadata({
   path: '/service',
@@ -123,105 +124,107 @@ export default function ServicePage() {
         crumbs={[{ href: '/', label: 'TOP' }, { label: 'サービス' }]}
       />
       <main className="sub-main">
-        <section className="sec">
-          <SectionTitle>アイテム一覧 ― できること</SectionTitle>
-          <div className="g2">
-            {items.map((s) => (
-              <div key={s.id} id={s.id} className={`box ${styles.item}`}>
-                <Image
-                  className={styles.ic}
-                  src={`/svg/service/${s.ic}.svg`}
-                  alt=""
-                  width={80}
-                  height={80}
-                  unoptimized
-                />
-                <div>
-                  <h3 className="dot">{s.name}</h3>
-                  <p>{s.short}</p>
-                  <p className={styles.more}>
-                    {s.desc}
-                    <br />
-                    {s.points.join(' ／ ')}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-        <section className="sec">
-          <SectionTitle>つながるIT</SectionTitle>
-          <div className="box" style={{ padding: 'clamp(20px, 2.6vw, 28px)' }}>
-            <p style={{ margin: '0 0 10px' }}>
-              私たちが提供する「つながるIT」は、幅広い知識と技術を活かして、お客様の想いと未来をつなげる力になります。常に新しい技術を追求し、お客様のビジネスに必要な最適な技術を提供します。
-            </p>
-            <p className="dot" style={{ margin: 0, fontSize: 14, color: 'var(--sea2)' }}>
-              最新技術の活用 ／ ビジネス課題の解決 ／ 未来志向のソリューション
-            </p>
-          </div>
-        </section>
-        <section className="sec">
-          <SectionTitle>ステージの進め方 ― ご依頼の流れ</SectionTitle>
-          <ol className={`g4 ${styles.flow}`}>
-            {flow.map(([t, d], i) => (
-              <li key={t} className="box">
-                <p className={`dot ${styles.n}`}>STAGE {i + 1}</p>
-                <h3 className="dot">{t}</h3>
-                <p>{d}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-        <section className="sec">
-          <SectionTitle>クリアした ステージ ― 実績</SectionTitle>
-          <div className="g3">
-            {webWorks.map((w) => (
-              <div key={w.name} className={`box ${styles.wk}`}>
-                <a href={w.url} target="_blank" rel="noopener noreferrer">
-                  <div className={styles.shot}>
-                    <Image
-                      src={w.image}
-                      alt={`${w.name} ${w.category}`}
-                      fill
-                      sizes="(max-width: 767px) 120px, (max-width: 1023px) 50vw, 400px"
-                    />
+        <Phrase>
+          <section className="sec">
+            <SectionTitle>アイテム一覧 ― できること</SectionTitle>
+            <div className="g2">
+              {items.map((s) => (
+                <div key={s.id} id={s.id} className={`box ${styles.item}`}>
+                  <Image
+                    className={styles.ic}
+                    src={`/svg/service/${s.ic}.svg`}
+                    alt=""
+                    width={80}
+                    height={80}
+                    unoptimized
+                  />
+                  <div>
+                    <h3 className="dot">{s.name}</h3>
+                    <p>{s.short}</p>
+                    <p className={styles.more}>
+                      {s.desc}
+                      <br />
+                      {s.points.join(' ／ ')}
+                    </p>
                   </div>
-                  <span>
-                    <span className="tag" style={{ background: 'var(--sky)', marginLeft: 4 }}>
-                      Web
+                </div>
+              ))}
+            </div>
+          </section>
+          <section className="sec">
+            <SectionTitle>つながるIT</SectionTitle>
+            <div className="box" style={{ padding: 'clamp(20px, 2.6vw, 28px)' }}>
+              <p style={{ margin: '0 0 10px' }}>
+                私たちが提供する「つながるIT」は、幅広い知識と技術を活かして、お客様の想いと未来をつなげる力になります。常に新しい技術を追求し、お客様のビジネスに必要な最適な技術を提供します。
+              </p>
+              <p className="dot" style={{ margin: 0, fontSize: 14, color: 'var(--sea2)' }}>
+                最新技術の活用 ／ ビジネス課題の解決 ／ 未来志向のソリューション
+              </p>
+            </div>
+          </section>
+          <section className="sec">
+            <SectionTitle>ステージの進め方 ― ご依頼の流れ</SectionTitle>
+            <ol className={`g4 ${styles.flow}`}>
+              {flow.map(([t, d], i) => (
+                <li key={t} className="box">
+                  <p className={`dot ${styles.n}`}>STAGE {i + 1}</p>
+                  <h3 className="dot">{t}</h3>
+                  <p>{d}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+          <section className="sec">
+            <SectionTitle>クリアした ステージ ― 実績</SectionTitle>
+            <div className="g3">
+              {webWorks.map((w) => (
+                <div key={w.name} className={`box ${styles.wk}`}>
+                  <a href={w.url} target="_blank" rel="noopener noreferrer">
+                    <div className={styles.shot}>
+                      <Image
+                        src={w.image}
+                        alt={`${w.name} ${w.category}`}
+                        fill
+                        sizes="(max-width: 767px) 120px, (max-width: 1023px) 50vw, 400px"
+                      />
+                    </div>
+                    <span>
+                      <span className="tag" style={{ background: 'var(--sky)', marginLeft: 4 }}>
+                        Web
+                      </span>
+                      <b className="dot">{w.name}</b>
+                      <small>{w.category}</small>
                     </span>
-                    <b className="dot">{w.name}</b>
-                    <small>{w.category}</small>
-                  </span>
-                </a>
-                {w.description &&
-                  (w.creditUrl ? (
-                    <a
-                      className={styles.credit}
-                      href={w.creditUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {w.description}
-                    </a>
-                  ) : (
-                    <small className={styles.credit}>{w.description}</small>
-                  ))}
-              </div>
-            ))}
-          </div>
-        </section>
-        <section className="sec">
-          <SectionTitle>はこぶねっとリンク</SectionTitle>
-          <div className="box" style={{ padding: 'clamp(20px, 2.6vw, 28px)' }}>
-            <p style={{ margin: '0 0 14px' }}>
-              LINE友だち追加で完了！スマホだけで簡単チケット販売＆決済
-            </p>
-            <Link href="/hakobunetlink" className="pbtn">
-              ▶ くわしく見る
-            </Link>
-          </div>
-        </section>
+                  </a>
+                  {w.description &&
+                    (w.creditUrl ? (
+                      <a
+                        className={styles.credit}
+                        href={w.creditUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {w.description}
+                      </a>
+                    ) : (
+                      <small className={styles.credit}>{w.description}</small>
+                    ))}
+                </div>
+              ))}
+            </div>
+          </section>
+          <section className="sec">
+            <SectionTitle>はこぶねっとリンク</SectionTitle>
+            <div className="box" style={{ padding: 'clamp(20px, 2.6vw, 28px)' }}>
+              <p style={{ margin: '0 0 14px' }}>
+                LINE友だち追加で完了！スマホだけで簡単チケット販売＆決済
+              </p>
+              <Link href="/hakobunetlink" className="pbtn">
+                ▶ くわしく見る
+              </Link>
+            </div>
+          </section>
+        </Phrase>
       </main>
       <CtaBand />
       <SiteFooter />

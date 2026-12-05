@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { pageMetadata } from '@/lib/metadata';
 import { CATEGORY_LABEL, getPost, listPosts } from '@/lib/posts';
+import Phrase from '@/components/site/Phrase';
 
 // 投稿は src/data/posts.json の静的データなので、ビルド時に全件生成する
 export async function generateStaticParams() {
@@ -228,6 +229,32 @@ export default async function PostDetailPage({ params }: PageProps) {
                     );
                   },
                   hr: () => null,
+                  // 段落・箇条書き・見出しは文節の途中で改行しない
+                  p: ({ node, children, ...props }) => (
+                    <p {...props}>
+                      <Phrase>{children}</Phrase>
+                    </p>
+                  ),
+                  li: ({ node, children, ...props }) => (
+                    <li {...props}>
+                      <Phrase>{children}</Phrase>
+                    </li>
+                  ),
+                  h1: ({ node, children, ...props }) => (
+                    <h1 {...props}>
+                      <Phrase>{children}</Phrase>
+                    </h1>
+                  ),
+                  h2: ({ node, children, ...props }) => (
+                    <h2 {...props}>
+                      <Phrase>{children}</Phrase>
+                    </h2>
+                  ),
+                  h3: ({ node, children, ...props }) => (
+                    <h3 {...props}>
+                      <Phrase>{children}</Phrase>
+                    </h3>
+                  ),
                 }}
               >
                 {post.description}

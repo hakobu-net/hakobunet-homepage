@@ -78,7 +78,8 @@
   margin-top: 10px;
   font-size: 14px;
 }
-@media (max-width: 767px) {
+/* 4 つの箱を横に並べると iPad 縦（820px）でも 1 箱 107px しかなく見出しが語の途中で折れるので、タブレットまで縦並び */
+@media (max-width: 1023px) {
   .how {
     grid-template-columns: 1fr;
     gap: 36px;
