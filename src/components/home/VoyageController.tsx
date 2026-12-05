@@ -93,7 +93,9 @@ export default function VoyageController({ children }: { children: ReactNode }) 
     };
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
-      if (mq.matches || t?.closest('input,textarea')) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (mq.matches || t?.closest('input,textarea,select,[contenteditable],[role="slider"]'))
+        return;
       const r = voy.getBoundingClientRect();
       if (r.top > 0 || r.bottom < window.innerHeight) return;
       if (e.key === 'ArrowRight') {
@@ -109,6 +111,19 @@ export default function VoyageController({ children }: { children: ReactNode }) 
       e.preventDefault();
       goTo(1);
     };
+    // 画面外のパネルにフォーカスが移ったらそのパネルまで進める（stage の横ずれも戻す）
+    const stage = voy.firstElementChild as HTMLElement;
+    const onFocusIn = (e: FocusEvent) => {
+      stage.scrollLeft = 0;
+      if (mq.matches) return;
+      const i = panels.findIndex((pn) => pn.contains(e.target as Node));
+      if (i >= 0 && i !== last) goTo(i);
+    };
+    const onStageScroll = () => {
+      if (stage.scrollLeft) stage.scrollLeft = 0;
+    };
+    voy.addEventListener('focusin', onFocusIn);
+    stage.addEventListener('scroll', onStageScroll);
     const onPrev = () => goTo(last - 1);
     const onNext = () => goTo(last + 1);
 
@@ -127,6 +142,8 @@ export default function VoyageController({ children }: { children: ReactNode }) 
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(stopT);
+      voy.removeEventListener('focusin', onFocusIn);
+      stage.removeEventListener('scroll', onStageScroll);
       prev.removeEventListener('click', onPrev);
       next.removeEventListener('click', onNext);
       start.removeEventListener('click', onStart);

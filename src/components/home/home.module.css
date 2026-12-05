@@ -282,6 +282,7 @@
   .home {
     --vs: 0.42;
     --seaH: 64px;
+    padding-bottom: 72px;
   }
   .voy {
     height: auto;
