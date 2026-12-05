@@ -1,6 +1,6 @@
 import { pageMetadata } from '@/lib/metadata';
 
-// page は 'use client' のため metadata はこの layout で定義する
+// このページの metadata（title / description / canonical）
 export const metadata = pageMetadata({
   path: '/contact',
   title: 'お問い合わせ | 合同会社はこぶねっと | AR/VR開発・システム開発',

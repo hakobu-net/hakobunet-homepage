@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サービス｜はこぶねっと</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--sky:#BFE5F5;--sea:#2285B1;--sea2:#1A6E94;--ink:#10324A;--gold:#F2C14E;--red:#D9483B;--pad:clamp(16px,4vw,80px)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#EAF5FB;color:var(--ink);font:16px/1.75 'Noto Sans JP',sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:var(--ink)}
+.dot{font-family:'DotGothic16',monospace;font-weight:400}
+.box{background:#fff;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--gold);color:var(--ink);border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:8px 22px;text-decoration:none;font:18px/1.2 'DotGothic16',monospace;cursor:pointer}
+.pbtn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+/* header */
+.hd{position:relative;z-index:30;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:12px clamp(16px,3vw,40px) 0;background:#fff;border-bottom:4px solid var(--ink)}
+.hd>a{margin-bottom:12px}
+.hd img{height:clamp(34px,4vw,42px);width:auto;display:block}
+.nav{display:flex;align-items:flex-end;gap:8px;font-size:clamp(15px,1.6vw,17px)}
+.nav a{text-decoration:none;background:#EAF5FB;border:4px solid var(--ink);border-bottom:none;padding:8px clamp(12px,2vw,22px) 6px;white-space:nowrap}
+.nav a.cta{background:var(--gold);margin-left:8px}
+.nav a[aria-current=page]{position:relative;bottom:-4px;background:#fff;padding-bottom:10px}
+.nav a.cta[aria-current=page]{background:var(--gold)}
+.menu{display:none;width:48px;height:48px;border:4px solid var(--ink);background:#fff;cursor:pointer;padding:0}
+.menu span{display:block;width:22px;height:4px;background:var(--ink);margin:4px auto}
+.mnav{display:none}
+@media (max-width:767px){
+  .hd{align-items:center;padding-bottom:12px}.hd>a{margin-bottom:0}
+  .nav{display:none}.menu{display:block}
+  .mnav.open{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:4px solid var(--ink);padding:8px 16px 16px;z-index:40}
+  .mnav a{padding:14px 4px;border-bottom:2px dotted var(--ink);text-decoration:none;font-size:18px}
+  .mnav a[aria-current=page]{color:var(--sea2)}
+  .mnav a[aria-current=page]::before{content:"▶ "}
+  .mnav .pbtn{margin-top:14px;border-bottom:4px solid var(--ink)}
+}
+/* hero */
+.hero{position:relative;height:clamp(250px,40vw,340px);overflow:hidden;background:linear-gradient(#5DB5DE 0 25%,#7CC8EA 25% 45%,#A3D9F0 45% 60%,#CBEBF7 60%)}
+.hero .cl{position:absolute;width:72px;height:18px;background:#fff;box-shadow:18px -12px 0 #fff,36px 0 0 #fff}
+.hero .mtn{position:absolute;left:0;right:0;bottom:clamp(56px,10vw,96px);height:clamp(70px,12vw,120px);background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 30' shape-rendering='crispEdges'><path d='M0 30V18h6v-4h6v-4h6v4h6v4h8v-6h6v-6h6v-4h6v4h6v6h6v4h8v-4h6v-4h6v4h6v6h8v-6h6v4h6v18z' fill='%237FB59A'/><path d='M0 30V24h10v-4h8v4h14v-4h10v-2h10v4h12v-4h10v4h14v-2h10v2h12v-4h10v6z' fill='%234E8C6E'/></svg>") 0 100%/auto 100% repeat-x;image-rendering:pixelated}
+.hero .sea{position:absolute;left:0;right:0;bottom:0;height:clamp(56px,10vw,96px);background:linear-gradient(#3A9BC6 0 30%,#2285B1 30% 65%,#1A6E94 65%);border-top:6px solid #fff;overflow:hidden}
+.hero .wave{position:absolute;left:0;top:35%;width:calc(100% + 64px);height:6px;opacity:.6;background:repeating-linear-gradient(90deg,#fff 0 24px,transparent 24px 64px);animation:wave 1.6s steps(8) infinite}
+@keyframes wave{to{transform:translateX(-64px)}}
+.ship{position:absolute;left:3%;bottom:clamp(14px,3vw,40px);width:240px;height:200px;transform:scale(var(--s,.75));transform-origin:left bottom}
+.bob{position:absolute;inset:0;animation:bob 1.6s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+.robot{position:absolute;left:88px;bottom:44px;width:96px;height:140px;background:url(img/robot_strip.png) 0 0/960px 140px no-repeat;image-rendering:pixelated;transform:scale(.8);transform-origin:bottom center;animation:walk .9s steps(10) infinite}
+@keyframes walk{to{background-position:-960px 0}}
+.hero .ttl{position:absolute;left:clamp(200px,24vw,300px);right:var(--pad);top:clamp(20px,4vw,48px)}
+.crumb{margin:0 0 8px;font-size:14px}
+.crumb a{text-decoration:none}
+.ttl .box{display:inline-block;padding:clamp(14px,2.4vw,22px) clamp(18px,3vw,32px);max-width:760px}
+.ttl .st{margin:0 0 4px;font-size:clamp(13px,1.6vw,16px);color:var(--sea2)}
+.ttl h1{margin:0;font-size:clamp(26px,4.4vw,44px);line-height:1.3}
+.ttl .lead{margin:8px 0 0;font-size:clamp(14px,1.6vw,15px);line-height:1.8}
+@media (max-width:767px){
+  .hero{height:auto;padding:18px 16px 150px}
+  .hero .ttl{position:relative;left:auto;right:auto;top:auto}
+  .ttl .box{display:block}
+  .ship{--s:.5}
+}
+/* main */
+main{max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,64px) var(--pad) clamp(56px,7vw,80px)}
+.sec{margin-bottom:clamp(48px,6vw,72px)}
+.sec:last-child{margin-bottom:0}
+.h2{font-family:'DotGothic16',monospace;font-weight:400;font-size:clamp(22px,3vw,32px);line-height:1.4;margin:0 0 20px;display:flex;align-items:center;gap:12px}
+.h2::before{content:"";width:16px;height:16px;background:var(--gold);border:4px solid var(--ink);flex:none}
+.tag{display:inline-block;font-family:'DotGothic16',monospace;font-size:13px;line-height:1.5;padding:2px 10px;border:3px solid var(--ink)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.side{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,3vw,40px);align-items:start}
+@media (max-width:1023px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.side{grid-template-columns:1fr}}
+@media (max-width:767px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.cta{padding:clamp(40px,6vw,56px) var(--pad);background:var(--sky);border-top:4px solid var(--ink);text-align:center}
+.ft{background:var(--ink);color:#fff;padding:24px clamp(16px,3vw,40px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.item{padding:clamp(20px,2.6vw,28px);display:flex;gap:clamp(14px,2vw,22px)}
+.ic{flex:none;width:clamp(60px,7vw,80px);height:clamp(60px,7vw,80px);border:4px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:clamp(17px,2vw,22px)}
+.item h3{margin:0 0 4px;font-size:clamp(19px,2.2vw,24px);line-height:1.4}
+.item p{margin:0 0 10px;font-size:15px;line-height:1.8}
+.item .more{margin:0;font-size:14px;color:var(--sea2)}
+.flow{list-style:none;margin:0;padding:0}
+.flow li{padding:20px 22px}
+.flow .n{margin:0 0 6px;font-size:15px;color:var(--sea2)}
+.flow h3{margin:0 0 6px;font-size:21px;line-height:1.4}
+.flow p{margin:0;font-size:14px;line-height:1.8}
+.wk a{display:block;text-decoration:none;padding:10px}
+.wk img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;margin-bottom:10px}
+.wk b{display:block;margin:6px 4px 0;font-weight:400;font-size:17px;line-height:1.4}
+.wk small{display:block;margin:0 4px 4px;font-size:13px}
+.wk .tag{margin-left:4px}
+@media (max-width:767px){.wk a{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center}.wk img{margin:0}}
+
+</style>
+</head>
+<body>
+<header class="hd">
+  <a href="C-responsive.html" aria-label="はこぶねっと トップへ"><img src="img/logo.png" alt="はこぶねっと"></a>
+  <nav class="nav dot" aria-label="メインメニュー"><a href="news.html">ニュース</a><a href="service.html" aria-current="page">サービス</a><a href="company.html">会社紹介</a><a href="contact.html" class="cta">お問い合わせ</a></nav>
+  <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  <nav class="mnav dot" id="mnav" aria-label="スマホ用メニュー"><a href="news.html">ニュース</a><a href="service.html" aria-current="page">サービス</a><a href="company.html">会社紹介</a><a href="contact.html" class="pbtn">お問い合わせ</a></nav>
+</header>
+<section class="hero" aria-label="サービス">
+  <span class="cl" aria-hidden="true" style="left:12%;top:26%"></span><span class="cl" aria-hidden="true" style="left:62%;top:40%;transform:scale(.75)"></span>
+  <div class="mtn" aria-hidden="true"></div>
+  <div class="sea" aria-hidden="true"><div class="wave"></div></div>
+  <div class="ship" aria-hidden="true"><div class="bob"><svg width="240" height="200" viewBox="0 0 60 50" style="position:absolute;inset:0;image-rendering:pixelated;shape-rendering:crispEdges"><rect x="21" y="2" width="1" height="35" fill="#10324A"></rect><path d="M22 2h5v1h-1v1h1v1h-5z" fill="#D9483B"></path><path d="M21 5v29H4v-2h2v-3h2v-3h2v-4h2v-4h2v-4h2v-4h2v-3h2v-2z" fill="#10324A"></path><path d="M20 8v25H6v-1h1v-2h2v-3h2v-4h2v-4h2v-4h2v-4h2v-2z" fill="#fff"></path></svg><div class="robot"></div><svg width="240" height="52" viewBox="0 0 60 13" style="position:absolute;left:0;bottom:0;image-rendering:pixelated"><path d="M0 0h60v3h-2v3h-2v3h-2v4H8V9H6V6H4V3H0z" fill="#10324A"></path><path d="M2 1h56v1H2z" fill="#F2C14E"></path></svg></div></div>
+  <div class="ttl">
+    <p class="crumb dot"><a href="C-responsive.html">TOP</a> ▶ サービス</p>
+    <div class="box">
+      <p class="st dot">STAGE サービス</p>
+      <h1 class="dot">アイテムを ゲット！</h1>
+      <p class="lead">あなたの冒険に合わせて、必要な道具をそろえます。</p>
+    </div>
+  </div>
+</section>
+<main>
+<section class="sec">
+  <h2 class="h2">アイテム一覧 ― できること</h2>
+  <div class="g2"><div class="box item"><div class="ic dot" aria-hidden="true" style="background:#F2C14E">{ }</div><div><h3 class="dot">オーダーメイド開発</h3><p>お客様のニーズや目標に合わせたシステム開発</p><p class="more">（くわしい説明・使用技術・料金の目安など）</p></div></div><div class="box item"><div class="ic dot" aria-hidden="true" style="background:#7CC8EA">AR</div><div><h3 class="dot">AR/VR 開発</h3><p>Unity、WebARを活用したアプリケーション開発</p><p class="more">（くわしい説明・使用技術・料金の目安など）</p></div></div><div class="box item"><div class="ic dot" aria-hidden="true" style="background:#F4E2BE">APP</div><div><h3 class="dot">モバイルアプリ開発</h3><p>iOS/Android向けネイティブ・ハイブリッドアプリ</p><p class="more">（くわしい説明・使用技術・料金の目安など）</p></div></div><div class="box item"><div class="ic dot" aria-hidden="true" style="background:#A3D9F0">WEB</div><div><h3 class="dot">Webアプリ開発</h3><p>フロントエンドからバックエンドまでフルスタック</p><p class="more">（くわしい説明・使用技術・料金の目安など）</p></div></div></div>
+</section>
+<section class="sec">
+  <h2 class="h2">ステージの進め方 ― ご依頼の流れ</h2>
+  <ol class="g4 flow"><li class="box"><p class="dot n">STAGE 1</p><h3 class="dot">おはなし</h3><p>まだ言葉にならない想いも、まずはそのままお聞かせください。</p></li><li class="box"><p class="dot n">STAGE 2</p><h3 class="dot">ご提案</h3><p>目的に合わせて、技術とお見積りをご提案します。</p></li><li class="box"><p class="dot n">STAGE 3</p><h3 class="dot">開発</h3><p>こまめに確認しながら、いっしょにカタチにします。</p></li><li class="box"><p class="dot n">STAGE 4</p><h3 class="dot">公開・運用</h3><p>公開後の改善や運用も、引き続きお手伝いします。</p></li></ol>
+</section>
+<section class="sec">
+  <h2 class="h2">クリアした ステージ ― 実績</h2>
+  <div class="g3 wk"><a href="#" class="box"><img src="img/amagase.jpg" alt="天ヶ瀬温泉旅館組合様 観光案内サイト"><span><span class="tag" style="background:var(--sky)">Web</span><b class="dot">天ヶ瀬温泉旅館組合様</b><small>観光案内サイト</small></span></a><a href="#" class="box"><img src="img/takatuka.jpg" alt="高塚愛宕地蔵尊様 公式サイト"><span><span class="tag" style="background:var(--sky)">Web</span><b class="dot">高塚愛宕地蔵尊様</b><small>公式サイト</small></span></a><a href="#" class="box"><img src="img/lienpono.jpg" alt="Lien / pono様 公式サイト"><span><span class="tag" style="background:var(--sky)">Web</span><b class="dot">Lien / pono様</b><small>公式サイト</small></span></a></div>
+</section>
+</main>
+<section class="cta">
+  <p class="dot" style="margin:0 0 6px;font-size:18px;color:var(--sea2)">NEXT STAGE</p>
+  <p class="dot" style="margin:0 0 22px;font-size:clamp(22px,3.4vw,32px);line-height:1.4">つぎの冒険は、あなたの想いから。</p>
+  <a href="contact.html" class="pbtn" style="font-size:20px;padding:12px 36px">▶ お問い合わせ</a>
+</section>
+<footer class="ft dot">
+  <span>合同会社はこぶねっと　大分県日田市中城町6番30号</span>
+  <span>© 2026 Hakobunet LLC.</span>
+</footer>
+<script>
+{
+  const b = document.getElementById('menuBtn'), m = document.getElementById('mnav');
+  b.addEventListener('click', () => {
+    const o = m.classList.toggle('open');
+    b.setAttribute('aria-expanded', o ? 'true' : 'false');
+    b.setAttribute('aria-label', o ? 'メニューを閉じる' : 'メニューを開く');
+  });
+}
+</script>
+</body>
+</html>

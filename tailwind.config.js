@@ -12,8 +12,6 @@ module.exports = {
     extend: {
       colors: {
         primary: '#1f7ba4',
-        'primary-dark': '#1a6d8d',
-        'primary-light': '#2a9fd1',
       },
     },
     plugins: [],

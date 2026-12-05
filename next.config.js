@@ -31,6 +31,15 @@ const nextConfig = {
       },
     ],
   },
+  // 旧URL → 新URL（案C リニューアルで改名）
+  async redirects() {
+    return [
+      { source: '/newsevent', destination: '/news', permanent: true },
+      { source: '/posts/:id', destination: '/news/:id', permanent: true },
+      { source: '/services', destination: '/service', permanent: true },
+      { source: '/about', destination: '/company', permanent: true },
+    ];
+  },
   // コンテンツセキュリティポリシー
   async headers() {
     return [

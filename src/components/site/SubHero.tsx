@@ -1,0 +1,47 @@
+import Link from 'next/link';
+import Ship from './Ship';
+
+type Crumb = { href?: string; label: string };
+
+export default function SubHero({
+  stage,
+  title,
+  lead,
+  crumbs,
+}: {
+  stage: string;
+  title: string;
+  lead?: string;
+  crumbs: Crumb[];
+}) {
+  return (
+    <section className="hero" aria-label={stage}>
+      <span className="cl" aria-hidden="true" style={{ left: '12%', top: '26%' }} />
+      <span
+        className="cl"
+        aria-hidden="true"
+        style={{ left: '62%', top: '40%', transform: 'scale(.75)' }}
+      />
+      <div className="mtn" aria-hidden="true" />
+      <div className="sea" aria-hidden="true">
+        <div className="wave" />
+      </div>
+      <Ship />
+      <div className="ttl">
+        <p className="crumb dot">
+          {crumbs.map((c, i) => (
+            <span key={c.label}>
+              {i > 0 && ' ▶ '}
+              {c.href ? <Link href={c.href}>{c.label}</Link> : c.label}
+            </span>
+          ))}
+        </p>
+        <div className="box">
+          <p className="st dot">STAGE {stage}</p>
+          <h1 className="dot">{title}</h1>
+          {lead && <p className="lead">{lead}</p>}
+        </div>
+      </div>
+    </section>
+  );
+}

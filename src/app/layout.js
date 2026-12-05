@@ -1,6 +1,13 @@
-import { Noto_Sans_JP } from 'next/font/google';
+import { Noto_Sans_JP, DotGothic16 } from 'next/font/google';
 import './globals.css';
-import BackToTopButton from '../components/BackToTopButton';
+import './pixel.css';
+
+const dotGothic = DotGothic16({
+  weight: '400',
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-dot',
+});
 
 const notoSansJP = Noto_Sans_JP({
   subsets: ['latin'],
@@ -150,7 +157,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="ja" className={notoSansJP.variable}>
+    <html lang="ja" className={`${notoSansJP.variable} ${dotGothic.variable}`}>
       <head>
         <link rel="icon" href="/favicon.ico" type="image/x-icon" />
         <link rel="icon" href="/favicon.ico" sizes="16x16" type="image/x-icon" />
@@ -170,10 +177,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body className="font-sans">
-        {children}
-        <BackToTopButton />
-      </body>
+      <body className="font-sans">{children}</body>
     </html>
   );
 }

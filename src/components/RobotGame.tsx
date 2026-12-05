@@ -1,214 +1,249 @@
 'use client';
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState } from 'react';
+
+// おまけステージ: 30 秒でハートを集めるミニゲーム。
+// 位置は毎フレーム変わるので state に入れず、ref で DOM を直接動かす（AGENTS.md）。
+// 遊んでいる間だけキーを受け付ける（ページのスクロール操作を横取りしない）。
 
 // スプライトシート: 5列 × 2行
 const COLS = 5;
 const ROWS = 2;
 const FRAME_W = 280;
 const FRAME_H = 350;
-
 const SCALE = 0.35;
+const ROBOT_W = FRAME_W * SCALE;
+const ROBOT_H = FRAME_H * SCALE;
+const FOOT_OFFSET = ROBOT_H * 0.15; // スプライト下部の透明余白
+const HIT_INSET = 24; // スプライト左右の透明余白（当たり判定を絞る）
 
-const SPEED = 3;
+const SPEED = 4;
 const JUMP_POWER = 14;
 const GRAVITY = 0.6;
 const FPS = 10;
-// スプライットフレーム下部の透明余白（ずれる場合は調整）
-const FOOT_OFFSET_RATIO = 0.15; // DISPLAY_H に対する割合
-// ↑矢印の横オフセット（フレーム内のロボット視覚的中心に合わせる）
-const ARROW_UP_OFFSET_X = -11; // px（右にずらす場合は正、左は負）
+
+const DURATION = 30; // 秒
+const HEART = 28; // px
+const HEART_COUNT = 3;
+const HEART_HEIGHTS = [8, 60, 120]; // 地面からの高さ。ジャンプの最高点は約 160px
+
+const KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', ' '];
+
+type Phase = 'ready' | 'playing' | 'done';
+type Heart = { x: number; y: number };
+
+const HeartIcon = () => (
+  <svg
+    width={HEART}
+    height={HEART * 0.9}
+    viewBox="0 0 10 9"
+    aria-hidden="true"
+    style={{ imageRendering: 'pixelated', display: 'block' }}
+  >
+    <path d="M1 0h3v1h2V0h3v1h1v4H9v1H8v1H7v1H6v1H4V8H3V7H2V6H1V5H0V1h1z" fill="#D9483B" />
+  </svg>
+);
 
 export default function RobotGame() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [posX, setPosX] = useState(80);
-  const [posY, setPosY] = useState(0);
-  const [frame, setFrame] = useState(0);
-  const [facingRight, setFacingRight] = useState(true);
-
-  const keysRef = useRef<Set<string>>(new Set());
-  const velYRef = useRef(0);
-  const posXRef = useRef(0);
-
-  useEffect(() => {
-    if (window.innerWidth >= 1024) {
-      posXRef.current = window.innerWidth * 0.1;
-    }
-  }, []);
-  const posYRef = useRef(0);
-  const frameRef = useRef(0);
-  const lastFrameTimeRef = useRef(0);
-  const rafRef = useRef<number | undefined>(undefined);
+  const areaRef = useRef<HTMLDivElement>(null);
+  const robotRef = useRef<HTMLDivElement>(null);
+  const spriteRef = useRef<HTMLDivElement>(null);
+  const heartRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const keys = useRef(new Set<string>());
+  const [phase, setPhase] = useState<Phase>('ready');
+  const [score, setScore] = useState(0);
+  const [left, setLeft] = useState(DURATION);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (['ArrowLeft', 'ArrowRight', 'ArrowUp', ' '].includes(e.key)) {
-        e.preventDefault();
-      }
-      keysRef.current.add(e.key);
+    if (phase !== 'playing') return;
+    const area = areaRef.current!;
+    const pressed = keys.current;
+    const W = () => area.clientWidth;
+    let x = W() / 2 - ROBOT_W / 2;
+    let y = 0;
+    let vy = 0;
+    let facing = 1;
+    let frame = 0;
+    let lastFrame = 0;
+    let got = 0;
+    const end = performance.now() + DURATION * 1000;
+
+    const spawn = (h: Heart, el: HTMLDivElement | null) => {
+      h.x = Math.random() * (W() - HEART);
+      h.y = HEART_HEIGHTS[Math.floor(Math.random() * HEART_HEIGHTS.length)];
+      if (el) el.style.transform = `translate(${h.x}px, ${-h.y}px)`;
     };
-    const onKeyUp = (e: KeyboardEvent) => {
-      keysRef.current.delete(e.key);
+    const hearts: Heart[] = Array.from({ length: HEART_COUNT }, () => ({ x: 0, y: 0 }));
+    hearts.forEach((h, i) => spawn(h, heartRefs.current[i]));
+
+    const onDown = (e: KeyboardEvent) => {
+      if (!KEYS.includes(e.key)) return;
+      e.preventDefault();
+      keys.current.add(e.key);
     };
-    window.addEventListener('keydown', onKey);
-    window.addEventListener('keyup', onKeyUp);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      window.removeEventListener('keyup', onKeyUp);
-    };
-  }, []);
+    const onUp = (e: KeyboardEvent) => keys.current.delete(e.key);
+    window.addEventListener('keydown', onDown);
+    window.addEventListener('keyup', onUp);
 
-  useEffect(() => {
-    const loop = (time: number) => {
-      const displayW = FRAME_W * SCALE;
-      const keys = keysRef.current;
-      const maxX = (containerRef.current?.offsetWidth ?? 800) - displayW;
+    let raf = 0;
+    const loop = (t: number) => {
+      const k = keys.current;
+      const moving = k.has('ArrowLeft') !== k.has('ArrowRight');
+      if (k.has('ArrowRight') && !k.has('ArrowLeft')) facing = 1;
+      if (k.has('ArrowLeft') && !k.has('ArrowRight')) facing = -1;
+      if (moving) x = Math.min(Math.max(x + facing * SPEED, 0), W() - ROBOT_W);
+      if ((k.has('ArrowUp') || k.has(' ')) && y === 0) vy = JUMP_POWER;
+      vy -= GRAVITY;
+      y = Math.max(0, y + vy);
+      if (y === 0) vy = 0;
 
-      let moving = false;
+      if (moving && t - lastFrame > 1000 / FPS) {
+        frame = (frame + 1) % COLS;
+        lastFrame = t;
+      } else if (!moving) frame = 0;
 
-      if (keys.has('ArrowRight')) {
-        posXRef.current = Math.min(posXRef.current + SPEED, maxX);
-        setFacingRight(true);
-        moving = true;
-      }
-      if (keys.has('ArrowLeft')) {
-        posXRef.current = Math.max(posXRef.current - SPEED, 0);
-        setFacingRight(false);
-        moving = true;
-      }
-      if ((keys.has('ArrowUp') || keys.has(' ')) && posYRef.current === 0) {
-        velYRef.current = JUMP_POWER;
-      }
+      robotRef.current!.style.transform = `translate(${x}px, ${-(y - FOOT_OFFSET)}px)`;
+      const s = spriteRef.current!.style;
+      s.backgroundPosition = `${-frame * FRAME_W * SCALE}px 0px`;
+      s.transform = facing === 1 ? 'none' : 'scaleX(-1)';
 
-      velYRef.current -= GRAVITY;
-      posYRef.current = Math.max(0, posYRef.current + velYRef.current);
-      if (posYRef.current <= 0) {
-        velYRef.current = 0;
-      }
-
-      if (moving) {
-        if (time - lastFrameTimeRef.current > 1000 / FPS) {
-          frameRef.current = (frameRef.current + 1) % COLS;
-          lastFrameTimeRef.current = time;
+      // 当たり判定（ロボの胴体の箱とハートの箱）
+      const rl = x + HIT_INSET;
+      const rr = x + ROBOT_W - HIT_INSET;
+      const rTop = y + ROBOT_H * 0.7;
+      hearts.forEach((h, i) => {
+        if (h.x + HEART > rl && h.x < rr && h.y + HEART > y && h.y < rTop) {
+          got += 1;
+          setScore(got);
+          spawn(h, heartRefs.current[i]);
         }
-      } else {
-        frameRef.current = 0;
+      });
+
+      const remain = Math.max(0, Math.ceil((end - t) / 1000));
+      setLeft(remain); // 値が変わったときだけ再描画される
+      if (remain === 0) {
+        setPhase('done');
+        return;
       }
-
-      setPosX(posXRef.current);
-      setPosY(posYRef.current);
-      setFrame(frameRef.current);
-
-      rafRef.current = requestAnimationFrame(loop);
+      raf = requestAnimationFrame(loop);
     };
+    raf = requestAnimationFrame(loop);
 
-    rafRef.current = requestAnimationFrame(loop);
     return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      cancelAnimationFrame(raf);
+      window.removeEventListener('keydown', onDown);
+      window.removeEventListener('keyup', onUp);
+      pressed.clear();
     };
-  }, []);
+  }, [phase]);
 
-  const touchLeft = useCallback(() => {
-    keysRef.current.add('ArrowLeft');
-  }, []);
-  const touchRight = useCallback(() => {
-    keysRef.current.add('ArrowRight');
-  }, []);
-  const touchJump = useCallback(() => {
-    keysRef.current.add('ArrowUp');
-  }, []);
-  const touchEnd = useCallback((key: string) => {
-    keysRef.current.delete(key);
-  }, []);
+  const start = () => {
+    setScore(0);
+    setLeft(DURATION);
+    setPhase('playing');
+  };
 
-  const displayW = FRAME_W * SCALE;
-  const displayH = FRAME_H * SCALE;
-  const footOffset = displayH * FOOT_OFFSET_RATIO;
-  const bgX = -(frame * FRAME_W);
+  // タッチ端末用ボタン（押している間だけキーを押した扱い）
+  const pad = (key: string, label: string, aria: string) => (
+    <button
+      type="button"
+      className="pbtn"
+      aria-label={aria}
+      onPointerDown={(e) => {
+        e.preventDefault();
+        keys.current.add(key);
+      }}
+      onPointerUp={() => keys.current.delete(key)}
+      onPointerLeave={() => keys.current.delete(key)}
+      onPointerCancel={() => keys.current.delete(key)}
+      style={{ padding: '0 14px', minWidth: 48 }}
+    >
+      {label}
+    </button>
+  );
 
   return (
-    <div ref={containerRef} className="absolute inset-0 pointer-events-none select-none z-0">
-      {/* ロボット本体 + PCの操作矢印 */}
+    <div ref={areaRef} className="absolute inset-0 select-none" style={{ touchAction: 'none' }}>
       <div
-        className="absolute"
+        className="dot absolute left-3 top-2 right-3 flex justify-between z-10"
+        style={{ fontSize: 16 }}
+      >
+        <span className="flex items-center gap-2">
+          <HeartIcon /> 想い × {score}
+        </span>
+        {phase === 'playing' && <span aria-live="off">のこり {left} びょう</span>}
+      </div>
+
+      {phase === 'playing' &&
+        Array.from({ length: HEART_COUNT }, (_, i) => (
+          <div
+            key={i}
+            ref={(el) => {
+              heartRefs.current[i] = el;
+            }}
+            className="absolute left-0 bottom-0"
+            style={{ willChange: 'transform' }}
+            aria-hidden="true"
+          >
+            <HeartIcon />
+          </div>
+        ))}
+
+      <div
+        ref={robotRef}
+        className="absolute left-0 bottom-0"
         style={{
-          left: posX,
-          bottom: posY - footOffset,
-          width: displayW,
-          height: displayH,
+          width: ROBOT_W,
+          height: ROBOT_H,
+          transform: `translate(24px, ${FOOT_OFFSET}px)`,
+          willChange: 'transform',
         }}
+        aria-hidden="true"
       >
         <div
+          ref={spriteRef}
           className="w-full h-full"
           style={{
             backgroundImage: 'url(/png/robot.png)',
             backgroundSize: `${FRAME_W * COLS * SCALE}px ${FRAME_H * ROWS * SCALE}px`,
-            backgroundPosition: `${bgX * SCALE}px 0px`,
+            backgroundPosition: '0 0',
             backgroundRepeat: 'no-repeat',
-            transform: facingRight ? 'none' : 'scaleX(-1)',
             imageRendering: 'pixelated',
-            filter: 'brightness(1.2)',
           }}
         />
-        {/* PC用: ロボット周囲の操作ボタン風矢印 */}
-        <div className="absolute inset-0 hidden lg:block pointer-events-none">
-          {/* ↑ 上中央 */}
-          <div
-            className="absolute animate-bounce"
-            style={{
-              left: `calc(50% + ${ARROW_UP_OFFSET_X}px)`,
-              top: '-1rem',
-              transform: `translateX(-50%)`,
-            }}
-          >
-            <div className="bg-white/30 border border-white/50 rounded text-white text-xs w-6 h-6 flex items-center justify-center shadow">
-              ↑
-            </div>
-          </div>
-          {/* ← 左中央 */}
-          <div
-            className="absolute top-1/2 -translate-y-1/2 animate-bounce"
-            style={{ right: '100%' }}
-          >
-            <div className="bg-white/30 border border-white/50 rounded text-white text-xs w-6 h-6 flex items-center justify-center shadow">
-              ←
-            </div>
-          </div>
-          {/* → 右中央 */}
-          <div
-            className="absolute top-1/2 -translate-y-1/2 animate-bounce"
-            style={{ left: '100%' }}
-          >
-            <div className="bg-white/30 border border-white/50 rounded text-white text-xs w-6 h-6 flex items-center justify-center shadow">
-              →
-            </div>
-          </div>
-        </div>
       </div>
 
-      {/* タッチ操作ボタン（スマホ用） */}
-      <div className="absolute bottom-3 right-4 flex gap-2 pointer-events-auto lg:hidden">
-        <button
-          className="bg-white/30 text-white rounded-lg px-4 py-2 text-lg active:bg-white/50"
-          onTouchStart={touchLeft}
-          onTouchEnd={() => touchEnd('ArrowLeft')}
-        >
-          ←
-        </button>
-        <button
-          className="bg-white/30 text-white rounded-lg px-4 py-2 text-lg active:bg-white/50"
-          onTouchStart={touchJump}
-          onTouchEnd={() => touchEnd('ArrowUp')}
-        >
-          ↑
-        </button>
-        <button
-          className="bg-white/30 text-white rounded-lg px-4 py-2 text-lg active:bg-white/50"
-          onTouchStart={touchRight}
-          onTouchEnd={() => touchEnd('ArrowRight')}
-        >
-          →
-        </button>
-      </div>
+      {phase !== 'playing' && (
+        <div className="absolute inset-0 z-20 flex items-center justify-center">
+          <div className="box text-center" style={{ padding: '16px 24px' }}>
+            {phase === 'done' ? (
+              <>
+                <p className="dot" style={{ margin: '0 0 4px', color: 'var(--sea2)' }}>
+                  STAGE CLEAR!
+                </p>
+                <p className="dot" style={{ margin: '0 0 12px', fontSize: 22 }} role="status">
+                  想いを {score} こ あつめた！
+                </p>
+              </>
+            ) : (
+              <p style={{ margin: '0 0 12px', fontSize: 14 }}>
+                {DURATION}びょうで ハートを あつめよう。
+                <br />← → で いどう、↑ か スペースで ジャンプ
+              </p>
+            )}
+            <button type="button" className="pbtn" onClick={start}>
+              ▶ {phase === 'done' ? 'もういちど' : 'スタート'}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {phase === 'playing' && (
+        <div className="absolute right-3 bottom-3 z-10 gap-2 [@media(pointer:fine)]:hidden flex">
+          {pad('ArrowLeft', '←', '左へ')}
+          {pad('ArrowUp', '↑', 'ジャンプ')}
+          {pad('ArrowRight', '→', '右へ')}
+        </div>
+      )}
     </div>
   );
 }
