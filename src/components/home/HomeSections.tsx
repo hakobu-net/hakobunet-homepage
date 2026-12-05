@@ -22,8 +22,11 @@ export default async function HomeSections() {
           <div className={`g2 ${styles.svcList}`}>
             {SERVICES.map((sv) => (
               <Link key={sv.href} href={sv.href} className="box">
-                <h3 className="dot">■ {sv.title}</h3>
-                <p>{sv.text}</p>
+                <Image src={sv.ic} alt="" width={56} height={56} unoptimized />
+                <div>
+                  <h3 className="dot">{sv.title}</h3>
+                  <p>{sv.text}</p>
+                </div>
               </Link>
             ))}
           </div>
