@@ -116,9 +116,6 @@
   font-weight: 400;
   line-height: 1.4;
   margin: 1.6em 0 0.6em;
-  display: flex;
-  align-items: center;
-  gap: 10px;
 }
 .md h1 {
   font-size: clamp(22px, 3vw, 28px);
@@ -133,11 +130,13 @@
 .md h2::before,
 .md h3::before {
   content: '';
+  display: inline-block;
   width: 12px;
   height: 12px;
+  margin-right: 10px;
+  vertical-align: 0.05em;
   background: var(--gold);
   border: 3px solid var(--ink);
-  flex: none;
 }
 .md h4,
 .md h5,
