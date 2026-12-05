@@ -35,3 +35,10 @@ export async function getPost(id: string): Promise<PostDetail | null> {
   const { post_id, redirectUrl, createdAt: _createdAt, ...rest } = post;
   return { ...rest, id: post_id, redirectUrl: redirectUrl ?? '' };
 }
+
+// カテゴリの表示名
+export const CATEGORY_LABEL: Record<string, string> = {
+  News: 'お知らせ',
+  Event: 'イベント',
+  Other: 'その他',
+};

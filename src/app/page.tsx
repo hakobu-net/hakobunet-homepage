@@ -1,6 +1,9 @@
 import { Metadata } from 'next';
-import HomeClient from '../components/HomeClient';
-import { listPosts } from '@/lib/posts';
+import SiteHeader from '@/components/site/SiteHeader';
+import SiteFooter from '@/components/site/SiteFooter';
+import Voyage from '@/components/home/Voyage';
+import HomeSections from '@/components/home/HomeSections';
+import styles from '@/components/home/home.module.css';
 
 export const metadata: Metadata = {
   title: '合同会社はこぶねっと | オーダーメイド×ITサービス | 大分県日田市のIT企業',
@@ -13,9 +16,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function HomePage() {
-  const posts = (await listPosts()).slice(0, 3);
-
+export default function HomePage() {
   // 構造化データ: WebPage
   const webPageJsonLd = {
     '@context': 'https://schema.org',
@@ -67,7 +68,7 @@ export default async function HomePage() {
           '@id': 'https://www.hakobu-net.jp/#organization',
         },
         areaServed: 'JP',
-        url: 'https://www.hakobu-net.jp/services#custom-development',
+        url: 'https://www.hakobu-net.jp/service#custom-development',
       },
       {
         '@type': 'Service',
@@ -79,7 +80,7 @@ export default async function HomePage() {
           '@id': 'https://www.hakobu-net.jp/#organization',
         },
         areaServed: 'JP',
-        url: 'https://www.hakobu-net.jp/services#ar-vr-development',
+        url: 'https://www.hakobu-net.jp/service#ar-vr-development',
       },
       {
         '@type': 'Service',
@@ -91,7 +92,7 @@ export default async function HomePage() {
           '@id': 'https://www.hakobu-net.jp/#organization',
         },
         areaServed: 'JP',
-        url: 'https://www.hakobu-net.jp/services#mobile-development',
+        url: 'https://www.hakobu-net.jp/service#mobile-development',
       },
       {
         '@type': 'Service',
@@ -103,7 +104,7 @@ export default async function HomePage() {
           '@id': 'https://www.hakobu-net.jp/#organization',
         },
         areaServed: 'JP',
-        url: 'https://www.hakobu-net.jp/services#web-development',
+        url: 'https://www.hakobu-net.jp/service#web-development',
       },
     ],
   };
@@ -123,7 +124,14 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
       />
-      <HomeClient posts={posts} />
+      <div className={styles.home}>
+        <SiteHeader />
+        <main>
+          <Voyage />
+          <HomeSections />
+        </main>
+        <SiteFooter />
+      </div>
     </>
   );
 }
