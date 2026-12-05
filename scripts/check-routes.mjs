@@ -3,7 +3,11 @@ const BASE = process.env.BASE ?? 'http://localhost:3000';
 const ORIGIN = 'https://www.hakobu-net.jp';
 
 // Task 2〜7 は行を足すだけ
-const PAGES = [{ path: '/', h1: 'オーダーメイド×IT' }];
+const PAGES = [
+  { path: '/', h1: 'オーダーメイド×IT' },
+  { path: '/service', h1: 'アイテムを ゲット' },
+  { path: '/hakobunetlink', h1: 'はこぶねっとリンク' },
+];
 const REDIRECTS = [];
 
 const errors = [];

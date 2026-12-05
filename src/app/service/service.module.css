@@ -1,0 +1,112 @@
+.item {
+  padding: clamp(20px, 2.6vw, 28px);
+  display: flex;
+  gap: clamp(14px, 2vw, 22px);
+}
+.ic {
+  flex: none;
+  width: clamp(60px, 7vw, 80px);
+  height: clamp(60px, 7vw, 80px);
+  border: 4px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(17px, 2vw, 22px);
+}
+.item h3 {
+  margin: 0 0 4px;
+  font-size: clamp(19px, 2.2vw, 24px);
+  line-height: 1.4;
+}
+.item p {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.item .more {
+  margin: 0;
+  font-size: 14px;
+  color: var(--sea2);
+}
+.flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.flow li {
+  padding: 20px 22px;
+}
+.n {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--sea2);
+}
+.flow h3 {
+  margin: 0 0 6px;
+  font-size: 21px;
+  line-height: 1.4;
+}
+.flow p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+/* hakobunetlink の項目カード */
+.card {
+  padding: 20px 22px;
+}
+.card h3 {
+  margin: 0 0 6px;
+  font-size: 21px;
+  line-height: 1.4;
+}
+.card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.wk {
+  padding: 10px;
+}
+.wk a {
+  display: block;
+  text-decoration: none;
+}
+.shot {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 10px;
+  background: var(--sky);
+}
+.shot img {
+  object-fit: cover;
+}
+.wk b {
+  display: block;
+  margin: 6px 4px 0;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.wk small {
+  display: block;
+  margin: 0 4px 4px;
+  font-size: 13px;
+}
+.wk .credit {
+  display: block;
+  margin: 6px 4px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+@media (max-width: 767px) {
+  .wk a {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 12px;
+    align-items: center;
+  }
+  .shot {
+    margin: 0;
+  }
+}
