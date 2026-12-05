@@ -11,6 +11,8 @@ const PAGES = [
   { path: '/', h1: '想いをカタチに' },
   { path: '/news', h1: 'こうかい にっし' },
   { path: `/news/${first.post_id}`, h1: first.title.slice(0, 10) },
+  { path: '/service', h1: 'アイテムを ゲット' },
+  { path: '/hakobunetlink', h1: 'はこぶねっとリンク' },
 ];
 const REDIRECTS = [];
 

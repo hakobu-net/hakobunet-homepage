@@ -1,6 +1,5 @@
 import { pageMetadata } from '@/lib/metadata';
 
-// page は 'use client' のため metadata はこの layout で定義する
 export const metadata = pageMetadata({
   path: '/hakobunetlink',
   title: 'LINE連携でチケット販売・決済も簡単！はこぶねっとリンク',
