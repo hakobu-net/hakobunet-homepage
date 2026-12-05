@@ -1,13 +1,46 @@
 import SiteHeader from '@/components/site/SiteHeader';
 import SiteFooter from '@/components/site/SiteFooter';
 import SubHero from '@/components/site/SubHero';
+import SectionTitle from '@/components/site/SectionTitle';
 import ContactForm from './ContactForm';
 import styles from './contact.module.css';
 
 // metadata は同じディレクトリの layout.tsx で定義している
 const ORIGIN = 'https://www.hakobu-net.jp';
 
+const faqs = [
+  {
+    question: 'どのようなシステムでも対応していただけますか？',
+    answer:
+      'はい、バックエンド開発、AR/VR 技術、クラウドシステムなど、幅広い分野に対応しています。お客様のニーズに合わせた最適な技術でサポートいたします。',
+  },
+  {
+    question: '開発後のサポートはありますか？',
+    answer: '開発後も、運用に関するご相談や、追加機能の開発など、継続的なサポートを行っています。',
+  },
+  {
+    question: '料金体系について教えてください',
+    answer:
+      'お客様にとって最適な価格で、質の高いシステム開発を提供します。無駄なコストを抑え、必要な機能に焦点を当てたシンプルで効果的な開発を心がけています。',
+  },
+  {
+    question: 'プロジェクトの進め方について教えてください',
+    answer:
+      'お客様との信頼関係を最も大切にし、プロジェクト進行中は定期的にコミュニケーションを取りながら柔軟に対応し、お客様の期待に応えます。',
+  },
+];
+
 const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${ORIGIN}/contact#faqpage`,
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
   {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
@@ -65,6 +98,19 @@ export default function ContactPage() {
             </div>
           </aside>
         </div>
+        <section className="sec" style={{ marginTop: 'clamp(48px, 6vw, 72px)' }}>
+          <SectionTitle>よくある質問</SectionTitle>
+          <div className={styles.faq}>
+            {faqs.map((f) => (
+              <div key={f.question} className="box" style={{ padding: '20px 24px' }}>
+                <h3 className="dot" style={{ margin: '0 0 8px', fontSize: 18, fontWeight: 400 }}>
+                  {f.question}
+                </h3>
+                <p style={{ margin: 0, fontSize: 15 }}>{f.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       </main>
       <SiteFooter />
     </div>
