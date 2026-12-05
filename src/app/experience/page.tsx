@@ -36,12 +36,6 @@ const FAQ = [
     'A: 開発後も、運用に関するご相談や、追加機能の開発など、継続的なサポートを行っています。',
   ],
 ];
-// 営業資料 p.12 の実績。顧客名は公開許可が取れたものだけ載せる（現状は載せない）
-const PROJECTS = [
-  '医療機関向け業務システム',
-  '工事管理システム',
-  'LINEミニアプリ（8事業者に導入）',
-];
 
 export default function ExperiencePage() {
   return (
@@ -137,19 +131,6 @@ export default function ExperiencePage() {
                     </li>
                   ))}
                 </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="sec">
-          <SectionTitle>プロジェクト実績 ― はこぶねっとの開発実績</SectionTitle>
-          <div className="g3">
-            {PROJECTS.map((t) => (
-              <div key={t} className="box" style={PAD}>
-                <h3 className="dot" style={{ ...H3, margin: 0 }}>
-                  {t}
-                </h3>
               </div>
             ))}
           </div>
