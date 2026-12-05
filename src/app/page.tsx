@@ -87,7 +87,7 @@ export default function HomePage() {
         position: 3,
         name: 'モバイルアプリ開発',
         description:
-          'iOS/Android向けのネイティブ/ハイブリッドアプリ開発。JavaScript、Java、Swiftなどの言語を使用し、音楽配信アプリや決済アプリなど、多様な実績があります。',
+          'iOS/Android向けのネイティブ/ハイブリッドアプリ開発。React Native / Expo、Swift、Kotlinを使用し、音楽配信アプリや決済アプリなど、多様な実績があります。',
         provider: {
           '@id': 'https://www.hakobu-net.jp/#organization',
         },
