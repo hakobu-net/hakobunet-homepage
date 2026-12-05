@@ -112,6 +112,27 @@
 .md a {
   color: var(--sea2);
 }
+.md a.sns {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  padding: 6px 16px 6px 8px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font-family: var(--font-dot), monospace;
+  text-decoration: none;
+}
+.md a.sns:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.md a.sns img {
+  margin: 0;
+  image-rendering: pixelated;
+}
 /* 投稿は太字が多用されているため、700 だと紙面が黒くなり強調が埋もれる。やや控えめにする */
 .md strong {
   font-weight: 500;

@@ -26,7 +26,8 @@ export default function VoyageController({ children }: { children: ReactNode }) 
     const ship = q('ship');
     const stg = q('stg');
     const stgName = q('stgName');
-    const hearts = q('hearts');
+    // セリフ欄はサーバー側の再描画で差し替わることがあるので、使うたびに取り直す
+    const say = () => q('say');
     const panels = Array.from(voy.querySelectorAll<HTMLElement>('[data-name]'));
     const n = panels.length;
     const mq = window.matchMedia(VERTICAL);
@@ -49,6 +50,38 @@ export default function VoyageController({ children }: { children: ReactNode }) 
         if (pn.getBoundingClientRect().top < window.innerHeight * 0.45) idx = i;
       });
       return idx;
+    };
+    // サービスのアイテム：ゲットすると GET!（aria-pressed）＋ロボがジャンプしてセリフ。
+    // ボタンが再描画で差し替わっても効くよう、毎回 voy から取り直す
+    const items = () => Array.from(voy.querySelectorAll<HTMLButtonElement>('[data-svc]'));
+    let hopT: ReturnType<typeof setTimeout> | undefined;
+    const svcIdx = panels.findIndex((pn) => pn.querySelector('[data-svc]'));
+    const get = (btn: HTMLButtonElement, loud = true) => {
+      btn.setAttribute('aria-pressed', 'true');
+      if (!loud) return;
+      const s = say();
+      s.textContent = `はこぶロボ「${btn.dataset.svc} を ゲット！」`;
+      s.hidden = false;
+      voy.dataset.hop = '';
+      clearTimeout(hopT);
+      hopT = setTimeout(() => delete voy.dataset.hop, 350);
+    };
+    // タップでゲット
+    const onItem = (e: MouseEvent) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-svc]');
+      if (btn) get(btn);
+    };
+    // スクロールで自動ゲット：アイテムが画面の所定位置まで来たら左から順にゲット、戻ると未ゲットに戻す
+    const autoGet = (vertical: boolean) => {
+      for (const btn of items()) {
+        const r = btn.getBoundingClientRect();
+        const reached = vertical
+          ? r.top < window.innerHeight * 0.6
+          : r.left + r.width / 2 < window.innerWidth * 0.6;
+        const got = btn.getAttribute('aria-pressed') === 'true';
+        if (reached && !got) get(btn, last === svcIdx);
+        else if (!reached && got) btn.setAttribute('aria-pressed', 'false');
+      }
     };
     const render = () => {
       const p = progress();
@@ -73,8 +106,9 @@ export default function VoyageController({ children }: { children: ReactNode }) 
         last = idx;
         stg.textContent = String(idx + 1);
         stgName.textContent = panels[idx].dataset.name ?? '';
-        hearts.textContent = String(idx + 1);
+        say().hidden = true; // ロボのセリフはサービスのステージでだけ出す
       }
+      autoGet(vertical);
       if (p !== lastP && !still) {
         voy.dataset.walking = '';
         clearTimeout(stopT);
@@ -129,6 +163,8 @@ export default function VoyageController({ children }: { children: ReactNode }) 
     };
     voy.addEventListener('focusin', onFocusIn);
     stage.addEventListener('scroll', onStageScroll);
+    voy.addEventListener('click', onItem);
+
     const onPrev = () => goTo(last - 1);
     const onNext = () => goTo(last + 1);
 
@@ -154,6 +190,8 @@ export default function VoyageController({ children }: { children: ReactNode }) 
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(stopT);
+      clearTimeout(hopT);
+      voy.removeEventListener('click', onItem);
       voy.removeEventListener('focusin', onFocusIn);
       stage.removeEventListener('scroll', onStageScroll);
       prev.removeEventListener('click', onPrev);

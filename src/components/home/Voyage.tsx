@@ -59,21 +59,6 @@ export default async function Voyage() {
           <span>
             STAGE 1-<span data-v="stg">1</span>　<span data-v="stgName">しゅっこう</span>
           </span>
-          <span className={styles.hp}>
-            <svg
-              width="20"
-              height="18"
-              viewBox="0 0 10 9"
-              aria-hidden="true"
-              style={{ imageRendering: 'pixelated' }}
-            >
-              <path
-                d="M1 0h3v1h2V0h3v1h1v4H9v1H8v1H7v1H6v1H4V8H3V7H2V6H1V5H0V1h1z"
-                fill="#D9483B"
-              />
-            </svg>
-            想い × <span data-v="hearts">1</span>
-          </span>
         </div>
         <div className={styles.skyg} data-v="skyg" aria-hidden="true" />
         <div className={styles.mtnw} aria-hidden="true">
@@ -115,14 +100,15 @@ export default async function Voyage() {
               <h2 className={`${styles.h2} dot`}>
                 アイテムを ゲット！<span className={styles.tag}>サービス</span>
               </h2>
-              {/* 説明つきのカードは下部の「サービス」セクション（HomeSections）。ここは名前だけの予告にして重複させない */}
-              <ul className={`${styles.chips} dot`}>
-                {SERVICES.map((s) => (
-                  <li key={s.href}>
-                    <Link href={s.href} className="box">
-                      <Image src={s.ic} alt="" width={32} height={32} unoptimized />
+              {/* 説明つきのカード（リンク）は下部の「サービス」セクション（HomeSections）。
+                  ここは雲に乗ったアイテムで、押すとロボがジャンプしてゲットする演出だけ（VoyageController） */}
+              <ul className={`${styles.items} dot`}>
+                {SERVICES.map((s, i) => (
+                  <li key={s.href} style={{ animationDelay: `${i * 0.4}s` }}>
+                    <button type="button" className="box" data-svc={s.short} aria-pressed="false">
+                      <Image src={s.ic} alt="" width={56} height={56} unoptimized />
                       {s.short}
-                    </Link>
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -175,20 +161,36 @@ export default async function Voyage() {
               <p style={{ margin: 0, fontSize: 15 }}>
                 ビジョンの実現に向けて、オーダーメイドで最適な技術をご提案します。
               </p>
-              <div className={`${styles.news} dot`}>
-                {latest.map((p, i) => {
-                  const href = postHref(p);
-                  const label = `${i === 0 ? 'NEW! ' : ''}${ymd(p.date)} ${p.title}`;
-                  return isExternal(href) ? (
-                    <a key={p.post_id} href={href} target="_blank" rel="noopener noreferrer">
-                      {label}
-                    </a>
-                  ) : (
-                    <Link key={p.post_id} href={href}>
-                      {label}
-                    </Link>
-                  );
-                })}
+              <div className={styles.news}>
+                <p className={`${styles.newsHd} dot`}>
+                  おしらせ
+                  <Link href="/news">一覧へ ▶</Link>
+                </p>
+                <ul>
+                  {latest.map((p, i) => {
+                    const href = postHref(p);
+                    const body = (
+                      <>
+                        <span className={`${styles.newsMeta} dot`}>
+                          {i === 0 && <b>NEW!</b>}
+                          <time dateTime={p.date}>{ymd(p.date)}</time>
+                        </span>
+                        <span className={styles.newsTtl}>{p.title}</span>
+                      </>
+                    );
+                    return (
+                      <li key={p.post_id}>
+                        {isExternal(href) ? (
+                          <a href={href} target="_blank" rel="noopener noreferrer">
+                            {body}
+                          </a>
+                        ) : (
+                          <Link href={href}>{body}</Link>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
             </div>
           </article>
@@ -218,6 +220,8 @@ export default async function Voyage() {
         <div data-v="ship">
           <Ship />
         </div>
+        <p className={`${styles.say2} box dot`} data-v="say" aria-live="polite" hidden />
+
         <div className={styles.ctl}>
           <button type="button" className="pbtn" data-v="prev" aria-label="前のステージへ">
             ◀

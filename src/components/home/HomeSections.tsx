@@ -113,6 +113,25 @@ export default async function HomeSections() {
           <div className={`box ${styles.pad}`}>
             <Instagram />
           </div>
+          <div className={styles.more}>
+            <a
+              href="https://www.instagram.com/hakobunet/"
+              className="pbtn"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ gap: 10 }}
+            >
+              <Image
+                src="/svg/sns/instagram.svg"
+                alt=""
+                width={28}
+                height={28}
+                unoptimized
+                style={{ imageRendering: 'pixelated' }}
+              />
+              Instagramで続きを見る
+            </a>
+          </div>
         </section>
 
         {/* スマホ（767px以下）では表示しない。キーボード前提のミニゲームのため */}
