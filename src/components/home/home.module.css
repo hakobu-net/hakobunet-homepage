@@ -196,24 +196,30 @@
   font-size: clamp(24px, 3.6vw, 36px);
   line-height: 1.35;
 }
-.svc {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  max-width: 960px;
+/* 航海内のサービス予告（名前だけ）。説明つきのカードは下部の .svcList */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
 }
-.svc a,
+.chips a {
+  display: block;
+  padding: 12px 18px;
+  font-size: clamp(16px, 2vw, 19px);
+  text-decoration: none;
+}
 .svcList a {
   display: block;
   padding: 16px 20px;
   text-decoration: none;
 }
-.svc h3,
 .svcList h3 {
   margin: 0;
   font-size: clamp(17px, 2.2vw, 20px);
 }
-.svc p,
 .svcList p {
   margin: 6px 0 0;
   font-size: 14px;
@@ -340,7 +346,6 @@
     bottom: calc(var(--seaH) - 40px);
     z-index: 21;
   }
-  .svc,
   .wk {
     grid-template-columns: 1fr;
   }

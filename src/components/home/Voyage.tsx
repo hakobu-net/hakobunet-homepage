@@ -12,21 +12,25 @@ export const SERVICES = [
   {
     href: '/service#custom-development',
     title: 'オーダーメイド開発',
+    short: 'オーダーメイド',
     text: 'お客様のニーズや目標に合わせたシステム開発',
   },
   {
     href: '/service#ar-vr-development',
     title: 'AR/VR 開発',
+    short: 'AR/VR',
     text: 'Unity、WebARを活用したアプリケーション開発',
   },
   {
     href: '/service#mobile-development',
     title: 'モバイルアプリ開発',
+    short: 'モバイルアプリ',
     text: 'iOS/Android向けネイティブ・ハイブリッドアプリ',
   },
   {
     href: '/service#web-development',
     title: 'Webアプリ開発',
+    short: 'Webアプリ',
     text: 'フロントエンドからバックエンドまでフルスタック',
   },
 ];
@@ -107,14 +111,19 @@ export default async function Voyage() {
               <h2 className={`${styles.h2} dot`}>
                 アイテムを ゲット！<span className={styles.tag}>サービス</span>
               </h2>
-              <div className={styles.svc}>
+              {/* 説明つきのカードは下部の「サービス」セクション（HomeSections）。ここは名前だけの予告にして重複させない */}
+              <ul className={`${styles.chips} dot`}>
                 {SERVICES.map((s) => (
-                  <Link key={s.href} href={s.href} className="box">
-                    <h3 className="dot">■ {s.title}</h3>
-                    <p>{s.text}</p>
-                  </Link>
+                  <li key={s.href}>
+                    <Link href={s.href} className="box">
+                      ■ {s.short}
+                    </Link>
+                  </li>
                 ))}
-              </div>
+              </ul>
+              <a href="#home-svc" className="pbtn">
+                ▼ くわしく見る
+              </a>
             </div>
           </article>
 
