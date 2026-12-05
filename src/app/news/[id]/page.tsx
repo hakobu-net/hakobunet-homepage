@@ -4,6 +4,7 @@ import SiteFooter from '@/components/site/SiteFooter';
 import SubHero from '@/components/site/SubHero';
 import s from '../news.module.css';
 import ReactMarkdown from 'react-markdown';
+import remarkBreaks from 'remark-breaks';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -177,6 +178,8 @@ export default async function PostDetailPage({ params }: PageProps) {
           {post.description && (
             <div className={s.md}>
               <ReactMarkdown
+                // 投稿本文は 1 回の改行も改行として書かれているため、<br> に変換する
+                remarkPlugins={[remarkBreaks]}
                 components={{
                   // 本文中のサイト内画像も最適化して配信（外部画像はそのまま）
                   img: ({ node, src, alt }) =>
