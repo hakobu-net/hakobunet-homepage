@@ -15,6 +15,7 @@ const PAGES = [
   { path: '/hakobunetlink', h1: 'はこぶねっとリンク' },
   { path: '/company', h1: '航海日誌' },
   { path: '/experience', h1: '代表の経歴' },
+  { path: '/contact', h1: 'いっしょに しゅっこう' },
 ];
 const REDIRECTS = [];
 
