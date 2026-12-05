@@ -3,7 +3,15 @@ const BASE = process.env.BASE ?? 'http://localhost:3000';
 const ORIGIN = 'https://www.hakobu-net.jp';
 
 // Task 2〜7 は行を足すだけ
-const PAGES = [{ path: '/', h1: 'オーダーメイド×IT' }];
+import { readFileSync } from 'node:fs';
+const first = JSON.parse(
+  readFileSync(new URL('../src/data/posts.json', import.meta.url), 'utf8'),
+)[0];
+const PAGES = [
+  { path: '/', h1: 'オーダーメイド×IT' },
+  { path: '/news', h1: 'こうかい にっし' },
+  { path: `/news/${first.post_id}`, h1: first.title.slice(0, 10) },
+];
 const REDIRECTS = [];
 
 const errors = [];
