@@ -187,7 +187,7 @@ export default function CompanyPage() {
               <dd>合同会社はこぶねっと（Hakobunet LLC.）</dd>
               <dt className="dot">所在地</dt>
               <dd>〒877-0011 {ADDRESS}</dd>
-              <dt className="dot">メール</dt>
+              <dt className="dot">メールアドレス</dt>
               <dd>
                 <a href="mailto:junichi.koyama@hakobu-net.jp" style={{ wordBreak: 'break-all' }}>
                   junichi.koyama@hakobu-net.jp
