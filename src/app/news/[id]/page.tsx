@@ -7,6 +7,7 @@ import ReactMarkdown from 'react-markdown';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { pageMetadata } from '@/lib/metadata';
 import { CATEGORY_LABEL, getPost, listPosts } from '@/lib/posts';
 
 // 投稿は src/data/posts.json の静的データなので、ビルド時に全件生成する
@@ -30,52 +31,43 @@ export async function generateMetadata({ params }: PageProps) {
   const description =
     post.description.length > 160 ? post.description.slice(0, 157) + '...' : post.description;
 
-  return {
-    title: `${post.title} | 合同会社はこぶねっと`,
+  const title = `${post.title} | 合同会社はこぶねっと`;
+  const hasImage = post.imageUrl && post.imageUrl !== 'N/A';
+  const image = hasImage ? post.imageUrl : 'https://www.hakobu-net.jp/og-image.jpg';
+  const base = pageMetadata({
+    path: `/news/${id}`,
+    title,
     description: `${description}（合同会社はこぶねっと - 大分県日田市のIT企業）`,
     keywords:
       post.keywords?.join(', ') ||
       post.tags?.join(', ') ||
       'AR/VR開発, システム開発, IT企業, 大分県, 日田市',
+    ogDescription: description,
+  });
+
+  return {
+    ...base,
     authors: [{ name: '合同会社はこぶねっと' }],
     openGraph: {
-      title: `${post.title} | 合同会社はこぶねっと`,
-      description: description,
-      url: `https://www.hakobu-net.jp/news/${id}`,
+      ...base.openGraph,
       type: 'article',
       publishedTime: post.date,
       modifiedTime: post.date,
       authors: ['合同会社はこぶねっと'],
-      images:
-        post.imageUrl && post.imageUrl !== 'N/A'
-          ? [
-              {
-                url: post.imageUrl,
-                width: 1200,
-                height: 630,
-                alt: post.title,
-              },
-            ]
-          : [
-              {
-                url: 'https://www.hakobu-net.jp/og-image.jpg',
-                width: 1200,
-                height: 630,
-                alt: '合同会社はこぶねっと',
-              },
-            ],
+      images: [
+        {
+          url: image,
+          width: 1200,
+          height: 630,
+          alt: hasImage ? post.title : '合同会社はこぶねっと',
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${post.title} | 合同会社はこぶねっと`,
-      description: description,
-      images:
-        post.imageUrl && post.imageUrl !== 'N/A'
-          ? [post.imageUrl]
-          : ['https://www.hakobu-net.jp/og-image.jpg'],
-    },
-    alternates: {
-      canonical: `https://www.hakobu-net.jp/news/${id}`,
+      title,
+      description,
+      images: [image],
     },
   };
 }
@@ -99,20 +91,8 @@ export default async function PostDetailPage({ params }: PageProps) {
     ).href,
     datePublished: post.date,
     dateModified: post.date,
-    author: {
-      '@type': 'Organization',
-      '@id': 'https://www.hakobu-net.jp/#organization',
-      name: '合同会社はこぶねっと',
-    },
-    publisher: {
-      '@type': 'Organization',
-      '@id': 'https://www.hakobu-net.jp/#organization',
-      name: '合同会社はこぶねっと',
-      logo: {
-        '@type': 'ImageObject',
-        url: 'https://www.hakobu-net.jp/png/LOGO_C_card.png',
-      },
-    },
+    author: { '@id': 'https://www.hakobu-net.jp/#organization' },
+    publisher: { '@id': 'https://www.hakobu-net.jp/#organization' },
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': `https://www.hakobu-net.jp/news/${id}`,
