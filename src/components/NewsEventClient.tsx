@@ -171,9 +171,9 @@ export default function NewsEventClient({ posts }: { posts: Post[] }) {
                       </span>
                       <time className="text-xs text-gray-500">{formatDate(post.date)}</time>
                     </div>
-                    <h3 className="text-lg font-bold text-gray-900 mb-2 line-clamp-2">
+                    <h2 className="text-lg font-bold text-gray-900 mb-2 line-clamp-2">
                       {post.title}
-                    </h3>
+                    </h2>
                     <p className="text-gray-600 text-sm mb-4 flex-1 line-clamp-3">
                       {post.description}
                     </p>
