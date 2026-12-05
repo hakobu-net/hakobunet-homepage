@@ -206,15 +206,24 @@
   list-style: none;
 }
 .chips a {
-  display: block;
-  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px 10px 12px;
   font-size: clamp(16px, 2vw, 19px);
   text-decoration: none;
 }
 .svcList a {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 16px;
   padding: 16px 20px;
   text-decoration: none;
+}
+.svcList img,
+.chips img {
+  flex: none;
+  image-rendering: pixelated;
 }
 .svcList h3 {
   margin: 0;
