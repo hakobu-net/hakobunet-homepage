@@ -161,20 +161,36 @@ export default async function Voyage() {
               <p style={{ margin: 0, fontSize: 15 }}>
                 ビジョンの実現に向けて、オーダーメイドで最適な技術をご提案します。
               </p>
-              <div className={`${styles.news} dot`}>
-                {latest.map((p, i) => {
-                  const href = postHref(p);
-                  const label = `${i === 0 ? 'NEW! ' : ''}${ymd(p.date)} ${p.title}`;
-                  return isExternal(href) ? (
-                    <a key={p.post_id} href={href} target="_blank" rel="noopener noreferrer">
-                      {label}
-                    </a>
-                  ) : (
-                    <Link key={p.post_id} href={href}>
-                      {label}
-                    </Link>
-                  );
-                })}
+              <div className={styles.news}>
+                <p className={`${styles.newsHd} dot`}>
+                  おしらせ
+                  <Link href="/news">一覧へ ▶</Link>
+                </p>
+                <ul>
+                  {latest.map((p, i) => {
+                    const href = postHref(p);
+                    const body = (
+                      <>
+                        <span className={`${styles.newsMeta} dot`}>
+                          {i === 0 && <b>NEW!</b>}
+                          <time dateTime={p.date}>{ymd(p.date)}</time>
+                        </span>
+                        <span className={styles.newsTtl}>{p.title}</span>
+                      </>
+                    );
+                    return (
+                      <li key={p.post_id}>
+                        {isExternal(href) ? (
+                          <a href={href} target="_blank" rel="noopener noreferrer">
+                            {body}
+                          </a>
+                        ) : (
+                          <Link href={href}>{body}</Link>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
             </div>
           </article>

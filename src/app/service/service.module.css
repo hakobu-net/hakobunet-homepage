@@ -82,6 +82,29 @@
   line-height: 1.5;
 }
 @media (max-width: 767px) {
+  /* アイコンが本文の高さ分の幅を取って説明文が細くなるので、アイコン＋見出しだけ横並びにする */
+  .item {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    column-gap: 14px;
+    align-items: center;
+  }
+  .item > div {
+    display: contents;
+  }
+  .item .ic {
+    width: 56px;
+    height: 56px;
+  }
+  .item h3 {
+    margin: 0;
+  }
+  .item p {
+    grid-column: 1 / -1;
+  }
+  .item p:first-of-type {
+    margin-top: 12px;
+  }
   .wk a {
     display: grid;
     grid-template-columns: 120px 1fr;

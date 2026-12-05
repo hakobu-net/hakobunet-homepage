@@ -257,8 +257,9 @@
 .items button[aria-pressed='true']::after {
   content: 'GET!';
   position: absolute;
-  right: -18px;
-  top: -22px;
+  right: -12px;
+  top: -16px;
+  z-index: 1;
   padding: 0 8px;
   background: #d9483b;
   color: #fff;
@@ -268,7 +269,7 @@
 }
 @keyframes blink {
   50% {
-    opacity: 0.25;
+    opacity: 0.6;
   }
 }
 .items img {
@@ -349,15 +350,74 @@
   max-width: 760px;
   padding: clamp(22px, 4vw, 32px) clamp(20px, 4vw, 40px);
 }
+/* せんちょうのパネルのおしらせ：1件ずつ行に分け、日付と NEW を上、タイトルは本文書体で2行まで */
 .news {
-  margin: 16px 0 0;
+  margin: 18px 0 0;
   padding-top: 12px;
   border-top: 4px dotted var(--ink);
-  font-size: 14px;
-  line-height: 1.9;
 }
-.news a {
+.newsHd {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 4px;
+  font-size: 15px;
+  color: var(--sea2);
+}
+.newsHd a {
+  font-size: 14px;
+  text-decoration: none;
+}
+.news ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.news li + li {
+  border-top: 2px dashed #c9dfea;
+}
+.news li a {
   display: block;
+  padding: 10px 28px 10px 8px;
+  position: relative;
+  text-decoration: none;
+}
+.news li a::after {
+  content: '▶';
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: var(--sea2);
+}
+.news li a:hover {
+  background: #eaf5fb;
+}
+.newsMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--sea2);
+}
+.newsMeta b {
+  padding: 0 6px;
+  background: var(--gold);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.newsTtl {
+  display: -webkit-box;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .goal {
   max-width: 720px;
@@ -441,7 +501,10 @@
     grid-template-columns: 1fr;
   }
   .items {
-    gap: 40px 24px;
+    gap: 52px 24px;
+  }
+  .track {
+    padding-bottom: calc(var(--seaH) + 72px);
   }
   .tag {
     display: table;

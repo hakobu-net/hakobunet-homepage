@@ -284,6 +284,10 @@ textarea:focus-visible {
   font-size: clamp(26px, 4.4vw, 44px);
   line-height: 1.3;
 }
+.ttl.sm h1 {
+  font-size: clamp(20px, 2.6vw, 30px);
+  line-height: 1.45;
+}
 .ttl .lead {
   margin: 8px 0 0;
   font-size: clamp(14px, 1.6vw, 15px);
@@ -300,6 +304,9 @@ textarea:focus-visible {
   }
   .ttl .box {
     display: block;
+  }
+  .ttl.sm h1 {
+    font-size: 17px;
   }
   .ship {
     --s: 0.5;

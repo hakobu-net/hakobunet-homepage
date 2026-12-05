@@ -8,11 +8,14 @@ export default function SubHero({
   title,
   lead,
   crumbs,
+  small = false,
 }: {
   stage: string;
   title: string;
   lead?: string;
   crumbs: Crumb[];
+  /** 長いタイトル（ニュース記事）用に見出しを小さくする */
+  small?: boolean;
 }) {
   return (
     <section className="hero" aria-label={stage}>
@@ -27,7 +30,7 @@ export default function SubHero({
         <div className="wave" />
       </div>
       <Ship />
-      <div className="ttl">
+      <div className={small ? 'ttl sm' : 'ttl'}>
         <p className="crumb dot">
           {crumbs.map((c, i) => (
             <span key={c.label}>

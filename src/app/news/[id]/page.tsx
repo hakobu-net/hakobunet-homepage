@@ -18,6 +18,13 @@ export async function generateStaticParams() {
 
 type PageProps = { params: Promise<{ id: string }> };
 
+const snsOf = (href?: string) => {
+  const host = href?.startsWith('http') ? new URL(href).hostname : '';
+  if (host.endsWith('instagram.com')) return 'instagram';
+  if (host === 'lin.ee' || host.endsWith('line.me')) return 'line';
+  return null;
+};
+
 export async function generateMetadata({ params }: PageProps) {
   const { id } = await params;
   const post = await getPost(id);
@@ -143,6 +150,7 @@ export default async function PostDetailPage({ params }: PageProps) {
       />
       <SiteHeader />
       <SubHero
+        small
         stage="ニュース"
         title={post.title}
         crumbs={[
@@ -195,9 +203,30 @@ export default async function PostDetailPage({ params }: PageProps) {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={src} alt={alt ?? ''} loading="lazy" />
                     ),
-                  a: ({ node, ...props }) => (
-                    <a target="_blank" rel="noopener noreferrer" {...props} />
-                  ),
+                  // Instagram・LINE のリンクは SNS アイコン付きのボタンにする
+                  a: ({ node, href, children, ...props }) => {
+                    const sns = snsOf(href);
+                    return (
+                      <a
+                        {...props}
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={sns ? s.sns : undefined}
+                      >
+                        {sns && (
+                          <Image
+                            src={`/svg/sns/${sns}.svg`}
+                            alt=""
+                            width={28}
+                            height={28}
+                            unoptimized
+                          />
+                        )}
+                        {children}
+                      </a>
+                    );
+                  },
                   hr: () => null,
                 }}
               >
