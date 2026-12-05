@@ -28,15 +28,23 @@ const PriceTable = ({ rows, head }: { rows: Row[]; head: [string, string] }) => 
   <table className={styles.table}>
     <thead>
       <tr>
-        <th scope="col">{head[0]}</th>
-        <th scope="col">{head[1]}</th>
+        <th scope="col">
+          <Phrase>{head[0]}</Phrase>
+        </th>
+        <th scope="col">
+          <Phrase>{head[1]}</Phrase>
+        </th>
       </tr>
     </thead>
     <tbody>
       {rows.map(([k, v], i) => (
         <tr key={i}>
-          <td>{k}</td>
-          <td>{v}</td>
+          <td>
+            <Phrase>{k}</Phrase>
+          </td>
+          <td>
+            <Phrase>{v}</Phrase>
+          </td>
         </tr>
       ))}
     </tbody>

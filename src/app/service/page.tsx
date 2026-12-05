@@ -217,7 +217,7 @@ export default function ServicePage() {
             <SectionTitle>はこぶねっとデスク</SectionTitle>
             <div className="box" style={{ padding: 'clamp(20px, 2.6vw, 28px)' }}>
               <p style={{ margin: '0 0 14px' }}>
-                日田の会社の「IT担当」を代わりに。パソコンの困りごとから業務の効率化・AI導入まで
+                会社の「IT担当」を代わりに。パソコンの困りごとから業務の効率化・AI導入まで
               </p>
               <Link href="/hakobunetdesk" className="pbtn">
                 ▶ くわしく見る

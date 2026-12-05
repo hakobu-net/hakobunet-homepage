@@ -42,3 +42,17 @@
 .terms dd {
   margin: 0;
 }
+/* 2 列のままだと iPad 縦やスマホで右の列が狭く、文節の途中で折れるので縦に積む */
+@media (max-width: 1023px) {
+  .terms div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+/* スマホでは左右の余白を詰めて、左の列（内容）の幅を確保する */
+@media (max-width: 767px) {
+  .table th,
+  .table td {
+    padding: 8px 4px;
+  }
+}
