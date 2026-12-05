@@ -54,7 +54,7 @@ const items = [
     name: 'モバイルアプリ開発',
     ldName: 'モバイルアプリケーション開発',
     short: 'iOS/Android向けネイティブ・ハイブリッドアプリ',
-    desc: 'JavaScript、Java、Swiftなどの言語を使用し、iOS/Androidアプリの開発を行っています。ネイティブアプリ、ハイブリッドアプリのどちらにも対応し、音楽配信アプリや決済アプリなど、多様な実績があります。',
+    desc: 'React Native / Expo、Swift、Kotlinを使用し、iOS/Androidアプリの開発を行っています。ネイティブアプリ、ハイブリッドアプリのどちらにも対応し、音楽配信アプリや決済アプリなど、多様な実績があります。',
     points: ['ネイティブ/ハイブリッドアプリ開発', '決済アプリ開発'],
     serviceType: 'モバイルアプリ開発',
     ic: 'APP',
