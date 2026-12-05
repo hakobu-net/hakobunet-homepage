@@ -187,10 +187,18 @@ export default function CompanyPage() {
               <dd>合同会社はこぶねっと（Hakobunet LLC.）</dd>
               <dt className="dot">所在地</dt>
               <dd>〒877-0011 {ADDRESS}</dd>
+              <dt className="dot">メール</dt>
+              <dd>
+                <a href="mailto:junichi.koyama@hakobu-net.jp" style={{ wordBreak: 'break-all' }}>
+                  junichi.koyama@hakobu-net.jp
+                </a>
+              </dd>
               <dt className="dot">代表</dt>
               <dd>小山純市（CEO &amp; CTO）</dd>
               <dt className="dot">設立</dt>
               <dd>2024年11月29日</dd>
+              <dt className="dot">資本金</dt>
+              <dd>100万円</dd>
               <dt className="dot">事業内容</dt>
               <dd>オーダーメイド開発 ／ AR/VR 開発 ／ モバイルアプリ開発 ／ Webアプリ開発</dd>
             </dl>
