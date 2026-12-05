@@ -41,6 +41,9 @@ const cases = [
   ['(r) email に U+0085', { ...ok, email: 'a\u0085@b.co' }, 400],
   ['(i) 非 JSON', null, 400, 'not json'],
   ['(e) 正常値（SES 未設定なら 500）', ok, 500],
+  ['(s) 旧フォーム service', { ...ok, inquiry_type: 'service' }, 500],
+  ['(t) 旧フォーム price', { ...ok, inquiry_type: 'price' }, 500],
+  ['(u) 旧フォーム support', { ...ok, inquiry_type: 'support' }, 500],
 ];
 
 const errors = [];
