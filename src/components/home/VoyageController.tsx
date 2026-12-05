@@ -3,7 +3,9 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import styles from './home.module.css';
 
-const VERTICAL = '(max-width:767px) and (orientation:portrait),(max-height:500px)';
+// reduced-motion も縦積み扱い（home.module.css の縦モード @media と同じ条件）
+const VERTICAL =
+  '(max-width:767px) and (orientation:portrait),(max-height:500px),(prefers-reduced-motion: reduce)';
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 
 // スクロール量に応じて航海（パネル・背景・方舟）を動かす。高頻度イベントなので state を使わず DOM を直接更新する
@@ -51,17 +53,20 @@ export default function VoyageController({ children }: { children: ReactNode }) 
     const render = () => {
       const p = progress();
       const vertical = mq.matches;
+      const still = reduce.matches;
+      // reduced-motion では背景・方舟を初期位置（p=0）に固定し、スクロール連動で動かさない
+      const v = still ? 0 : p;
       track.style.transform = vertical ? '' : `translate3d(${-p * 80}%,0,0)`;
-      clouds.style.transform = `translate3d(${-p * 30}%,0,0)`;
-      wv.style.transform = `translate3d(${-p * 1800}px,0,0)`;
-      wv2.style.transform = `translate3d(${-p * 2600}px,0,0)`;
-      const g = clamp((p - 0.15) / 0.35);
+      clouds.style.transform = `translate3d(${-v * 30}%,0,0)`;
+      wv.style.transform = `translate3d(${-v * 1800}px,0,0)`;
+      wv2.style.transform = `translate3d(${-v * 2600}px,0,0)`;
+      const g = clamp((v - 0.15) / 0.35);
       skyg.style.opacity = String(g);
       seag.style.opacity = String(g);
-      mtn.style.transform = `translate3d(${-p * 12}%,${(1 - clamp((p - 0.45) / 0.3)) * 100}%,0)`;
+      mtn.style.transform = `translate3d(${-v * 12}%,${(1 - clamp((v - 0.45) / 0.3)) * 100}%,0)`;
       if (vertical) {
         const shipW = 240 * 0.42;
-        ship.style.setProperty('--shipX', `${8 + p * (window.innerWidth - shipW - 16)}px`);
+        ship.style.setProperty('--shipX', `${8 + v * (window.innerWidth - shipW - 16)}px`);
       }
       const idx = currentIndex(p);
       if (idx !== last) {
@@ -70,7 +75,7 @@ export default function VoyageController({ children }: { children: ReactNode }) 
         stgName.textContent = panels[idx].dataset.name ?? '';
         hearts.textContent = String(idx + 1);
       }
-      if (p !== lastP) {
+      if (p !== lastP && !still) {
         voy.dataset.walking = '';
         clearTimeout(stopT);
         stopT = setTimeout(() => delete voy.dataset.walking, 250);
@@ -137,6 +142,13 @@ export default function VoyageController({ children }: { children: ReactNode }) 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     mq.addEventListener('change', onScroll);
+    reduce.addEventListener('change', onScroll);
+    // 縦モードの固定レイヤー（海・方舟・山・空）は航海セクションが画面外なら隠す
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) delete voy.dataset.away;
+      else voy.dataset.away = '';
+    });
+    io.observe(voy);
     render();
 
     return () => {
@@ -151,6 +163,8 @@ export default function VoyageController({ children }: { children: ReactNode }) 
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
       mq.removeEventListener('change', onScroll);
+      reduce.removeEventListener('change', onScroll);
+      io.disconnect();
     };
   }, []);
 

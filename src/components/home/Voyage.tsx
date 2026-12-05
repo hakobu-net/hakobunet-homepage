@@ -30,6 +30,16 @@ const SERVICES = [
   },
 ];
 
+// JS 無効時は横移動できないので、全パネルを縦に積んで読めるようにする（装飾・HUD・操作ボタンは隠す）
+const s = styles;
+const NO_JS_CSS = `
+.${s.voy}{height:auto}
+.${s.stage}{position:static;height:auto;overflow:visible}
+.${s.track}{position:relative;width:auto;display:block}
+.${s.pn}{display:block;padding:36px clamp(16px,4vw,64px) 28px}
+.${s.hud},.${s.ctl},.${s.clouds},.${s.skyg},.${s.mtnw},.${s.sea},.${s.voy} .ship{display:none}
+`;
+
 export default async function Voyage() {
   const latest = (await listPosts()).slice(0, 2);
 
@@ -202,6 +212,10 @@ export default async function Voyage() {
           </button>
         </div>
       </div>
+      {/* stage の後ろに置く（VoyageController は firstElementChild を stage として扱う） */}
+      <noscript>
+        <style dangerouslySetInnerHTML={{ __html: NO_JS_CSS }} />
+      </noscript>
     </VoyageController>
   );
 }

@@ -277,12 +277,14 @@
   vertical-align: middle;
 }
 
-/* 縦モード（スマホ縦、横向きスマホ）：縦に積み、下の海を方舟が進む */
-@media (max-width: 767px) and (orientation: portrait), (max-height: 500px) {
+/* 縦モード（スマホ縦、横向きスマホ）：縦に積み、下の海を方舟が進む。
+   reduced-motion は横移動を止めるため全幅でこの縦積みにする（VoyageController の VERTICAL と同じ条件） */
+@media (max-width: 767px) and (orientation: portrait),
+  (max-height: 500px),
+  (prefers-reduced-motion: reduce) {
   .home {
     --vs: 0.42;
     --seaH: 64px;
-    padding-bottom: 72px;
   }
   .voy {
     height: auto;
@@ -361,6 +363,14 @@
   .wk a:last-child {
     display: none;
   }
+}
+
+/* 航海セクションが画面外に出たら固定の海・方舟などを隠す（data-away は VoyageController が付ける） */
+.voy[data-away] .sea,
+.voy[data-away] .skyg,
+.voy[data-away] .mtnw,
+.voy[data-away] :global(.ship) {
+  display: none;
 }
 
 /* ボタン類の操作で航海下の固定要素が下層セクションに被らないようにする */
