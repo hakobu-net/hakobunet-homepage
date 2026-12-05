@@ -8,7 +8,11 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 // メールアドレスの簡易バリデーション（Reply-To用の最低限チェック）
-const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+// , < > " 空白 制御文字（U+0085 含む）を含むものは拒否（Reply-To への注入防止）
+const isEmail = (v) =>
+  /^[^\s@,<>"\u0000-\u001f\u007f-\u009f]+@[^\s@,<>"\u0000-\u001f\u007f-\u009f]+\.[^\s@,<>"\u0000-\u001f\u007f-\u009f]+$/.test(
+    v,
+  );
 
 // HTMLサニタイズ
 const esc = (s) =>
@@ -53,7 +57,8 @@ export async function POST(request) {
   }
   if (!name.trim() || !message.trim()) return bad('お名前とご相談内容は必須です');
   if (!isEmail(email)) return bad('メールアドレスの形式が正しくありません');
-  if (!Object.hasOwn(inquiryTypeMap, inquiry_type)) return bad('ご用件が正しくありません');
+  if (typeof inquiry_type !== 'string' || !Object.hasOwn(inquiryTypeMap, inquiry_type))
+    return bad('ご用件が正しくありません');
 
   try {
     const {

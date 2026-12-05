@@ -93,8 +93,17 @@ export default function ContactForm() {
         className={`box ${styles.fm}`}
         onSubmit={(e) => {
           e.preventDefault();
-          if (step === 0) go(1);
-          else if (step === 1 && !sending) send();
+          if (step === 0) {
+            if (!v.name.trim() || !v.message.trim()) {
+              setError('お名前とご相談内容を入力してください。');
+              return;
+            }
+            if (!/^[^\s@,<>"]+@[^\s@,<>"]+\.[^\s@,<>"]+$/.test(v.email)) {
+              setError('メールアドレスの形式が正しくありません。');
+              return;
+            }
+            go(1);
+          } else if (step === 1 && !sending) send();
         }}
       >
         <h2 ref={headingRef} tabIndex={-1} className={`dot ${styles.step}`}>
