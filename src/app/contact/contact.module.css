@@ -1,0 +1,143 @@
+.steps {
+  list-style: none;
+  margin: 0 auto clamp(28px, 4vw, 40px);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(14px, 1.8vw, 17px);
+}
+.steps li:not(.ar) {
+  padding: 8px clamp(12px, 2vw, 24px);
+  background: #fff;
+  border: 4px solid var(--ink);
+}
+.steps li[aria-current] {
+  background: var(--gold);
+}
+.fm {
+  padding: clamp(22px, 3.4vw, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.fm fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+.step {
+  margin: 0;
+  font-size: 16px;
+  color: var(--sea2);
+}
+.step:focus {
+  outline: none;
+}
+.lb {
+  display: block;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+.req {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 8px;
+  font-size: 12px;
+  background: var(--red);
+  color: #fff;
+  vertical-align: middle;
+}
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.kinds label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 16px;
+  border: 4px solid var(--ink);
+  background: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+.kinds label:has(input:checked) {
+  background: var(--gold);
+}
+.kinds input {
+  accent-color: var(--ink);
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+.field {
+  display: block;
+  width: 100%;
+  border: 4px solid var(--ink);
+  background: #fff;
+  padding: 12px 14px;
+  font:
+    16px var(--font-noto-sans-jp),
+    sans-serif;
+  color: var(--ink);
+  border-radius: 0;
+}
+.confirm {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.confirm dt {
+  font-size: 15px;
+  color: var(--sea2);
+}
+.confirm dd {
+  margin: 0;
+  padding-bottom: 10px;
+  border-bottom: 2px dotted var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.err {
+  margin: 0;
+  padding: 12px 14px;
+  border: 4px solid var(--red);
+  background: #fff;
+  color: var(--red);
+  font-weight: 700;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.rb {
+  position: relative;
+  height: 180px;
+}
+.rb > :global(.robot) {
+  left: 50%;
+  margin-left: -48px;
+  bottom: 0;
+  transform: none;
+}
+@media (max-width: 1023px) {
+  .rb {
+    display: none;
+  }
+}
