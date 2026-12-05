@@ -31,3 +31,6 @@ yarn-error.log*
 # misc
 coverage/
 *.pem
+
+# デザインモックの書き出し（手元でのみ保管）
+/MOCK/
