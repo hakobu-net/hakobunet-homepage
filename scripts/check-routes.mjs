@@ -13,6 +13,8 @@ const PAGES = [
   { path: `/news/${first.post_id}`, h1: first.title.slice(0, 10) },
   { path: '/service', h1: 'アイテムを ゲット' },
   { path: '/hakobunetlink', h1: 'はこぶねっとリンク' },
+  { path: '/company', h1: '航海日誌' },
+  { path: '/experience', h1: '代表の経歴' },
 ];
 const REDIRECTS = [];
 
