@@ -17,7 +17,12 @@ const PAGES = [
   { path: '/experience', h1: '代表の経歴' },
   { path: '/contact', h1: 'いっしょに しゅっこう' },
 ];
-const REDIRECTS = [];
+const REDIRECTS = [
+  { from: '/newsevent', to: '/news' },
+  { from: `/posts/${first.post_id}`, to: `/news/${first.post_id}` },
+  { from: '/services', to: '/service' },
+  { from: '/about', to: '/company' },
+];
 
 const errors = [];
 

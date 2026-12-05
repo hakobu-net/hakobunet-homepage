@@ -400,7 +400,6 @@ textarea:focus-visible {
   justify-content: space-between;
   font-size: 14px;
 }
-/* 新コンポーネントのみ対象（旧ページの animate-fade-in 等を壊さない） */
 @media (prefers-reduced-motion: reduce) {
   .hd,
   .hd *,
