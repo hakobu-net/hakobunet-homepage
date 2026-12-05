@@ -100,14 +100,15 @@ export default async function Voyage() {
               <h2 className={`${styles.h2} dot`}>
                 アイテムを ゲット！<span className={styles.tag}>サービス</span>
               </h2>
-              {/* 説明つきのカードは下部の「サービス」セクション（HomeSections）。ここは名前だけの予告にして重複させない */}
-              <ul className={`${styles.chips} dot`}>
-                {SERVICES.map((s) => (
-                  <li key={s.href}>
-                    <Link href={s.href} className="box">
-                      <Image src={s.ic} alt="" width={32} height={32} unoptimized />
+              {/* 説明つきのカード（リンク）は下部の「サービス」セクション（HomeSections）。
+                  ここは雲に乗ったアイテムで、押すとロボがジャンプしてゲットする演出だけ（VoyageController） */}
+              <ul className={`${styles.items} dot`}>
+                {SERVICES.map((s, i) => (
+                  <li key={s.href} style={{ animationDelay: `${i * 0.4}s` }}>
+                    <button type="button" className="box" data-svc={s.short} aria-pressed="false">
+                      <Image src={s.ic} alt="" width={56} height={56} unoptimized />
                       {s.short}
-                    </Link>
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -203,6 +204,8 @@ export default async function Voyage() {
         <div data-v="ship">
           <Ship />
         </div>
+        <p className={`${styles.say2} box dot`} data-v="say" aria-live="polite" hidden />
+
         <div className={styles.ctl}>
           <button type="button" className="pbtn" data-v="prev" aria-label="前のステージへ">
             ◀
