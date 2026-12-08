@@ -1,7 +1,7 @@
 :root {
   --sky: #bfe5f5;
   --sea: #2285b1;
-  --sea2: #1a6e94;
+  --sea2: #176589; /* --sky 上で 4.5:1 以上（Lighthouse のコントラスト基準） */
   --ink: #10324a;
   --gold: #f2c14e;
   --red: #d9483b;
@@ -263,7 +263,7 @@ textarea:focus-visible {
   bottom: 44px;
   width: 96px;
   height: 140px;
-  background: url(/png/robot_strip.png) 0 0/960px 140px no-repeat;
+  background: url(/png/robot_strip.webp) 0 0/960px 140px no-repeat;
   image-rendering: pixelated;
   transform: scale(0.8);
   transform-origin: bottom center;
