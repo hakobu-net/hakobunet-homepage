@@ -7,7 +7,7 @@ import { CATEGORY_LABEL, listPosts } from '@/lib/posts';
 import NewsList from './NewsList';
 import { phrases } from '@/components/site/Phrase';
 
-const TITLE = 'ニュース | 合同会社はこぶねっと';
+const TITLE = 'ニュース・お知らせ | 合同会社はこぶねっと | 大分県日田市のIT企業';
 const DESCRIPTION =
   '合同会社はこぶねっとの最新ニュース、イベント情報、技術情報をお届けします。AR/VR開発、Unity、WebAR、システム開発に関する情報を発信。大分県日田市のIT企業です。';
 

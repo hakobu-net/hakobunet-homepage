@@ -9,7 +9,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { pageMetadata } from '@/lib/metadata';
-import { CATEGORY_LABEL, getPost, listPosts } from '@/lib/posts';
+import { CATEGORY_LABEL, getPost, listPosts, plainText } from '@/lib/posts';
 import Phrase from '@/components/site/Phrase';
 
 // 投稿は src/data/posts.json の静的データなので、ビルド時に全件生成する
@@ -37,8 +37,8 @@ export async function generateMetadata({ params }: PageProps) {
     };
   }
 
-  const description =
-    post.description.length > 160 ? post.description.slice(0, 157) + '...' : post.description;
+  const text = plainText(post.description);
+  const description = text.length > 120 ? text.slice(0, 117) + '…' : text;
 
   const title = `${post.title} | 合同会社はこぶねっと`;
   const hasImage = post.imageUrl && post.imageUrl !== 'N/A';
@@ -93,7 +93,7 @@ export default async function PostDetailPage({ params }: PageProps) {
     '@type': 'BlogPosting',
     '@id': `https://www.hakobu-net.jp/news/${id}#article`,
     headline: post.title,
-    description: post.description,
+    description: plainText(post.description).slice(0, 300),
     image: new URL(
       post.imageUrl && post.imageUrl !== 'N/A' ? post.imageUrl : '/og-image.jpg',
       'https://www.hakobu-net.jp',
@@ -240,10 +240,11 @@ export default async function PostDetailPage({ params }: PageProps) {
                       <Phrase>{children}</Phrase>
                     </li>
                   ),
+                  // ページの h1 は記事タイトルなので、本文の # は h2 にする
                   h1: ({ node, children, ...props }) => (
-                    <h1 {...props}>
+                    <h2 {...props}>
                       <Phrase>{children}</Phrase>
-                    </h1>
+                    </h2>
                   ),
                   h2: ({ node, children, ...props }) => (
                     <h2 {...props}>

@@ -11,7 +11,7 @@ import Phrase from '@/components/site/Phrase';
 
 export const metadata = pageMetadata({
   path: '/company',
-  title: '会社概要 | 合同会社はこぶねっと | 大分県日田市のIT企業',
+  title: '会社紹介・会社概要 | 合同会社はこぶねっと | 大分県日田市のIT企業',
   description:
     '合同会社はこぶねっとの会社概要をご紹介します。社名の由来、特徴、所在地などの情報を掲載しています。大分県日田市のIT企業として、AR/VR開発、システム開発、Webアプリケーション開発、モバイルアプリケーション開発を提供しています。',
   keywords:
@@ -40,7 +40,7 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'ホーム', item: SITE_URL },
-      { '@type': 'ListItem', position: 2, name: '会社概要', item: URL },
+      { '@type': 'ListItem', position: 2, name: '会社紹介', item: URL },
     ],
   },
   {
