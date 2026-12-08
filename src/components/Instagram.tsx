@@ -13,6 +13,9 @@ const InstagramStories = () => {
   const [isMobile, setIsMobile] = useState(false);
   const [storyList, setStoryList] = useState<Story[]>([]);
   const [hasUserStarted, setHasUserStarted] = useState(false);
+  // 動画・画像は数MBあるので、セクションが画面に近づくまで読み込まない（一覧の取得と埋め込みの代替表示は従来どおり）
+  const [inView, setInView] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -39,6 +42,21 @@ const InstagramStories = () => {
     fetchStories();
   }, []);
 
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return setInView(true);
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        setInView(true);
+      },
+      { rootMargin: '300px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   // 初回タップ処理（簡略化）
   const handleFirstInteraction = () => {
     if (!hasUserStarted) {
@@ -52,7 +70,7 @@ const InstagramStories = () => {
   };
 
   return (
-    <div className="w-full h-[60vh] p-4 flex justify-center items-center">
+    <div ref={rootRef} className="w-full h-[60vh] p-4 flex justify-center items-center">
       {storyList.length === 0 ? (
         <div className="flex justify-center items-center w-full h-full">
           <iframe
@@ -67,7 +85,7 @@ const InstagramStories = () => {
             style={{ maxHeight: '80%' }}
           ></iframe>
         </div>
-      ) : isMobile ? (
+      ) : !inView ? null : isMobile ? (
         <div className="relative w-full h-full" style={{ maxWidth: 'calc(100vh * 9/16)' }}>
           {/* 最新のストーリーのみ表示（currentIndex=0固定） */}
           {storyList.slice(0, 1).map((story) => (
@@ -84,16 +102,21 @@ const InstagramStories = () => {
                     playsInline
                     muted
                     loop // ループ再生を有効化
-                    preload="auto"
+                    preload="metadata"
                     className="w-full h-full object-contain"
                   >
                     <source src={story.media_url} type="video/mp4" />
                   </video>
                   {!hasUserStarted && (
                     <div className="absolute inset-0 flex items-center justify-center bg-black/30">
-                      <button className="p-5 bg-white rounded-full animate-pulse shadow-lg">
+                      <button
+                        type="button"
+                        aria-label="Instagramのストーリーを再生"
+                        className="p-5 bg-white rounded-full animate-pulse shadow-lg"
+                      >
                         <svg
                           className="w-16 h-16 text-blue-600"
+                          aria-hidden="true"
                           fill="currentColor"
                           viewBox="0 0 24 24"
                           style={{ transform: 'translateX(2px)' }}

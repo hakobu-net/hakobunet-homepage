@@ -203,7 +203,7 @@ export default function RobotGame() {
           ref={spriteRef}
           className="w-full h-full"
           style={{
-            backgroundImage: 'url(/png/robot.png)',
+            backgroundImage: 'url(/png/robot.webp)',
             backgroundSize: `${FRAME_W * COLS * SCALE}px ${FRAME_H * ROWS * SCALE}px`,
             backgroundPosition: '0 0',
             backgroundRepeat: 'no-repeat',
