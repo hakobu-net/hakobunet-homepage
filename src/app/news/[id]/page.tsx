@@ -9,7 +9,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { pageMetadata } from '@/lib/metadata';
-import { CATEGORY_LABEL, getPost, listPosts, plainText } from '@/lib/posts';
+import { CATEGORY_LABEL, getPost, listPosts } from '@/lib/posts';
+import { excerpt, plainText } from '@/lib/plainText.mjs';
 import Phrase from '@/components/site/Phrase';
 
 // 投稿は src/data/posts.json の静的データなので、ビルド時に全件生成する
@@ -37,8 +38,7 @@ export async function generateMetadata({ params }: PageProps) {
     };
   }
 
-  const text = plainText(post.description);
-  const description = text.length > 120 ? text.slice(0, 117) + '…' : text;
+  const description = excerpt(plainText(post.description), 120);
 
   const title = `${post.title} | 合同会社はこぶねっと`;
   const hasImage = post.imageUrl && post.imageUrl !== 'N/A';
@@ -93,7 +93,7 @@ export default async function PostDetailPage({ params }: PageProps) {
     '@type': 'BlogPosting',
     '@id': `https://www.hakobu-net.jp/news/${id}#article`,
     headline: post.title,
-    description: plainText(post.description).slice(0, 300),
+    description: excerpt(plainText(post.description), 300),
     image: new URL(
       post.imageUrl && post.imageUrl !== 'N/A' ? post.imageUrl : '/og-image.jpg',
       'https://www.hakobu-net.jp',

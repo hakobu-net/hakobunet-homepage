@@ -27,7 +27,7 @@ const jsonLd = [
     '@type': 'AboutPage',
     '@id': `${URL}#aboutpage`,
     url: URL,
-    name: '会社概要 | 合同会社はこぶねっと',
+    name: '会社紹介・会社概要 | 合同会社はこぶねっと',
     description:
       '合同会社はこぶねっとの会社概要。社名の由来、特徴、代表メッセージ、会社情報をご紹介します。大分県日田市のIT企業です。',
     inLanguage: 'ja-JP',

@@ -13,7 +13,8 @@
     "type-check": "tsc --noEmit",
     "check:routes": "node scripts/check-routes.mjs",
     "check:contact": "node scripts/check-contact-api.mjs",
-    "validate": "npm run type-check && npm run lint && npm run format:check && npm run check:voyage",
+    "validate": "npm run type-check && npm run lint && npm run format:check && npm run check:voyage && npm run check:plaintext",
+    "check:plaintext": "node scripts/check-plaintext.mjs",
     "check:voyage": "node scripts/check-voyage-mq.mjs"
   },
   "dependencies": {
