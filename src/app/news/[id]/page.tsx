@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: PageProps) {
 
   const description = excerpt(plainText(post.description), 120);
 
-  const title = `${post.title} | 合同会社はこぶねっと`;
+  const title = `${post.seoTitle ?? post.title} | 合同会社はこぶねっと`;
   const hasImage = post.imageUrl && post.imageUrl !== 'N/A';
   const image = hasImage ? post.imageUrl : 'https://www.hakobu-net.jp/og-image.jpg';
   const base = pageMetadata({

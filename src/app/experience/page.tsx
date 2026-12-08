@@ -39,6 +39,18 @@ const FAQ = [
   ],
 ];
 
+// 代表者（Person）の詳細は /company で定義済み。ここは @id と名前だけ（Google は別ページの @id を辿らないため）
+const profileJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': `${SITE_URL}/experience`,
+  url: `${SITE_URL}/experience`,
+  name: '代表の経歴・開発実績',
+  mainEntity: { '@type': 'Person', '@id': `${SITE_URL}/company#ceo`, name: '小山純市' },
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+  inLanguage: 'ja-JP',
+};
+
 const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -55,6 +67,10 @@ export default function ExperiencePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }}
       />
       <SiteHeader />
       <SubHero

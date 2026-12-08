@@ -7,6 +7,7 @@ export type PostSummary = {
   post_id: string; // URL のスラッグ（/news/{post_id}）
   legacy_id?: string; // 旧URLの数字ID（next.config.js でリダイレクト）
   title: string;
+  seoTitle?: string; // <title> 用の短いタイトル（title が長い記事だけ。検索結果は60字程度で切れる）
   description: string;
   imageUrl: string;
   date: string;
