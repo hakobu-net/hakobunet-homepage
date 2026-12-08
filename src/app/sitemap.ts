@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { listPosts } from '@/lib/posts';
+import { SERVICE_ITEMS } from '@/data/services';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.hakobu-net.jp';
@@ -48,6 +49,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  const servicePages: MetadataRoute.Sitemap = SERVICE_ITEMS.map((s) => ({
+    url: `${baseUrl}/service/${s.id}`,
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }));
+
   // 動的な投稿ページ
   const dynamicPages: MetadataRoute.Sitemap = (await listPosts()).map((post) => ({
     url: `${baseUrl}/news/${post.post_id}`,
@@ -56,5 +63,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...dynamicPages];
+  return [...staticPages, ...servicePages, ...dynamicPages];
 }

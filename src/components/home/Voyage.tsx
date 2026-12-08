@@ -11,28 +11,28 @@ import Phrase from '@/components/site/Phrase';
 // TOP 下部の常設「サービス」セクション（HomeSections）でも使う
 export const SERVICES = [
   {
-    href: '/service#custom-development',
+    href: '/service/custom-development',
     ic: '/svg/service/custom.svg',
     title: 'オーダーメイド開発',
     short: 'オーダーメイド',
     text: 'お客様のニーズや目標に合わせたシステム開発',
   },
   {
-    href: '/service#ar-vr-development',
+    href: '/service/ar-vr-development',
     ic: '/svg/service/arvr.svg',
     title: 'AR/VR 開発',
     short: 'AR/VR',
     text: 'Unity、WebARを活用したアプリケーション開発',
   },
   {
-    href: '/service#mobile-development',
+    href: '/service/mobile-development',
     ic: '/svg/service/mobile.svg',
     title: 'モバイルアプリ開発',
     short: 'モバイルアプリ',
     text: 'iOS/Android向けネイティブ・ハイブリッドアプリ',
   },
   {
-    href: '/service#web-development',
+    href: '/service/web-development',
     ic: '/svg/service/web.svg',
     title: 'Webアプリ開発',
     short: 'Webアプリ',
@@ -163,6 +163,7 @@ export default async function Voyage() {
                 </p>
                 <h2 className={`${styles.h2} dot`} style={{ marginBottom: 12 }}>
                   お客様の想いと未来を、つなげる。
+                  <span className={styles.tag}>はこぶねっとについて</span>
                 </h2>
                 <p style={{ margin: 0, fontSize: 15 }}>
                   ビジョンの実現に向けて、オーダーメイドで最適な技術をご提案します。
@@ -213,6 +214,7 @@ export default async function Voyage() {
                   つぎの冒険は、
                   <br />
                   あなたの想いから。
+                  <span className={styles.tag}>お問い合わせ・ご相談</span>
                 </h2>
                 <Link
                   href="/contact"
