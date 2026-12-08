@@ -4,6 +4,7 @@ import SiteFooter from '@/components/site/SiteFooter';
 import SiteHeader from '@/components/site/SiteHeader';
 import SubHero from '@/components/site/SubHero';
 import Phrase from '@/components/site/Phrase';
+import { SITE_URL } from '@/lib/metadata';
 
 const PAD = { padding: '20px 24px' };
 const P = { margin: 0, fontSize: 15, lineHeight: 1.9 };
@@ -38,9 +39,23 @@ const FAQ = [
   ],
 ];
 
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ホーム', item: SITE_URL },
+    { '@type': 'ListItem', position: 2, name: '会社紹介', item: `${SITE_URL}/company` },
+    { '@type': 'ListItem', position: 3, name: '代表の経歴', item: `${SITE_URL}/experience` },
+  ],
+};
+
 export default function ExperiencePage() {
   return (
     <div className="sub-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <SiteHeader />
       <SubHero
         stage="会社紹介"

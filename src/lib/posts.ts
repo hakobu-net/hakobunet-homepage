@@ -40,6 +40,17 @@ export async function getPost(id: string): Promise<PostDetail | null> {
   return { ...rest, id: post_id, redirectUrl: redirectUrl ?? '' };
 }
 
+// Markdown 本文から記号を除いたプレーンテキスト（meta description・構造化データ用）
+export const plainText = (md: string) =>
+  md
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '') // 画像
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // リンクは文字だけ残す
+    .replace(/^\s*(#{1,6}|>|[-*+]|\d+\.)\s+/gm, '') // 見出し・引用・箇条書きの記号
+    .replace(/^\s*-{3,}\s*$/gm, '') // 区切り線
+    .replace(/[*_`~]/g, '') // 強調
+    .replace(/\s+/g, ' ')
+    .trim();
+
 // カテゴリの表示名
 export const CATEGORY_LABEL: Record<string, string> = {
   News: 'お知らせ',
