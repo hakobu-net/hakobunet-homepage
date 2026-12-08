@@ -69,7 +69,7 @@ export default async function HomeSections() {
                     <div className={styles.newsimg}>
                       <Image
                         src={p.imageUrl}
-                        alt={`${p.title}のサムネイル`}
+                        alt=""
                         fill
                         sizes="(min-width:1024px) 400px, (min-width:768px) 45vw, 100vw"
                       />
