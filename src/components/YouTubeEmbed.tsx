@@ -37,7 +37,9 @@ const YouTubeEmbed: React.FC<YouTubeEmbedProps> = ({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
-            alt=""
+            // ボタンの aria-label が名前になるので、alt は読み上げから外す
+            alt={`${title}のサムネイル`}
+            aria-hidden="true"
             loading="lazy"
             className="w-full h-full object-cover"
           />
