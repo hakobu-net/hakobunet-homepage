@@ -1,3 +1,5 @@
+const posts = require('./src/data/posts.json');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
@@ -33,7 +35,15 @@ const nextConfig = {
   },
   // 旧URL → 新URL（案C リニューアルで改名）
   async redirects() {
+    // 旧ニュースURL（数字ID）→ スラッグURL
+    const legacyPosts = posts
+      .filter((p) => p.legacy_id)
+      .flatMap((p) => [
+        { source: `/news/${p.legacy_id}`, destination: `/news/${p.post_id}`, permanent: true },
+        { source: `/posts/${p.legacy_id}`, destination: `/news/${p.post_id}`, permanent: true },
+      ]);
     return [
+      ...legacyPosts,
       { source: '/newsevent', destination: '/news', permanent: true },
       { source: '/posts/:id', destination: '/news/:id', permanent: true },
       { source: '/services', destination: '/service', permanent: true },
