@@ -48,7 +48,9 @@ export default async function HomeSections() {
                 <Link href="/hakobunetdesk">はこぶねっとデスク</Link>
                 、イベントやお店向けにはLINEでチケット販売・事前決済ができる
                 <Link href="/hakobunetlink">はこぶねっとリンク</Link>
-                も提供しています。
+                も提供しています。代表のこれまでの開発経験は
+                <Link href="/experience">代表の経歴</Link>
+                でご紹介しています。
               </p>
             </div>
             <div className={styles.more}>
@@ -69,7 +71,9 @@ export default async function HomeSections() {
                     <div className={styles.newsimg}>
                       <Image
                         src={p.imageUrl}
-                        alt=""
+                        // 画像検索・クローラー向けの alt。リンク内にタイトルがあるので読み上げからは外す
+                        alt={`${p.title}のサムネイル`}
+                        aria-hidden="true"
                         fill
                         sizes="(min-width:1024px) 400px, (min-width:768px) 45vw, 100vw"
                       />
