@@ -1,6 +1,7 @@
 [
   {
-    "post_id": "1778819158698",
+    "post_id": "idea-it-college-aso-lecturer",
+    "legacy_id": "1778819158698",
     "title": "【お知らせ】当社代表が「専門学校イデアITカレッジ阿蘇」の講師に就任いたしました！",
     "category": "News",
     "date": "2026-05-15",
@@ -36,7 +37,8 @@
     "redirectUrl": null
   },
   {
-    "post_id": "1775653045444",
+    "post_id": "anchor-magazine-2026-02",
+    "legacy_id": "1775653045444",
     "title": "【メディア掲載のお知らせ】2026年2月1日発刊の経営情報誌『Anchor（アンカー）2026年2月号』に、弊社CEO兼CTO 小山純市のインタビュー記事が掲載されました。",
     "category": "News",
     "date": "2026-04-08",
@@ -73,7 +75,8 @@
     "redirectUrl": null
   },
   {
-    "post_id": "1775653343867",
+    "post_id": "designium-tech-article",
+    "legacy_id": "1775653343867",
     "title": "株式会社デザイニウム様の技術記事が掲載されました",
     "category": "News",
     "date": "2026-04-08",
@@ -108,7 +111,8 @@
     "redirectUrl": null
   },
   {
-    "post_id": "1775652942051",
+    "post_id": "seitai-salon-lien-line-reservation",
+    "legacy_id": "1775652942051",
     "title": "【制作事例】お客様への集中時間を創出！『整体サロンLien様』公式LINEスマート予約システム",
     "category": "Other",
     "date": "2026-04-08",
@@ -131,7 +135,8 @@
     "redirectUrl": null
   },
   {
-    "post_id": "1775653213232",
+    "post_id": "chomomi-salon-pono-line-notification",
+    "legacy_id": "1775653213232",
     "title": "【制作事例】施術に全集中！『腸もみサロンpono様』公式LINEスマート通知システム",
     "category": "Other",
     "date": "2026-04-08",
@@ -165,7 +170,8 @@
     "redirectUrl": null
   },
   {
-    "post_id": "1775653482739",
+    "post_id": "chomomi-salon-nanoka-line-reservation",
+    "legacy_id": "1775653482739",
     "title": "【制作事例】予約の「往復」をゼロに！『腸もみサロン Nanoka様』LINEスマート予約システム",
     "category": "Other",
     "date": "2026-04-08",
@@ -200,7 +206,8 @@
     "redirectUrl": null
   },
   {
-    "post_id": "1759217024678",
+    "post_id": "donnatokiimo-marketing-tools",
+    "legacy_id": "1759217024678",
     "title": "【制作事例】「どんなとき芋～巡り店～」様 集客ツール制作",
     "category": "Other",
     "date": "2025-09-30",
@@ -222,7 +229,8 @@
     "redirectUrl": null
   },
   {
-    "post_id": "1758860438679",
+    "post_id": "donnatokiimo-line-features",
+    "legacy_id": "1758860438679",
     "title": "【制作実績】『どんなとき芋 ～巡り店～』 様 公式LINE機能追加",
     "category": "Other",
     "date": "2025-09-26",
@@ -247,7 +255,8 @@
     "redirectUrl": null
   },
   {
-    "post_id": "1754556573984",
+    "post_id": "washoku-kobo-shin-shop-card",
+    "legacy_id": "1754556573984",
     "title": "【制作実績】『和食工房　新』 様  公式ショップカード・デザイン作成",
     "category": "Other",
     "date": "2025-08-07",
@@ -276,7 +285,8 @@
     "redirectUrl": null
   },
   {
-    "post_id": "1754556730963",
+    "post_id": "washoku-kobo-shin-line-features",
+    "legacy_id": "1754556730963",
     "title": "【制作実績】『和食工房 新』 様 公式LINE機能追加",
     "category": "Other",
     "date": "2025-08-07",
@@ -305,7 +315,8 @@
     "redirectUrl": null
   },
   {
-    "post_id": "1754388706733",
+    "post_id": "roblox-sky-diving-game",
+    "legacy_id": "1754388706733",
     "title": "Robloxでスリル満点の『SKY DIVING GAME』をリリース！",
     "category": "Other",
     "date": "2025-08-05",
@@ -334,7 +345,8 @@
     "redirectUrl": null
   },
   {
-    "post_id": "1750902875160",
+    "post_id": "apple-vision-pro-xr-robot-event",
+    "legacy_id": "1750902875160",
     "title": "Apple Vision ProによるXR体験が現実に!!　搭乗型ロボットイベントに技術協力",
     "category": "Event",
     "date": "2025-06-26",

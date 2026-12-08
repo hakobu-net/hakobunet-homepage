@@ -182,6 +182,14 @@
   font-size: clamp(30px, 5.4vw, 56px);
   line-height: 1.3;
 }
+/* h1 内の補足（検索向けの地域・業種）。見た目は小さなラベル */
+.h1sub {
+  display: block;
+  margin-bottom: 6px;
+  font-size: clamp(13px, 1.6vw, 15px);
+  line-height: 1.5;
+  color: var(--sea2);
+}
 .hero p.lead {
   margin: 16px 0 24px;
   font-size: clamp(15px, 1.8vw, 16px);

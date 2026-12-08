@@ -84,6 +84,7 @@ export default async function Voyage() {
               <div className={`${styles.in} box ${styles.hero}`}>
                 <p className={`${styles.say} dot`}>はこぶロボ「いっしょに しゅっこうしよう！」</p>
                 <h1 className="dot">
+                  <span className={styles.h1sub}>大分県日田市のシステム開発・ITサポート</span>
                   想いをカタチに、
                   <br />
                   未来を運ぶ。
@@ -100,7 +101,7 @@ export default async function Voyage() {
             <article className={styles.pn} id="svc" data-name="サービス">
               <div className={styles.in} style={{ maxWidth: 960 }}>
                 <h2 className={`${styles.h2} dot`}>
-                  アイテムを ゲット！<span className={styles.tag}>サービス</span>
+                  アイテムを ゲット！<span className={styles.tag}>システム開発・ITサービス</span>
                 </h2>
                 {/* 説明つきのカード（リンク）は下部の「サービス」セクション（HomeSections）。
                   ここは雲に乗ったアイテムで、押すとロボがジャンプしてゲットする演出だけ（VoyageController） */}
@@ -123,7 +124,7 @@ export default async function Voyage() {
             <article className={styles.pn} data-name="じっせき">
               <div className={styles.in} style={{ maxWidth: 1040 }}>
                 <h2 className={`${styles.h2} dot`}>
-                  クリアした ステージ<span className={styles.tag}>実績</span>
+                  クリアした ステージ<span className={styles.tag}>開発実績・導入事例</span>
                 </h2>
                 <div className={styles.wk}>
                   {webWorks.map((w) => (

@@ -4,7 +4,8 @@ import postsData from '@/data/posts.json';
 // お知らせは src/data/posts.json の静的データ。更新は JSON と public/images/posts を編集してデプロイする
 
 export type PostSummary = {
-  post_id: string;
+  post_id: string; // URL のスラッグ（/news/{post_id}）
+  legacy_id?: string; // 旧URLの数字ID（next.config.js でリダイレクト）
   title: string;
   description: string;
   imageUrl: string;
@@ -24,7 +25,10 @@ export async function listPosts(): Promise<PostSummary[]> {
   return posts;
 }
 
-export type PostDetail = Omit<PostSummary, 'post_id' | 'redirectUrl' | 'createdAt'> & {
+export type PostDetail = Omit<
+  PostSummary,
+  'post_id' | 'legacy_id' | 'redirectUrl' | 'createdAt'
+> & {
   id: string;
   redirectUrl: string;
 };
@@ -32,7 +36,7 @@ export type PostDetail = Omit<PostSummary, 'post_id' | 'redirectUrl' | 'createdA
 export async function getPost(id: string): Promise<PostDetail | null> {
   const post = posts.find((p) => p.post_id === id);
   if (!post) return null;
-  const { post_id, redirectUrl, createdAt: _createdAt, ...rest } = post;
+  const { post_id, redirectUrl, createdAt: _createdAt, legacy_id: _legacy, ...rest } = post;
   return { ...rest, id: post_id, redirectUrl: redirectUrl ?? '' };
 }
 

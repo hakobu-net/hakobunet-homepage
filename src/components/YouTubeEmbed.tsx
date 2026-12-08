@@ -37,7 +37,7 @@ const YouTubeEmbed: React.FC<YouTubeEmbedProps> = ({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
-            alt=""
+            alt={`${title}のサムネイル`}
             loading="lazy"
             className="w-full h-full object-cover"
           />
