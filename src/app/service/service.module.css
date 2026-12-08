@@ -19,6 +19,9 @@
   font-size: 15px;
   line-height: 1.8;
 }
+.item .detail {
+  margin: 10px 0 0;
+}
 .item .more {
   margin: 0;
   font-size: 14px;
@@ -81,6 +84,34 @@
   font-size: 12px;
   line-height: 1.5;
 }
+/* 個別ページ（/service/[slug]） */
+.points {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--sea2);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.links {
+  margin: 0;
+  padding-left: 2.6em !important; /* .box の padding（インライン指定）より優先 */
+  list-style: disc;
+  font-size: 15px;
+  line-height: 2;
+}
+.links a,
+.item .detail a {
+  color: var(--sea2);
+  text-decoration: underline;
+}
 @media (max-width: 767px) {
   /* アイコンが本文の高さ分の幅を取って説明文が細くなるので、アイコン＋見出しだけ横並びにする */
   .item {
@@ -99,7 +130,8 @@
   .item h3 {
     margin: 0;
   }
-  .item p {
+  .item p,
+  .item ul {
     grid-column: 1 / -1;
   }
   .item p:first-of-type {
