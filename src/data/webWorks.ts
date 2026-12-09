@@ -23,3 +23,15 @@ export const webWorks = [
     image: '/images/webworks/lienpono.png',
   },
 ];
+
+// TOP の「クリアした ステージ」は Lien / pono様 の代わりに自社サイトのリニューアルを載せる（サービスページは webWorks のまま）
+export const topWorks = [
+  ...webWorks.filter((w) => w.image !== '/images/webworks/lienpono.png'),
+  {
+    name: 'はこぶねっと',
+    category: '公式サイト（リニューアル）',
+    description: '',
+    url: '/news/website-renewal-2026-12',
+    image: '/images/webworks/hakobunet.png',
+  },
+];

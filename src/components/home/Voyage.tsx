@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { listPosts } from '@/lib/posts';
-import { webWorks } from '@/data/webWorks';
+import { topWorks } from '@/data/webWorks';
 import Ship from '@/components/site/Ship';
 import VoyageController from './VoyageController';
 import { isExternal, postHref, ymd } from './postLink';
@@ -127,12 +127,11 @@ export default async function Voyage() {
                   クリアした ステージ<span className={styles.tag}>開発実績・導入事例</span>
                 </h2>
                 <div className={styles.wk}>
-                  {webWorks.map((w) => (
+                  {topWorks.map((w) => (
                     <a
                       key={w.url}
                       href={w.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      {...(isExternal(w.url) && { target: '_blank', rel: 'noopener noreferrer' })}
                       className="box"
                     >
                       <div className={styles.wkimg}>
